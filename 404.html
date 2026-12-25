@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página não encontrada | Richards</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1c26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/estilo.css?v=20261224">
+<style>
+/* Página 404: usa as cores e os botões do estilo.css do site */
+.p404{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(16px,4vw,40px)}
+.p404 header{display:flex;align-items:center}
+.p404 main{display:grid;place-items:center;text-align:center;padding:clamp(32px,8vh,96px) 0}
+.p404 .cx{max-width:640px}
+.p404-num{display:block;font:800 clamp(5.5rem,22vw,11rem)/.85 var(--font-display);font-variation-settings:"wdth" 78,"opsz" 96;letter-spacing:-.05em;color:var(--accent-ink);margin-bottom:.15em}
+.p404 h1{font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.08;margin-bottom:.6rem}
+.p404 p{color:var(--ink-2,var(--ink));margin:0 auto 1.6rem;max-width:52ch}
+.acoes{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.acoes .btn{min-height:48px}
+.p404 footer{text-align:center;font-size:.9rem;color:var(--ink-2,var(--ink))}
+</style>
+</head>
+<body>
+<div class="p404">
+  <header><a class="brand" href="/" aria-label="Richards, ir para o início"><span class="mark" aria-hidden="true"></span>Richards</a></header>
+  <main>
+    <div class="cx">
+      <span class="p404-num" aria-hidden="true">404</span>
+      <h1>Esta página não existe ou mudou de lugar.</h1>
+      <p>O endereço pode ter sido digitado errado ou a página saiu do ar. Os caminhos abaixo levam ao que você provavelmente procura.</p>
+      <div class="acoes">
+        <a class="btn btn-primary" href="/">Voltar ao início</a>
+        <a class="btn btn-ghost" href="/#ramos">Ver um site do meu ramo</a>
+        <a class="btn btn-ghost" id="wa404" href="/#contato">Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </main>
+  <footer><p>Richards · criação de sites para pequenos negócios</p></footer>
+</div>
+<script src="/assets/dados.js?v=20261224"></script>
+<script>
+/* o número do WhatsApp vem do CONFIG (dados.js), o mesmo de todos os botões do site */
+try{var n=String(CONFIG.whatsapp||'').replace(/\D/g,'');if(n){var a=document.getElementById('wa404');a.href='https://wa.me/'+n+'?text='+encodeURIComponent('Olá, '+(CONFIG.marca||'Richards')+'! Entrei no seu site e quero saber quanto fica um site para o meu negócio.');a.rel='noopener'}}catch(e){}
+</script>
+</body>
+</html>

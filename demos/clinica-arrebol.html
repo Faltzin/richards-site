@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Arrebol · consultas e especialidades · projeto conceito de Richards</title>
+<meta name="description" content="Demonstração de site para clínica médica: agendamento em etapas com calendário visual, lembrete para a agenda do celular e lista do que levar na primeira consulta. Marca fictícia, projeto conceito de Richards.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f5b5f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clínica Arrebol (projeto conceito)">
+<meta property="og:description" content="Agendamento em 4 passos, calendário visual e lembrete na agenda. Demonstração de Richards.">
+<meta property="og:image" content="https://siterichards.com.br/demos/og/clinica-arrebol.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fdf2ea'/%3E%3Cpath d='M14 40a18 18 0 0 1 36 0z' fill='%23d0603e'/%3E%3Cpath d='M9 45h46M17 51h30' stroke='%231f5b5f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/ar-hero-sm.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/ar-hero.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#fbf8f4;--bg2:#f4eee7;--card:#fff;--ink:#1c2b33;--mute:#56636b;--line:#e5dcd2;--teal:#1f5b5f;--teal2:#2b7176;--tealc:#e4f0ee;--ac:#b54a2c;--ac2:#9c3d22;--peach:#fde7dc;--ok:#2a7350;--err:#b3261e;--r:20px;--f1:'Fraunces',Georgia,serif;--f2:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--f2);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal)}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:8px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3,h4{font-family:var(--f1);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em;font-variation-settings:"SOFT" 100}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+h2 em,h1 em{font-style:italic;font-weight:400;color:var(--ac)}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font:700 .76rem/1.2 var(--f2);letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--ac);border-radius:2px}
+.lead{font-size:1.1rem;color:#3e4b53;max-width:46ch}
+.sec-cab{max-width:640px;margin-bottom:34px}
+.sec-cab h2{margin:.75rem 0 .7rem}
+.sec-cab p{margin:0;color:var(--mute)}
+svg{flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:0 1.5rem;border-radius:14px;border:0;background:var(--ac);color:#fff;font:700 1rem/1 var(--f2);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 10px 24px -14px #b54a2c}
+.btn:hover{background:var(--ac2);transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn svg{width:20px;height:20px}
+.btn.sec{background:#fff;color:var(--teal);border:1.5px solid #cfe0dd;box-shadow:none}
+.btn.sec:hover{border-color:var(--teal);background:var(--tealc)}
+.btn.teal{background:var(--teal);box-shadow:0 10px 24px -14px var(--teal)}
+.btn.teal:hover{background:#174a4d}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.conceito{background:#173f42;color:#e6f1ef;font-size:.84rem;line-height:1.45;text-align:center;padding:.5rem 1rem;display:flex;gap:.2rem 1rem;justify-content:center;align-items:center;flex-wrap:wrap}
+.conceito b{color:#fff}
+.conceito a{display:inline-flex;align-items:center;min-height:44px;color:#ffd2bf;font-weight:700}
+
+/* topo */
+.top{position:sticky;top:0;z-index:40;background:#fbf8f4eb;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1.2rem;min-height:72px}
+.logo{display:flex;align-items:center;gap:.6rem;min-height:48px;text-decoration:none;color:var(--ink)}
+.logo svg{width:40px;height:40px}
+.logo b{display:block;font:600 1.3rem/1 var(--f1);letter-spacing:-.01em}
+.logo small{display:block;font:600 .66rem/1 var(--f2);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+#nav{margin-left:auto;display:flex;gap:1.5rem}
+#nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;min-height:44px}
+#nav a:hover{color:var(--ac)}
+.top .btn{min-height:46px;padding:0 1.1rem;font-size:.93rem}
+.menu-btn{display:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;place-items:center}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .25s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 88% 8%,#fcd9c6 0%,#fde9dd00 62%),radial-gradient(60% 70% at 70% 100%,#dcebe8 0%,#dcebe800 70%),linear-gradient(180deg,#fdf3ec,#fbf8f4)}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:40px 0 64px}
+.hero h1{font-size:clamp(2.3rem,4.2vw,3.5rem);margin:.9rem 0 .9rem}
+.rapido{margin:1.4rem 0 0;padding:16px 18px;background:#ffffffd9;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -30px #1c2b3340;max-width:560px}
+.rapido p{margin:0 0 .7rem;font-weight:700;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .95rem;border-radius:999px;border:1.5px solid #d6e5e2;background:#fff;color:var(--teal);font:600 .92rem var(--f2);cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.chip:hover{background:var(--tealc);border-color:var(--teal)}
+.chip:active{transform:scale(.97)}
+.chip svg{width:18px;height:18px}
+.acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.1rem}
+.cta-cel{display:none}
+.rt-linha{margin:1.3rem 0 0;font-size:.86rem;color:var(--mute);display:flex;gap:.5rem;align-items:flex-start}
+.rt-linha svg{width:18px;height:18px;color:var(--teal);margin-top:2px}
+.foto-hero{position:relative}
+.foto-hero .moldura{position:relative;border-radius:200px 200px 28px 28px;overflow:hidden;aspect-ratio:22/26;max-height:calc(100vh - 160px);margin-left:auto;box-shadow:0 40px 70px -40px #1c2b3366}
+.foto-hero .moldura img{width:100%;height:100%;object-fit:cover}
+.tag-foto{position:absolute;right:12px;bottom:12px;background:#1c2b33f5;color:#fff;font:600 .72rem/1.3 var(--f2);padding:.28rem .6rem;border-radius:999px}
+.prox{position:absolute;left:-28px;bottom:36px;display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 24px 50px -24px #1c2b3366;max-width:280px;animation:flutua 6s ease-in-out infinite}
+.prox i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--tealc);color:var(--teal)}
+.prox i svg{width:22px;height:22px}
+.prox b{display:block;font-size:.98rem}
+.prox small{display:block;color:var(--mute);font-size:.8rem;line-height:1.35}
+@keyframes flutua{50%{transform:translateY(-8px)}}
+.sol{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#f7b99c 0%,#f7b99c00 70%);opacity:.8;pointer-events:none}
+
+/* especialidades */
+.esps{padding:84px 0}
+.esp-grade{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.esp{display:flex;flex-direction:column;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.esp:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px #1c2b3366;border-color:#cfe0dd}
+.esp i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--tealc);color:var(--teal)}
+.esp i svg{width:26px;height:26px}
+.esp h3{font-size:1.2rem;margin-top:.3rem}
+.esp p{margin:0;color:var(--mute);font-size:.92rem;line-height:1.5;flex:1}
+.esp button{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:var(--ac);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.esp button svg{width:18px;height:18px;transition:transform .2s}
+.esp button:hover svg{transform:translateX(4px)}
+
+/* agendamento */
+.agendar{padding:84px 0;background:linear-gradient(180deg,var(--bg2),var(--bg));scroll-margin-top:72px}
+.ag-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.ag-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 30px 60px -48px #1c2b3366;min-width:0}
+.trilha{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;margin:0 0 26px;padding:0;counter-reset:p}
+.trilha li{counter-increment:p}
+.trilha button{width:100%;min-height:48px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0;border:0;background:none;color:var(--mute);font:600 .8rem var(--f2);text-align:left;cursor:default}
+.trilha button::before{content:"";display:block;width:100%;height:5px;border-radius:5px;background:var(--line);transition:background .35s}
+.trilha .feito button{color:var(--teal);cursor:pointer}
+.trilha .feito button::before{background:var(--teal)}
+.trilha [aria-current="step"] button{color:var(--ink)}
+.trilha [aria-current="step"] button::before{background:linear-gradient(90deg,var(--ac),#e3876a)}
+.passo h3{font-size:1.45rem;margin-bottom:.3rem;outline:0}
+.passo>p.sub{margin:0 0 18px;color:var(--mute)}
+.passo.entra{animation:entra .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateX(18px)}}
+.opcoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.opc{position:relative;display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:72px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.opc:hover{border-color:#b9d3cf;background:#fbfdfc}
+.opc:active{transform:scale(.985)}
+.opc[aria-pressed="true"]{border-color:var(--teal);background:var(--tealc);box-shadow:inset 0 0 0 1px var(--teal)}
+.opc i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--tealc);color:var(--teal);flex:none}
+.opc i svg{width:22px;height:22px}
+.opc img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.opc b{display:block;font-size:.98rem;line-height:1.25}
+.opc small{display:block;color:var(--mute);font-size:.8rem;line-height:1.35;margin-top:2px}
+.opc .ok-m{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:none;place-items:center}
+.opc .ok-m svg{width:14px;height:14px}
+.opc[aria-pressed="true"] .ok-m{display:grid}
+.cal{border:1px solid var(--line);border-radius:18px;padding:16px;max-width:520px}
+.cal-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-cab b{font:600 1.15rem var(--f1)}
+.cal-cab button{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.cal-cab button:disabled{opacity:.35;cursor:not-allowed}
+.cal-cab button svg{width:18px;height:18px}
+.semana,.grade-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.semana span{font-size:.74rem;font-weight:700;color:var(--mute);text-transform:uppercase;padding:4px 0}
+.dia{position:relative;aspect-ratio:1;min-height:44px;border:0;border-radius:12px;background:var(--tealc);color:var(--ink);font-weight:700;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,transform .15s}
+.dia:hover{background:#cfe5e1}
+.dia:active{transform:scale(.94)}
+.dia i{position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ok)}
+.dia.poucos i{background:#c9861a}
+.dia:disabled{background:transparent;color:#a9b2b7;cursor:not-allowed;font-weight:500}
+.dia.sel{background:var(--teal);color:#fff}
+.dia.sel i{background:#fff}
+.dia.hoje::after{content:"";position:absolute;inset:3px;border:1.5px dashed #9aa7ad;border-radius:10px}
+.legenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:12px;font-size:.8rem;color:var(--mute)}
+.legenda span{display:inline-flex;align-items:center;gap:.35rem}
+.legenda i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.legenda i.p{background:#c9861a}
+.turno{font-size:.78rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.12em;margin:.4rem 0 .5rem}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hora{min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:border-color .2s,background .2s}
+.hora small{font-weight:500;font-size:.7rem;color:var(--mute)}
+.hora:hover{border-color:var(--teal)}
+.hora[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.hora[aria-pressed="true"] small{color:#d8ecea}
+.voltar{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-top:16px;padding:0;border:0;background:none;color:var(--teal);font-weight:700;cursor:pointer}
+.voltar svg{width:18px;height:18px}
+.campo{margin-top:14px}
+.campo>label,.rot{display:block;font-weight:700;font-size:.93rem;margin-bottom:.4rem}
+.campo>label span,.rot span{font-weight:500;color:var(--mute)}
+input[type=text],input[type=tel],input[type=email],select{width:100%;min-height:52px;background:#fff;border:1.5px solid #d9cfc4;border-radius:12px;color:var(--ink);font:500 1rem var(--f2);padding:.7rem .9rem;transition:border-color .2s,box-shadow .2s}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:2.4rem}
+::placeholder{color:#7d878c}
+input:focus,select:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px #1f5b5f33}
+[aria-invalid="true"]{border-color:var(--err)!important}
+.erro{color:var(--err);font-size:.86rem;font-weight:600;margin:.4rem 0 0;display:flex;gap:.35rem;align-items:flex-start}
+.erro::before{content:"!";display:inline-grid;place-items:center;flex:none;width:17px;height:17px;border-radius:50%;background:var(--err);color:#fff;font-size:.72rem;font-weight:800;margin-top:2px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.rd{position:relative}
+.rd input{position:absolute;opacity:0;width:1px;height:1px}
+.rd span{display:inline-flex;align-items:center;min-height:46px;padding:0 1.1rem;border:1.5px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer;background:#fff}
+.rd input:checked+span{border-color:var(--teal);background:var(--tealc);color:var(--teal)}
+.rd input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.aceite{display:flex;gap:.7rem;align-items:flex-start;margin-top:16px;font-size:.9rem;color:#3e4b53;cursor:pointer}
+.aceite input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--teal);flex:none}
+fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}
+legend{padding:0;font-weight:700;font-size:.93rem;margin-bottom:.4rem}
+.resumo{position:sticky;top:96px;background:var(--teal);color:#e9f4f2;border-radius:24px;padding:24px;overflow:hidden}
+.resumo::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#f7b99c66,#f7b99c00 70%)}
+.resumo h3{color:#fff;font-size:1.25rem;margin-bottom:14px}
+.resumo dl{margin:0;display:grid;gap:10px}
+.resumo dl div{display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:.9rem;padding-bottom:10px;border-bottom:1px solid #ffffff22}
+.resumo dt{color:#b9d6d2}
+.resumo dd{margin:0;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.resumo dd.vz{color:#bcd8d4;font-weight:500}
+.resumo .nota{color:#cfe5e1}
+.nota{font-size:.8rem;color:var(--mute);margin:.8rem 0 0;line-height:1.45}
+.ok-sel{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#e2f1e9;color:var(--ok)}
+.ok-sel svg{width:28px;height:28px}
+.conf:focus,.conf:focus-visible{outline:0}
+.conf h3{font-size:1.6rem;margin:.7rem 0 .3rem}
+.conf>p{margin:0 0 1rem;color:var(--mute)}
+.conf-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.zap-rot{font-size:.8rem;font-weight:700;color:var(--teal);margin:0 0 .45rem}
+.zap{background:#efeae2;border-radius:16px;padding:14px;border:1px solid #e0d9cf}
+.zap-top{display:flex;align-items:center;gap:.5rem;color:#54656f;font-size:.78rem;margin-bottom:10px}
+.zap-top i{width:26px;height:26px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#fff;font:600 .8rem var(--f1);font-style:normal}
+.bolha{background:#d9fdd3;color:#111b21;border-radius:12px 12px 4px 12px;padding:10px 12px 6px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .88rem/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;margin-left:auto;max-width:96%;box-shadow:0 1px 1px #0000001a}
+.bolha small{display:block;text-align:right;font-size:.7rem;color:#4a5961;margin-top:4px}
+.btns-ok{display:grid;gap:8px;margin-top:4px}
+.levar{background:var(--peach);border-radius:18px;padding:18px}
+.levar h4{font-size:1.05rem;margin-bottom:.5rem}
+.levar ul{margin:0;padding-left:1.1rem;color:#3e4b53;font-size:.92rem}
+.levar li{margin:.2rem 0}
+
+/* equipe */
+.equipe{padding:84px 0}
+.eq-grade{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pro{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pro .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--tealc)}
+.pro .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pro:hover .ph img{transform:scale(1.04)}
+.pro .pc{padding:16px 16px 18px;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.pro h3{font-size:1.08rem}
+.pro .esp-t{font-weight:700;color:var(--ac);font-size:.88rem}
+.pro .reg{font-size:.76rem;color:var(--mute);letter-spacing:.02em}
+.pro p{margin:.2rem 0 .4rem;color:var(--mute);font-size:.88rem;line-height:1.5;flex:1}
+.pro .rt{display:inline-block;align-self:flex-start;font-size:.72rem;font-weight:700;color:var(--teal);background:var(--tealc);padding:.18rem .55rem;border-radius:999px}
+.pro button{min-height:44px;border-radius:12px;border:1.5px solid #cfe0dd;background:#fff;color:var(--teal);font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
+.pro button:hover{background:var(--tealc);border-color:var(--teal)}
+
+/* primeira consulta */
+.primeira{padding:84px 0;background:var(--bg2)}
+.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pc-foto{border-radius:26px;overflow:hidden;aspect-ratio:10/7}
+.pc-foto img{width:100%;height:100%;object-fit:cover}
+.check{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.check label{display:flex;gap:.8rem;align-items:flex-start;min-height:52px;padding:12px 14px;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--teal);flex:none}
+.check b{display:block;font-size:.96rem}
+.check small{display:block;color:var(--mute);font-size:.84rem;line-height:1.4}
+.check label:has(input:checked){border-color:#b9d3cf;background:#f3f9f8}
+.check label:has(input:checked) b{text-decoration:line-through;text-decoration-color:#1f5b5f88}
+.barra-prog{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:.88rem;font-weight:700;color:var(--teal)}
+.barra-prog span{flex:1;height:8px;border-radius:8px;background:#e3dbd2;overflow:hidden}
+.barra-prog span i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:8px;transition:width .4s}
+
+/* convênios e estrutura */
+.estrutura{padding:84px 0}
+.es-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.es-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.es-fotos figure{margin:0;border-radius:20px;overflow:hidden;grid-column:span 2;height:260px}
+.es-fotos img{width:100%;height:100%;object-fit:cover}
+.lista-ic{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.lista-ic li{display:flex;gap:12px;align-items:flex-start}
+.lista-ic i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tealc);color:var(--teal);flex:none}
+.lista-ic i svg{width:20px;height:20px}
+.lista-ic b{display:block}
+.lista-ic span{color:var(--mute);font-size:.92rem}
+.convs{margin-top:28px;padding:20px;border:1px dashed #cdbfb1;border-radius:18px;background:#fff}
+.convs h3{font-size:1.15rem;margin-bottom:.6rem}
+.convs ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.convs li{padding:.45rem .85rem;border-radius:999px;background:var(--bg2);font-weight:600;font-size:.9rem}
+
+/* dúvidas */
+.duvidas{padding:20px 0 84px}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:58px;padding:.7rem 1.2rem;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.6rem var(--f1);color:var(--ac);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 1.2rem 1.1rem;color:var(--mute)}
+.emerg{max-width:820px;margin:18px auto 0;display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:#fdecea;color:#6b1b15;font-size:.93rem}
+.emerg svg{width:22px;height:22px;color:var(--err);margin-top:2px}
+
+/* rodapé */
+.rodape{background:#173f42;color:#d6e7e4;padding:60px 0 28px;font-size:.93rem}
+.rodape .logo{color:#fff}
+.rodape .logo small{color:#a9c9c4}
+.rod-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:36px}
+.rodape h3{font:700 .76rem var(--f2);letter-spacing:.16em;text-transform:uppercase;color:#ffc9b3;margin-bottom:.9rem}
+.rodape p{margin:.7rem 0;color:#c2dad6}
+.rodape a{color:#fff}
+.horario{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+.horario li{display:flex;justify-content:space-between;gap:1rem}
+.horario li span:last-child{color:#a9c9c4;text-align:right}
+.horario a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+.redes{display:flex;gap:.5rem;margin-top:1rem}
+.redes a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff33;color:#fff}
+.redes a:hover{border-color:#ffc9b3;color:#ffc9b3}
+.redes svg{width:20px;height:20px}
+.mapa{border-radius:14px;overflow:hidden;border:1px solid #ffffff26}
+.mapa svg{display:block;width:100%;height:auto}
+.rt-box{margin-top:1rem;padding:12px 14px;border-radius:12px;background:#ffffff12;font-size:.86rem;line-height:1.5}
+.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid #ffffff22;color:#a9c9c4;font-size:.84rem}
+
+/* barra fixa e aviso */
+.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.barra .btn{width:100%;min-height:56px;box-shadow:0 16px 40px -12px #1c2b3399}
+.barra.some{transform:translateY(150%)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-weight:600;font-size:.92rem;padding:.8rem 1.1rem;border-radius:14px;box-shadow:0 18px 40px -12px #0008;max-width:min(92vw,540px);text-align:center;transition:opacity .3s,transform .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.realce{animation:realce 2.4s ease}
+@keyframes realce{0%,100%{box-shadow:0 0 0 0 #b54a2c00}25%,60%{box-shadow:0 0 0 6px #b54a2c66}}
+/* revelação: as fotos aparecem como o sol nascendo no horizonte; o texto já nasce visível */
+.js [data-rv] img{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js [data-rv].in img{clip-path:inset(0)}
+.realce-fixo{box-shadow:0 0 0 4px #b54a2c88!important}
+.dia.sel::before{content:"";position:absolute;inset:0;border-radius:12px;border:2px solid var(--teal);animation:onda .6s ease-out forwards;pointer-events:none}
+@keyframes onda{from{transform:scale(.7);opacity:1}to{transform:scale(1.35);opacity:0}}
+.resumo dd{border-radius:6px;transition:background-color .6s}
+.resumo dd.muda{background:#ffffff26;transition:none}
+.check input:checked{animation:popck .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes popck{50%{transform:scale(1.25)}}
+.btn.mag{transition:transform .2s,background .2s,box-shadow .2s,translate .25s cubic-bezier(.2,.7,.2,1)}
+
+@media (max-width:1120px){
+  .esp-grade{grid-template-columns:repeat(3,1fr)}
+  .eq-grade{grid-template-columns:repeat(3,1fr)}
+  .rod-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:980px){
+  .ag-grid{grid-template-columns:minmax(0,1fr)}
+  .resumo{position:relative;top:auto;order:-1}
+  .conf-grid,.pc-grid,.es-grid{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .foto-hero{max-width:520px}
+}
+@media (max-width:860px){
+  .menu-btn{display:grid}
+  #nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fbf8f4fa;border-bottom:1px solid var(--line);padding:.4rem 20px 1rem;display:none;box-shadow:0 20px 30px -20px #0003}
+  #nav.aberto{display:flex}
+  #nav a{min-height:52px;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .top .btn{margin-left:auto}
+}
+@media (max-width:760px){
+  body{padding-bottom:84px}
+  .barra{display:block}
+  .toast{bottom:88px}
+  .top .btn{display:none}
+  .menu-btn{margin-left:auto}
+  .logo small{display:none}
+  .hero .wrap{padding:22px 0 44px;gap:22px}
+  .foto-hero{order:-1;max-width:none}
+  .foto-hero .moldura{aspect-ratio:2/1;border-radius:24px}
+  .foto-hero .moldura img{object-position:50% 35%}
+  .prox{left:12px;bottom:-22px;padding:10px 14px;animation:none}
+  .prox i{width:38px;height:38px}
+  .hero h1{font-size:2.1rem;margin:1.4rem 0 .7rem}
+  .lead{font-size:1.02rem}
+  .acoes .btn{flex:1 1 100%}
+  .cta-cel{display:flex;width:100%;margin-top:1.1rem}
+  .rapido{margin-top:1rem}
+  .rapido .acoes{display:none}
+  .esp-grade,.eq-grade{grid-template-columns:1fr 1fr}
+  .agendar .wrap{width:calc(100% - 24px)}
+  .agendar .sec-cab{padding:0 8px}
+  .ag-card{padding:18px 12px;border-radius:20px}
+  .cal{border:0;padding:0}
+  .semana,.grade-cal{gap:2px}
+  .dia{aspect-ratio:auto;height:46px;min-width:0}
+  .foto-hero .tag-foto{top:10px;bottom:auto}
+  .trilha{gap:5px}
+  .trilha button{font-size:0;gap:0}
+  .trilha [aria-current="step"] button{font-size:.78rem;gap:6px;white-space:nowrap}
+  .duas{grid-template-columns:1fr}
+  .resumo{padding:18px}
+  .resumo dl div{grid-template-columns:90px 1fr}
+  .es-fotos figure{height:190px}
+  .rod-grid{grid-template-columns:1fr}
+  .conceito{font-size:.8rem}
+}
+@media (max-width:480px){
+  .esp-grade,.eq-grade{grid-template-columns:1fr}
+  .pro{display:grid;grid-template-columns:120px 1fr}
+  .pro .ph{aspect-ratio:auto;height:100%}
+  .opcoes{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-rv] img{clip-path:none}}
+.conceito .volta-quero{padding:0 1rem;border:1.5px solid currentColor;border-radius:999px;text-decoration:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 40 40"><path d="M9 25a11 11 0 0 1 22 0z" fill="#d0603e"/><path d="M20 6v4M8.5 10.5l2.8 2.8M31.5 10.5l-2.8 2.8M4 19h4M32 19h4" stroke="#e8936f" stroke-width="2.2" stroke-linecap="round"/><path d="M5 29h30M11 34h18" stroke="#1f5b5f" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-esteto" viewBox="0 0 24 24"><path d="M6 3v5a4 4 0 0 0 8 0V3M10 12v3a5 5 0 0 0 10 0v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 12h3l1.5-2.5 2 5L14 12h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bebe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11h.01M15 11h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0M12 3.5c-1.5 1.3-1.5 3 0 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-osso" viewBox="0 0 24 24"><path d="M8.5 15.5l7-7M6.2 13.4a2.4 2.4 0 1 0-1.6 4.4 2.4 2.4 0 1 0 4.4-1.6M17.8 10.6a2.4 2.4 0 1 0 1.6-4.4 2.4 2.4 0 1 0-4.4 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pele" viewBox="0 0 24 24"><path d="M12 3.5s6 6.4 6 10.7a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-qualquer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-esq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dir" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.2c-.4 0-.9.5-.9 1.4 0 2.6 3.1 5.8 6 5.8.9 0 1.4-.6 1.4-1l-.1-.6-1.7-.8-.9.9c-1.2-.5-2.4-1.7-2.9-2.9l.9-.9-.8-1.8z" fill="currentColor"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12l2.2 2.2 4.3-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-acesso" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8" fill="currentColor"/><path d="M5 8.5l7 1.3 7-1.3M12 9.8V14l-3 6.5M12 14l3 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-carro" viewBox="0 0 24 24"><path d="M5 16.5h14M6.5 16.5V19M17.5 16.5V19M4.5 16.5v-4l2-5h11l2 5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="13.5" r="1" fill="currentColor"/><circle cx="16" cy="13.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v6L5.4 18.2A1.6 1.6 0 0 0 6.8 20.5h10.4a1.6 1.6 0 0 0 1.4-2.3L13.5 9.5v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="conceito" role="note"><span><b>Projeto conceito de Richards.</b> Clínica Arrebol é uma marca fictícia: este site não está publicado e nada do que você fizer aqui é enviado.</span><a class="volta" href="../index.html#trabalhos">Voltar ao portfólio</a><a class="volta volta-quero" href="../index.html?demo=clinica-arrebol#contato">Quero um site assim</a></div>
+
+<header class="top" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Clínica Arrebol: início"><svg aria-hidden="true"><use href="#i-logo"/></svg><span><b>Clínica Arrebol</b><small>consultas e especialidades</small></span></a>
+    <nav id="nav" aria-label="Seções">
+      <a href="#especialidades">Especialidades</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#primeira">Primeira consulta</a>
+      <a href="#estrutura">Convênios</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn" href="#agendar"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar consulta</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="t-hero">
+  <div class="sol" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Clínica médica · especialidades</span>
+      <h1 id="t-hero">Consulta marcada em <em>1 minuto,</em> sem esperar no telefone.</h1>
+      <p class="lead">Escolha a especialidade, o profissional e um horário livre no calendário. Você confere tudo antes de enviar e já salva o lembrete na agenda do celular.</p>
+      <a class="btn cta-cel" href="#agendar"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar consulta</a>
+      <div class="rapido">
+        <p id="t-rapido">Com qual especialidade você quer consultar?</p>
+        <div class="chips" role="group" aria-labelledby="t-rapido" id="chipsHero"></div>
+        <div class="acoes">
+          <a class="btn" href="#agendar"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar consulta</a>
+          <a class="btn sec" href="#especialidades">Ver especialidades</a>
+        </div>
+      </div>
+      <p class="rt-linha"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span>Responsável técnica: Dra. Helena Prado · CRM/PR 00000 (dados de exemplo)</span></p>
+    </div>
+    <div class="foto-hero">
+      <div class="moldura">
+        <picture>
+          <source media="(max-width:760px)" srcset="img/ar-hero-sm.webp" width="720" height="504">
+          <img src="img/ar-hero.webp" width="760" height="898" alt="Médica de jaleco conversa com um paciente à mesa do consultório" fetchpriority="high">
+        </picture>
+        <span class="tag-foto">foto ilustrativa</span>
+      </div>
+      <div class="prox" aria-live="polite"><i><svg aria-hidden="true"><use href="#i-qualquer"/></svg></i><div><small>Próximo horário livre</small><b id="proxTxt">…</b><small id="proxEsp">horário de exemplo</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="esps" id="especialidades" aria-labelledby="t-esp">
+  <div class="wrap">
+    <div class="sec-cab" data-rv>
+      <span class="eyebrow">Especialidades</span>
+      <h2 id="t-esp">Cuidado do dia a dia <em>em um só lugar</em></h2>
+      <p>Escolha por onde começar. Se não souber qual especialidade procurar, a clínica geral orienta o próximo passo.</p>
+    </div>
+    <div class="esp-grade" id="espGrade"></div>
+  </div>
+</section>
+
+<section class="agendar" id="agendar" aria-labelledby="t-ag">
+  <div class="wrap">
+    <div class="sec-cab" data-rv>
+      <span class="eyebrow">Agendamento</span>
+      <h2 id="t-ag">Quatro escolhas e <em>pronto</em></h2>
+      <p>Os horários desta demonstração são de exemplo. Na versão real, a clínica confirma pelo WhatsApp.</p>
+    </div>
+    <div class="ag-grid">
+      <div class="ag-card" id="agCard">
+        <div id="wiz">
+          <ol class="trilha" id="trilha" aria-label="Etapas do agendamento">
+            <li><button type="button" data-ir="1">Especialidade</button></li>
+            <li><button type="button" data-ir="2">Profissional</button></li>
+            <li><button type="button" data-ir="3">Dia</button></li>
+            <li><button type="button" data-ir="4">Horário</button></li>
+            <li><button type="button" data-ir="5">Seus dados</button></li>
+          </ol>
+
+          <div class="passo" data-p="1">
+            <h3 tabindex="-1">Qual especialidade?</h3>
+            <p class="sub">Toque em uma opção para seguir.</p>
+            <div class="opcoes" id="opEsp"></div>
+          </div>
+
+          <div class="passo" data-p="2" hidden>
+            <h3 tabindex="-1">Com quem?</h3>
+            <p class="sub">Aparecem só os profissionais que atendem a especialidade escolhida.</p>
+            <div class="opcoes" id="opPro"></div>
+            <button type="button" class="voltar" data-ir="1"><svg aria-hidden="true"><use href="#i-esq"/></svg>Trocar especialidade</button>
+          </div>
+
+          <div class="passo" data-p="3" hidden>
+            <h3 tabindex="-1">Qual dia?</h3>
+            <p class="sub">Os dias com bolinha têm horário livre. Use as setas do teclado para andar pelo calendário.</p>
+            <div class="cal">
+              <div class="cal-cab">
+                <button type="button" id="calAnt" aria-label="Mês anterior"><svg aria-hidden="true"><use href="#i-esq"/></svg></button>
+                <b id="calMes" aria-live="polite">mês</b>
+                <button type="button" id="calProx" aria-label="Próximo mês"><svg aria-hidden="true"><use href="#i-dir"/></svg></button>
+              </div>
+              <div class="semana" aria-hidden="true"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
+              <div class="grade-cal" id="calGrade" role="group" aria-label="Dias do mês"></div>
+              <p class="nota" id="calVazio" hidden>Sem horários livres neste mês. Veja o próximo.</p>
+              <div class="legenda"><span><i></i>vários horários</span><span><i class="p"></i>poucos horários</span><span>dias apagados: sem atendimento</span></div>
+            </div>
+            <button type="button" class="voltar" data-ir="2"><svg aria-hidden="true"><use href="#i-esq"/></svg>Trocar profissional</button>
+          </div>
+
+          <div class="passo" data-p="4" hidden>
+            <h3 tabindex="-1" id="tHoras">Qual horário?</h3>
+            <p class="sub" id="subHoras">Horários livres no dia escolhido.</p>
+            <div id="opHoras"></div>
+            <button type="button" class="voltar" data-ir="3"><svg aria-hidden="true"><use href="#i-esq"/></svg>Trocar o dia</button>
+          </div>
+
+          <div class="passo" data-p="5" hidden>
+            <h3 tabindex="-1">Seus dados</h3>
+            <p class="sub">Só o necessário para a clínica confirmar com você.</p>
+            <form id="fAg" novalidate>
+              <div class="campo">
+                <label for="aNome">Nome completo do paciente</label>
+                <input id="aNome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="e-aNome">
+                <p class="erro" id="e-aNome" hidden></p>
+              </div>
+              <div class="duas">
+                <div class="campo">
+                  <label for="aTel">WhatsApp</label>
+                  <input id="aTel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(41) 99999-0000" enterkeyhint="next" aria-describedby="e-aTel">
+                  <p class="erro" id="e-aTel" hidden></p>
+                </div>
+                <div class="campo">
+                  <label for="aMail">E-mail <span>(opcional)</span></label>
+                  <input id="aMail" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com.br" enterkeyhint="next" aria-describedby="e-aMail">
+                  <p class="erro" id="e-aMail" hidden></p>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="aConv">Atendimento</label>
+                <select id="aConv"><option>Particular</option><option>Convênio Exemplo Saúde</option><option>Plano Modelo</option><option>Saúde Demonstração</option><option>Outro convênio</option></select>
+              </div>
+              <fieldset>
+                <legend>É a primeira consulta na clínica?</legend>
+                <div class="radios">
+                  <label class="rd"><input type="radio" name="prim" value="sim" checked><span>Sim</span></label>
+                  <label class="rd"><input type="radio" name="prim" value="nao"><span>Não, já sou paciente</span></label>
+                </div>
+              </fieldset>
+              <label class="aceite"><input type="checkbox" id="aLgpd" aria-describedby="e-aLgpd"><span>Concordo que a clínica use estes dados só para cuidar deste agendamento, como prevê a LGPD.</span></label>
+              <p class="erro" id="e-aLgpd" hidden></p>
+              <button class="btn" type="submit" style="margin-top:18px;width:100%"><svg aria-hidden="true"><use href="#i-ok"/></svg>Confirmar agendamento</button>
+              <button type="button" class="voltar" data-ir="4"><svg aria-hidden="true"><use href="#i-esq"/></svg>Trocar horário</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="conf" id="conf" tabindex="-1" hidden>
+          <span class="ok-sel"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>
+          <h3 id="confT">Consulta pré-agendada!</h3>
+          <p id="confSub">A clínica confirma pelo WhatsApp.</p>
+          <div class="conf-grid">
+            <div>
+              <p class="zap-rot">Na versão real, esta mensagem chega assim:</p>
+              <div class="zap"><div class="zap-top"><i aria-hidden="true">A</i>Clínica Arrebol · WhatsApp</div><div class="bolha"><span id="confMsg"></span><small>agora ✓✓</small></div></div>
+            </div>
+            <div class="btns-ok">
+              <button type="button" class="btn teal" id="btnIcs"><svg aria-hidden="true"><use href="#i-baixar"/></svg>Adicionar à minha agenda</button>
+              <button type="button" class="btn" data-demo="Demonstração: nada foi enviado. No site real, este botão abre o WhatsApp da clínica com a mensagem pronta."><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar pelo WhatsApp</button>
+              <div class="levar" id="confLevar">
+                <h4>O que levar na primeira consulta</h4>
+                <ul><li>Documento com foto</li><li>Carteirinha do convênio, se tiver</li><li>Exames dos últimos 12 meses</li><li>Nome e dose dos remédios que usa</li><li>Chegar 15 minutos antes</li></ul>
+              </div>
+              <button type="button" class="btn sec" id="btnNovo">Agendar outra consulta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="resumo" aria-labelledby="t-res">
+        <h3 id="t-res">Sua consulta</h3>
+        <dl>
+          <div><dt>Especialidade</dt><dd id="rEsp" class="vz">a escolher</dd></div>
+          <div><dt>Profissional</dt><dd id="rPro" class="vz">a escolher</dd></div>
+          <div><dt>Dia</dt><dd id="rDia" class="vz">a escolher</dd></div>
+          <div><dt>Horário</dt><dd id="rHora" class="vz">a escolher</dd></div>
+          <div><dt>Duração</dt><dd id="rDur" class="vz">conforme a especialidade</dd></div>
+        </dl>
+        <p class="nota">O valor da consulta particular e a cobertura do convênio são informados na confirmação. Agenda com horários reais e lembrete automático são recursos sob orçamento.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="equipe" id="equipe" aria-labelledby="t-eq">
+  <div class="wrap">
+    <div class="sec-cab" data-rv>
+      <span class="eyebrow">Equipe</span>
+      <h2 id="t-eq">Quem vai <em>atender você</em></h2>
+      <p>Pessoas fictícias, com fotos ilustrativas. Os números de CRM e RQE são de exemplo.</p>
+    </div>
+    <div class="eq-grade" id="eqGrade"></div>
+  </div>
+</section>
+
+<section class="primeira" id="primeira" aria-labelledby="t-pc">
+  <div class="wrap pc-grid">
+    <div class="pc-foto" data-rv><img src="img/ar-consulta.webp" width="800" height="560" loading="lazy" decoding="async" alt="Mãos de um médico preenchendo uma ficha na prancheta durante a consulta"></div>
+    <div data-rv>
+      <span class="eyebrow">Primeira consulta</span>
+      <h2 id="t-pc" style="margin:.75rem 0 .7rem">O que separar <em>antes de sair</em></h2>
+      <p class="lead">Marque o que já está na bolsa. A lista fica aqui para você conferir no dia.</p>
+      <ul class="check" id="check">
+        <li><label><input type="checkbox"><span><b>Documento com foto</b><small>RG, CNH ou outro documento oficial.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>Carteirinha do convênio</b><small>Se for atender pelo plano. Pode ser a digital, no celular.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>Pedido médico</b><small>Se outro profissional encaminhou você.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>Exames recentes</b><small>Dos últimos 12 meses, mesmo que pareçam não ter relação.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>Lista dos remédios em uso</b><small>Nome e dose. Uma foto das caixas também ajuda.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>Chegar 15 minutos antes</b><small>Para o cadastro na recepção, sem atrasar a consulta.</small></span></label></li>
+      </ul>
+      <div class="barra-prog" aria-live="polite"><span><i id="progI"></i></span><b id="progT">0 de 6 separados</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="estrutura" id="estrutura" aria-labelledby="t-es">
+  <div class="wrap es-grid">
+    <div class="es-fotos" data-rv>
+      <figure><img src="img/ar-espaco.webp" width="900" height="600" loading="lazy" decoding="async" alt="Recepção clara com bancos brancos e uma árvore no centro"></figure>
+      <figure><img src="img/ar-espera.webp" width="900" height="600" loading="lazy" decoding="async" alt="Sala de espera com sofás azul-petróleo"></figure>
+    </div>
+    <div data-rv>
+      <span class="eyebrow">Estrutura e convênios</span>
+      <h2 id="t-es" style="margin:.75rem 0 .7rem">Fácil de chegar, <em>confortável de esperar</em></h2>
+      <ul class="lista-ic">
+        <li><i><svg aria-hidden="true"><use href="#i-acesso"/></svg></i><div><b>Acessível</b><span>Entrada sem degrau, elevador e banheiro adaptado.</span></div></li>
+        <li><i><svg aria-hidden="true"><use href="#i-carro"/></svg></i><div><b>Estacionamento conveniado</b><span>Na mesma quadra. Pergunte na recepção.</span></div></li>
+        <li><i><svg aria-hidden="true"><use href="#i-lab"/></svg></i><div><b>Coleta de exames no local</b><span>Para alguns exames de sangue pedidos na consulta.</span></div></li>
+      </ul>
+      <div class="convs">
+        <h3>Particular e convênios</h3>
+        <ul><li>Convênio Exemplo Saúde</li><li>Plano Modelo</li><li>Saúde Demonstração</li></ul>
+        <p class="nota">Nomes de exemplo. No site real, aparece a lista atual da clínica e o que cada plano cobre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="duvidas" id="duvidas" aria-labelledby="t-duv">
+  <div class="wrap">
+    <div class="sec-cab" style="text-align:center;margin-inline:auto"><span class="eyebrow">Dúvidas</span><h2 id="t-duv">Antes de <em>marcar</em></h2></div>
+    <div class="faq">
+      <details><summary>Preciso de pedido médico para marcar?</summary><p>Não para consultas. Para alguns exames e procedimentos o plano pode pedir encaminhamento; a recepção confirma quando você agendar.</p></details>
+      <details><summary>Como remarco ou cancelo?</summary><p>Responda a mensagem de confirmação no WhatsApp. Pedimos aviso com pelo menos 24 horas de antecedência para liberar o horário para outra pessoa.</p></details>
+      <details><summary>Quanto tempo dura a consulta?</summary><p>Entre 30 e 40 minutos, conforme a especialidade. O tempo aparece no resumo do agendamento.</p></details>
+      <details><summary>Atendem pelo meu convênio?</summary><p>Veja a lista na seção de convênios ou escolha o plano no agendamento: a recepção confere a cobertura antes de confirmar.</p></details>
+      <details><summary>Vocês atendem urgência?</summary><p>Não. A clínica atende consultas agendadas. Em caso de emergência, procure um pronto-socorro ou ligue 192.</p></details>
+    </div>
+    <p class="emerg"><svg aria-hidden="true"><use href="#i-alerta"/></svg><span><b>Emergência?</b> Dor no peito, falta de ar ou desmaio: ligue 192 (SAMU) ou vá ao pronto-socorro mais próximo.</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rod-grid">
+      <div>
+        <a class="logo" href="#topo" aria-label="Clínica Arrebol: voltar ao início"><svg aria-hidden="true"><use href="#i-logo"/></svg><span><b>Clínica Arrebol</b><small>consultas e especialidades</small></span></a>
+        <div class="rt-box">Responsável técnica: Dra. Helena Prado<br>CRM/PR 00000 · RQE 0000<br><span style="color:#a9c9c4">Dados de exemplo para a demonstração.</span></div>
+        <div class="redes">
+          <a href="#" data-demo="Demonstração: no site real, abriria o Instagram da clínica." aria-label="Instagram (exemplo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a>
+          <a href="#" data-demo="Demonstração: no site real, abriria o perfil da clínica no Google Maps." aria-label="Google Maps (exemplo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></a>
+          <a href="#" data-demo="Demonstração: no site real, abriria o WhatsApp da clínica." aria-label="WhatsApp (exemplo)"><svg aria-hidden="true"><use href="#i-zap"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>Horário</h3>
+        <ul class="horario">
+          <li><span>Seg a sex</span><span>7h–19h</span></li>
+          <li><span>Sábado</span><span>8h–12h</span></li>
+          <li><span>Domingo</span><span>fechado</span></li>
+        </ul>
+        <p class="nota" style="color:#a9c9c4">Horários de exemplo.</p>
+      </div>
+      <div>
+        <h3>Navegue</h3>
+        <ul class="horario">
+          <li><a href="#agendar">Agendar consulta</a></li>
+          <li><a href="#equipe">Equipe</a></li>
+          <li><a href="#primeira">O que levar</a></li>
+          <li><a href="#" data-demo="Demonstração: no site real, abriria a política de privacidade da clínica.">Privacidade (LGPD)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Como chegar</h3>
+        <div class="mapa">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Mapa ilustrativo do quarteirão da clínica, sem endereço real">
+            <rect width="320" height="190" fill="#1d4a4d"/>
+            <g fill="#235457"><rect x="12" y="12" width="96" height="66" rx="6"/><rect x="126" y="12" width="84" height="66" rx="6"/><rect x="228" y="12" width="80" height="66" rx="6"/><rect x="12" y="102" width="96" height="76" rx="6"/><rect x="228" y="102" width="80" height="76" rx="6"/></g>
+            <rect x="126" y="102" width="84" height="76" rx="6" fill="#2d6a5a"/>
+            <g stroke="#2f6366" stroke-width="10"><path d="M0 90h320M117 0v190M219 0v190"/></g>
+            <circle cx="168" cy="52" r="22" fill="#d0603e" opacity=".22"/>
+            <path d="M168 26c-8 0-14 6-14 14 0 10 14 24 14 24s14-14 14-24c0-8-6-14-14-14z" fill="#e07a55"/>
+            <circle cx="168" cy="40" r="5" fill="#fff"/>
+            <text x="168" y="145" fill="#cfe5e1" font-family="Figtree,sans-serif" font-size="11" text-anchor="middle">praça</text>
+            <rect x="8" y="160" width="86" height="22" rx="11" fill="#173f42"/><text x="51" y="175" fill="#fff" font-family="Figtree,sans-serif" font-size="10" text-anchor="middle">mapa ilustrativo</text>
+          </svg>
+        </div>
+        <p>Rua Exemplo, 000. Endereço fictício para a demonstração.</p>
+      </div>
+    </div>
+    <div class="base"><span>© Clínica Arrebol · marca fictícia · CNPJ 00.000.000/0001-00 (exemplo)</span><span>Site de demonstração criado por Richards</span></div>
+  </div>
+</footer>
+
+<div class="barra"><a class="btn" href="#agendar"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar consulta</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.self!==window.top||location.protocol==='blob:')$$('.volta').forEach(a=>a.remove());
+const toast=$('#toast');let tt;
+function avisar(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4600)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-demo]');if(!a)return;e.preventDefault();avisar(a.dataset.demo)});
+function irPara(el){if(el)el.scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'})}
+function realcar(el){if(!el)return;const c=reduz?'realce-fixo':'realce';el.classList.remove(c);void el.offsetWidth;el.classList.add(c);clearTimeout(el._rt);el._rt=setTimeout(()=>el.classList.remove(c),2600)}
+const mb=$('.menu-btn'),nav=$('#nav');
+function fecharNav(){nav.classList.remove('aberto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu')}
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('aberto');mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+$$('#nav a').forEach(a=>a.addEventListener('click',fecharNav));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('aberto')){fecharNav();mb.focus()}});
+
+/* ===== dados de exemplo ===== */
+const ESP=[
+ {id:'clinica',nome:'Clínica geral',ic:'i-esteto',dur:30,desc:'Check-up, pressão, diabetes, colesterol e aquele sintoma que você não sabe a quem levar.'},
+ {id:'cardio',nome:'Cardiologia',ic:'i-coracao',dur:40,desc:'Avaliação do coração, pressão alta, palpitações e liberação para atividade física.'},
+ {id:'pediatria',nome:'Pediatria',ic:'i-bebe',dur:40,desc:'Consultas de rotina e acompanhamento do crescimento, do bebê ao adolescente.'},
+ {id:'orto',nome:'Ortopedia',ic:'i-osso',dur:30,desc:'Dores na coluna e nas articulações, lesões do esporte e do dia a dia.'},
+ {id:'dermato',nome:'Dermatologia',ic:'i-pele',dur:30,desc:'Pele, cabelo e unhas: manchas, acne, queda de cabelo e avaliação de pintas.'}
+];
+const PROS=[
+ {id:'helena',nome:'Dra. Helena Prado',art:'a',esp:['clinica'],foto:'ar-helena',crm:'CRM/PR 00000',rqe:'RQE 0000',rt:true,dias:[1,2,3,4,5],sab:true,bio:'Medicina de família. Atende adultos e idosos, com foco em prevenção e no acompanhamento de doenças crônicas.'},
+ {id:'otavio',nome:'Dr. Otávio Mendes',art:'o',esp:['cardio','clinica'],foto:'ar-otavio',crm:'CRM/PR 00001',rqe:'RQE 0001',dias:[1,3,5],bio:'Cardiologia clínica. Pressão alta, colesterol e avaliação antes de começar exercícios.'},
+ {id:'lucia',nome:'Dra. Lúcia Andrade',art:'a',esp:['pediatria'],foto:'ar-lucia',crm:'CRM/PR 00002',rqe:'RQE 0002',dias:[1,2,4,5],sab:true,bio:'Pediatria geral. Consultas de rotina, orientação aos pais e acompanhamento do desenvolvimento.'},
+ {id:'rafael',nome:'Dr. Rafael Torres',art:'o',esp:['orto'],foto:'ar-rafael',crm:'CRM/PR 00003',rqe:'RQE 0003',dias:[2,4],bio:'Ortopedia e traumatologia. Coluna, joelho, ombro e lesões de quem pratica esporte.'},
+ {id:'mei',nome:'Dra. Mei Nakamura',art:'a',esp:['dermato'],foto:'ar-mei',crm:'CRM/PR 00004',rqe:'RQE 0004',dias:[1,3,4],bio:'Dermatologia clínica. Avaliação de pintas, acne, manchas e queda de cabelo.'}
+];
+const EM={},PM={};ESP.forEach(e=>EM[e.id]=e);PROS.forEach(p=>PM[p.id]=p);
+const DS=['dom','seg','ter','qua','qui','sex','sáb'],DL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const MANHA=['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30'],TARDE=['13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
+const p2=n=>String(n).padStart(2,'0');
+const hoje=new Date();hoje.setHours(0,0,0,0);const LIM=new Date(hoje.getTime()+45*864e5);
+function hsh(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function atende(p,d){const w=d.getDay();return w===6?!!p.sab:w!==0&&p.dias.includes(w)}
+function cheio(p,d){return hsh(p.id+d.toDateString())%9===0}
+function livres(p,d){if(d<=hoje||d>LIM||!atende(p,d)||cheio(p,d))return[];const base=d.getDay()===6?MANHA:[...MANHA,...TARDE];return base.filter((h,i)=>hsh(p.id+d.toDateString()+h)%10>=4)}
+const diaTxt=d=>DL[d.getDay()]+', '+p2(d.getDate())+'/'+p2(d.getMonth()+1);
+
+/* ===== estado do agendamento ===== */
+const st={esp:null,pro:null,dia:null,hora:null,proFinal:null,passo:1};
+function candidatos(){if(!st.esp)return[];const ps=PROS.filter(p=>p.esp.includes(st.esp));return st.pro&&st.pro!=='qualquer'?[PM[st.pro]]:ps}
+function mapaDia(d){const m={};candidatos().forEach(p=>livres(p,d).forEach(h=>(m[h]=m[h]||[]).push(p.id)));return m}
+
+/* ===== conteúdo gerado ===== */
+$('#chipsHero').innerHTML=ESP.map(e=>`<button type="button" class="chip" data-esp="${e.id}"><svg aria-hidden="true"><use href="#${e.ic}"/></svg>${e.nome}</button>`).join('');
+$('#espGrade').innerHTML=ESP.map(e=>`<article class="esp" data-rv><i><svg aria-hidden="true"><use href="#${e.ic}"/></svg></i><h3>${e.nome}</h3><p>${e.desc}</p><button type="button" data-esp="${e.id}" aria-label="Agendar ${e.nome}">Agendar <svg aria-hidden="true"><use href="#i-seta"/></svg></button></article>`).join('');
+$('#eqGrade').innerHTML=PROS.map(p=>`<article class="pro" data-rv><div class="ph"><img src="img/${p.foto}.webp" width="440" height="550" loading="lazy" decoding="async" alt="Retrato ilustrativo de ${p.nome}"><span class="tag-foto">foto ilustrativa</span></div><div class="pc"><h3>${p.nome}</h3><span class="esp-t">${p.esp.map(e=>EM[e].nome).join(' e ')}</span><span class="reg">${p.crm} · ${p.rqe} (exemplo)</span>${p.rt?'<span class="rt">Responsável técnica</span>':''}<p>${p.bio}</p><button type="button" data-com="${p.id}">Agendar com ${p.art==='a'?'a':'o'} ${p.nome.split(' ').slice(0,2).join(' ')}</button></div></article>`).join('');
+$('#opEsp').innerHTML=ESP.map(e=>`<button type="button" class="opc" data-v="${e.id}" aria-pressed="false"><i><svg aria-hidden="true"><use href="#${e.ic}"/></svg></i><span><b>${e.nome}</b><small>consulta de ${e.dur} min</small></span><span class="ok-m" aria-hidden="true"><svg><use href="#i-ok"/></svg></span></button>`).join('');
+
+/* próximo horário livre (hero) */
+(function(){for(let i=1;i<30;i++){const d=new Date(hoje.getTime()+i*864e5);for(const e of ESP){const ps=PROS.filter(p=>p.esp.includes(e.id));let melhor=null;ps.forEach(p=>{const l=livres(p,d)[0];if(l&&(!melhor||l<melhor))melhor=l});if(melhor){$('#proxTxt').textContent=(i===1?'Amanhã':DL[d.getDay()][0].toUpperCase()+DL[d.getDay()].slice(1)+', '+p2(d.getDate())+'/'+p2(d.getMonth()+1))+', '+melhor;$('#proxEsp').textContent=e.nome+' · horário de exemplo';return}}}})();
+
+/* ===== passos ===== */
+const trilha=$$('#trilha li');
+function irPasso(n,foco=true){st.passo=n;$$('.passo').forEach(p=>{const on=+p.dataset.p===n;if(on&&p.hidden){p.hidden=false;if(!reduz){p.classList.remove('entra');void p.offsetWidth;p.classList.add('entra')}}else if(!on)p.hidden=true});
+  trilha.forEach((li,i)=>{const k=i+1;li.classList.toggle('feito',k<n||(k===n&&false));if(k===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');const b=li.querySelector('button');const pode=k<n;b.disabled=!pode&&k!==n;b.setAttribute('aria-label',`Etapa ${k}: ${b.textContent}${k<n?' (feita, voltar para ela)':k===n?' (atual)':''}`)});
+  if(n===3)pintarCal();if(n===4)pintarHoras();if(n===2)pintarPros();
+  if(foco){const h=$(`.passo[data-p="${n}"] h3`);h.focus({preventScroll:true});const r=$('#agCard').getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)irPara($('#agCard'))}
+  pintarResumo()}
+$('#trilha').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&+b.dataset.ir<st.passo)irPasso(+b.dataset.ir)});
+$$('.voltar').forEach(b=>b.addEventListener('click',()=>irPasso(+b.dataset.ir)));
+function marcar(cont,v){$$('[aria-pressed]',cont).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))}
+function escolherEsp(id,avancar=true){if(st.esp!==id){st.pro=null;st.dia=null;st.hora=null;st.proFinal=null}st.esp=id;marcar($('#opEsp'),id);pintarResumo();if(avancar)setTimeout(()=>irPasso(2),reduz?0:220)}
+$('#opEsp').addEventListener('click',e=>{const b=e.target.closest('.opc');if(b)escolherEsp(b.dataset.v)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-esp]');if(!b)return;escolherEsp(b.dataset.esp,false);irPasso(2,false);irPara($('#agendar'));setTimeout(()=>{$('.passo[data-p="2"] h3').focus({preventScroll:true})},reduz?0:500)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-com]');if(!b)return;const p=PM[b.dataset.com];escolherEsp(p.esp[0],false);st.pro=p.id;irPasso(3,false);irPara($('#agendar'));setTimeout(()=>$('.passo[data-p="3"] h3').focus({preventScroll:true}),reduz?0:500);avisar('Agenda de '+p.nome+' aberta. Escolha o dia.')});
+
+function pintarPros(){const ps=PROS.filter(p=>p.esp.includes(st.esp));
+  $('#opPro').innerHTML=ps.map(p=>`<button type="button" class="opc" data-v="${p.id}" aria-pressed="${st.pro===p.id}"><img src="img/${p.foto}.webp" width="440" height="550" alt=""><span><b>${p.nome}</b><small>${p.crm} (exemplo)</small><small>Atende ${diasTxt(p)}</small></span><span class="ok-m" aria-hidden="true"><svg><use href="#i-ok"/></svg></span></button>`).join('')+
+  `<button type="button" class="opc" data-v="qualquer" aria-pressed="${st.pro==='qualquer'}"><i><svg aria-hidden="true"><use href="#i-qualquer"/></svg></i><span><b>Primeiro horário livre</b><small>Com quem tiver agenda antes</small></span><span class="ok-m" aria-hidden="true"><svg><use href="#i-ok"/></svg></span></button>`}
+function diasTxt(p){const l=p.dias.map(d=>DS[d]);if(p.sab)l.push('sáb');return l.length>1?l.slice(0,-1).join(', ')+' e '+l[l.length-1]:l[0]}
+$('#opPro').addEventListener('click',e=>{const b=e.target.closest('.opc');if(!b)return;if(st.pro!==b.dataset.v){st.dia=null;st.hora=null;st.proFinal=null}st.pro=b.dataset.v;marcar($('#opPro'),st.pro);pintarResumo();setTimeout(()=>irPasso(3),reduz?0:220)});
+
+/* calendário */
+let mesVis=new Date(hoje.getFullYear(),hoje.getMonth(),1);
+function pintarCal(){const ano=mesVis.getFullYear(),m=mesVis.getMonth();$('#calMes').textContent=MESES[m][0].toUpperCase()+MESES[m].slice(1)+' de '+ano;
+  const ini=new Date(ano,m,1).getDay(),nd=new Date(ano,m+1,0).getDate();let html='';
+  for(let i=0;i<ini;i++)html+='<span aria-hidden="true"></span>';
+  for(let d=1;d<=nd;d++){const dt=new Date(ano,m,d);const n=Object.keys(mapaDia(dt)).length;const sel=st.dia&&dt.getTime()===st.dia.getTime();
+    const lbl=`${DL[dt.getDay()]}, ${d} de ${MESES[m]}: ${n?n+(n>1?' horários livres':' horário livre'):'sem horários'}`;
+    html+=`<button type="button" class="dia${n&&n<5?' poucos':''}${sel?' sel':''}${dt.getTime()===hoje.getTime()?' hoje':''}" data-t="${dt.getTime()}" aria-label="${lbl}" aria-pressed="${!!sel}" tabindex="-1"${n?'':' disabled'}>${d}${n?'<i aria-hidden="true"></i>':''}</button>`}
+  $('#calGrade').innerHTML=html;
+  const ok=$$('#calGrade .dia:not(:disabled)');const alvo=$('#calGrade .dia.sel')||ok[0];if(alvo)alvo.tabIndex=0;
+  $('#calAnt').disabled=ano===hoje.getFullYear()&&m===hoje.getMonth();$('#calProx').disabled=new Date(ano,m+1,1)>LIM;$('#calVazio').hidden=ok.length>0}
+$('#calAnt').addEventListener('click',()=>{mesVis=new Date(mesVis.getFullYear(),mesVis.getMonth()-1,1);pintarCal()});
+$('#calProx').addEventListener('click',()=>{mesVis=new Date(mesVis.getFullYear(),mesVis.getMonth()+1,1);pintarCal()});
+$('#calGrade').addEventListener('click',e=>{const b=e.target.closest('.dia');if(!b||b.disabled)return;st.dia=new Date(+b.dataset.t);st.hora=null;st.proFinal=null;$$('#calGrade .dia').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',String(x===b))});pintarResumo();setTimeout(()=>irPasso(4),reduz?0:220)});
+$('#calGrade').addEventListener('keydown',e=>{const passos={ArrowRight:1,ArrowLeft:-1,ArrowDown:7,ArrowUp:-7}[e.key];if(!passos)return;e.preventDefault();const todos=$$('#calGrade .dia');let i=todos.indexOf(document.activeElement);if(i<0)return;let j=i+passos;const dir=Math.sign(passos);while(todos[j]&&todos[j].disabled)j+=dir;if(!todos[j]){if(dir>0&&!$('#calProx').disabled){$('#calProx').click();const f=$('#calGrade .dia:not(:disabled)');f&&(f.tabIndex=0,f.focus())}return}todos.forEach(x=>x.tabIndex=-1);todos[j].tabIndex=0;todos[j].focus()});
+
+/* horários */
+function pintarHoras(){const m=mapaDia(st.dia);const hs=Object.keys(m).sort();$('#tHoras').textContent='Qual horário?';$('#subHoras').textContent=diaTxt(st.dia)+': '+hs.length+(hs.length>1?' horários livres.':' horário livre.');
+  const g=(t,l)=>l.length?`<p class="turno">${t}</p><div class="horas">`+l.map(h=>{const quem=st.pro==='qualquer'?PM[m[h][0]].nome.split(' ').slice(0,2).join(' '):'';return`<button type="button" class="hora" data-v="${h}" aria-pressed="${st.hora===h}" aria-label="${h}${quem?' com '+quem:''}">${h}${quem?'<small>'+quem+'</small>':''}</button>`}).join('')+'</div>':'';
+  $('#opHoras').innerHTML=g('Manhã',hs.filter(h=>h<'12'))+g('Tarde',hs.filter(h=>h>'12'))}
+$('#opHoras').addEventListener('click',e=>{const b=e.target.closest('.hora');if(!b)return;st.hora=b.dataset.v;st.proFinal=st.pro==='qualquer'?mapaDia(st.dia)[st.hora][0]:st.pro;marcar($('#opHoras'),st.hora);pintarResumo();setTimeout(()=>irPasso(5),reduz?0:220)});
+
+function pintarResumo(){const set=(id,v,vz)=>{const el=$('#'+id),t=v||vz;if(el.textContent!==t&&v&&!reduz){el.classList.add('muda');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('muda')))}el.textContent=t;el.classList.toggle('vz',!v)};
+  set('rEsp',st.esp&&EM[st.esp].nome,'a escolher');
+  set('rPro',st.proFinal?PM[st.proFinal].nome:st.pro==='qualquer'?'Primeiro horário livre':st.pro&&PM[st.pro].nome,'a escolher');
+  set('rDia',st.dia&&diaTxt(st.dia),'a escolher');set('rHora',st.hora,'a escolher');set('rDur',st.esp&&EM[st.esp].dur+' minutos','conforme a especialidade')}
+
+/* dados e confirmação */
+function mascara(i){i.addEventListener('input',()=>{const d=i.value.replace(/\D/g,'').slice(0,11);let v=d;if(d.length>2)v='('+d.slice(0,2)+') '+d.slice(2);if(d.length>6)v='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);i.value=v})}
+mascara($('#aTel'));
+function erro(inp,msg){const e=$('#e-'+inp.id);if(msg){e.textContent=msg;e.hidden=false;inp.setAttribute('aria-invalid','true')}else{e.hidden=true;inp.removeAttribute('aria-invalid')}return!msg}
+['aNome','aTel','aMail'].forEach(id=>$('#'+id).addEventListener('input',()=>{if($('#'+id).getAttribute('aria-invalid'))erro($('#'+id),'')}));
+$('#aLgpd').addEventListener('change',()=>erro($('#aLgpd'),''));
+$('#fAg').addEventListener('submit',e=>{e.preventDefault();let pri=null;const marca=(c,m)=>{if(!erro(c,m)&&!pri)pri=c};
+  const nome=$('#aNome').value.trim();
+  marca($('#aNome'),nome.length<3?'Escreva o nome do paciente.':nome.split(/\s+/).length<2?'Escreva nome e sobrenome, como no documento.':'');
+  marca($('#aTel'),$('#aTel').value.replace(/\D/g,'').length<10?'Confira o WhatsApp com DDD, por exemplo (41) 99999-0000.':'');
+  const em=$('#aMail').value.trim();marca($('#aMail'),em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?'Confira o e-mail, por exemplo voce@exemplo.com.br, ou deixe em branco.':'');
+  marca($('#aLgpd'),$('#aLgpd').checked?'':'Para seguir, marque que concorda com o uso dos dados só para este agendamento.');
+  if(pri){pri.focus();return}
+  confirmar()});
+function msg(){const prim=$('input[name="prim"]:checked').value==='sim';return`*Agendamento · Clínica Arrebol*\n\nEspecialidade: ${EM[st.esp].nome}\nProfissional: ${PM[st.proFinal].nome}\nDia: ${diaTxt(st.dia)} às ${st.hora}\nAtendimento: ${$('#aConv').value}\nPrimeira consulta: ${prim?'sim':'não'}\n\nPaciente: ${$('#aNome').value.trim()}\nWhatsApp: ${$('#aTel').value}${$('#aMail').value.trim()?'\nE-mail: '+$('#aMail').value.trim():''}`}
+function confirmar(){$('#confT').textContent='Consulta pré-agendada, '+$('#aNome').value.trim().split(/\s+/)[0]+'!';
+  $('#confSub').textContent=`${EM[st.esp].nome} com ${PM[st.proFinal].nome}, ${diaTxt(st.dia)} às ${st.hora}. A clínica confirma pelo WhatsApp.`;
+  $('#confMsg').textContent=msg();$('#confLevar').hidden=$('input[name="prim"]:checked').value!=='sim';
+  $('#wiz').hidden=true;const c=$('#conf');c.hidden=false;if(!reduz){c.classList.remove('passo','entra');void c.offsetWidth;c.classList.add('passo','entra')}c.focus({preventScroll:true});const r=$('#agCard').getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)irPara($('#agCard'))}
+function dobra(l){const enc=new TextEncoder();if(enc.encode(l).length<=75)return l;let out='',cur='',n=0;for(const ch of l){const b=enc.encode(ch).length;if(n+b>(out?74:75)){out+=(out?'\r\n ':'')+cur;cur='';n=0}cur+=ch;n+=b}return out+(out?'\r\n ':'')+cur}
+function ics(){const[hh,mm]=st.hora.split(':').map(Number);const ini=new Date(st.dia);ini.setHours(hh,mm,0,0);const fim=new Date(ini.getTime()+EM[st.esp].dur*6e4);
+  const f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';
+  const z=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const e=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+  const pro=PM[st.proFinal];
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Richards//Demo Clinica Arrebol//PT','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+    'UID:'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'@exemplo.com.br','DTSTAMP:'+z,'DTSTART:'+f(ini),'DTEND:'+f(fim),
+    'SUMMARY:'+e('Consulta de '+EM[st.esp].nome+' · Clínica Arrebol (demonstração)'),
+    'DESCRIPTION:'+e('Com '+pro.nome+'.\nLeve documento com foto, carteirinha do convênio, exames recentes e a lista dos remédios em uso. Chegue 15 minutos antes.\nEvento de demonstração: marca fictícia, projeto conceito de Richards.'),
+    'LOCATION:'+e('Rua Exemplo, 000 (endereço fictício)'),
+    'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+e('Consulta na Clínica Arrebol em 2 horas'),'END:VALARM','END:VEVENT','END:VCALENDAR'].map(dobra).join('\r\n')+'\r\n'}
+$('#btnIcs').addEventListener('click',()=>{const blob=new Blob([ics()],{type:'text/calendar;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='consulta-clinica-arrebol.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);avisar('Arquivo de agenda baixado. Abra-o para salvar a consulta no calendário do celular ou do computador.')});
+$('#btnNovo').addEventListener('click',()=>{Object.assign(st,{esp:null,pro:null,dia:null,hora:null,proFinal:null});$('#fAg').reset();marcar($('#opEsp'),'');$('#conf').hidden=true;$('#wiz').hidden=false;mesVis=new Date(hoje.getFullYear(),hoje.getMonth(),1);irPasso(1)});
+
+/* checklist da primeira consulta */
+const chk=$$('#check input');function prog(){const n=chk.filter(c=>c.checked).length;$('#progI').style.width=(n/chk.length*100)+'%';$('#progT').textContent=n===chk.length?'Tudo separado. Boa consulta!':n+' de '+chk.length+' separados'}
+chk.forEach(c=>c.addEventListener('change',prog));prog();
+
+/* barra fixa do celular */
+const barra=$('.barra');if('IntersectionObserver' in window){const vis=new Set();const ob=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));const h=vis.size>0;barra.classList.toggle('some',h);barra.inert=h},{rootMargin:'-80px 0px -84px 0px'});ob.observe($('#agendar'));ob.observe($('.rapido'));ob.observe($('.cta-cel'))}
+
+/* revelação */
+if('IntersectionObserver' in window&&!reduz){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});$$('[data-rv]').forEach(el=>io.observe(el))}else $$('[data-rv]').forEach(el=>el.classList.add('in'));
+
+irPasso(1,false);
+
+/* ===== botões magnéticos (só com mouse) ===== */
+if(matchMedia('(pointer:fine)').matches&&!reduz)$$('.hero .btn,.top .btn,#fAg .btn').forEach(b=>{b.classList.add('mag');b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.16).toFixed(1)+'px '+((e.clientY-r.top-r.height/2)*.26).toFixed(1)+'px'});b.addEventListener('pointerleave',()=>{b.style.translate=''})});
+
+/* ===== tour guiado (chamado pelo visualizador do portfólio) =====
+   cada passo fecha o que o anterior abriu, rola até o alvo e realça, mesmo se ele já estiver na tela */
+function prepTour(){fecharNav()}
+const TOUR={
+  agendar(){prepTour();if($('#wiz').hidden)$('#btnNovo').click();else irPasso(1,false);irPara($('#agendar'));setTimeout(()=>{realcar($('#agCard'));realcar($('#opEsp'))},reduz?0:700)},
+  calendario(){prepTour();if($('#wiz').hidden)$('#btnNovo').click();escolherEsp('cardio',false);st.pro='qualquer';irPasso(3,false);irPara($('#agendar'));
+    setTimeout(()=>{realcar($('.cal'));setTimeout(()=>{const d=$('#calGrade .dia:not(:disabled)');if(d)d.click();setTimeout(()=>realcar($('#opHoras')),reduz?0:400)},reduz?0:700)},reduz?0:700)},
+  agenda(){prepTour();if($('#wiz').hidden)$('#btnNovo').click();escolherEsp('clinica',false);st.pro='helena';const ok=()=>{for(let i=1;i<40;i++){const d=new Date(hoje.getTime()+i*864e5);const m=mapaDia(d);const h=Object.keys(m).sort()[0];if(h){st.dia=d;st.hora=h;st.proFinal='helena';return}}};ok();$('#aNome').value='Ana Souza';$('#aTel').value='(41) 99999-0000';$('#aLgpd').checked=true;irPasso(5,false);confirmar();irPara($('#agendar'));setTimeout(()=>realcar($('#btnIcs')),reduz?0:700)},
+  primeira(){prepTour();irPara($('#primeira'));setTimeout(()=>{realcar($('#check'));const cs=chk.filter(c=>!c.checked).slice(0,2);if(!cs.length)chk.forEach(c=>c.checked=false);(cs.length?cs:chk.slice(0,2)).forEach((c,k)=>setTimeout(()=>{c.checked=true;prog()},reduz?0:250+k*300));if(!cs.length)prog()},reduz?0:700)}
+};
+addEventListener('message',e=>{const d=e.data;if(d&&d.tipo==='tour'&&TOUR[d.id])TOUR[d.id]()});
+const hs=location.hash.match(/^#tour=([\w-]+)/);if(hs&&TOUR[hs[1]])setTimeout(()=>TOUR[hs[1]](),400);
+</script>
+</body>
+</html>

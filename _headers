@@ -1,0 +1,28 @@
+# Cabeçalhos HTTP da Cloudflare (Workers com arquivos estáticos).
+# Cada bloco vale para os caminhos que combinam com a primeira linha.
+# Páginas .html não têm regra de cache aqui: a Cloudflare já manda
+# "public, max-age=0, must-revalidate", ou seja, o navegador sempre confere se há versão nova.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'
+  Strict-Transport-Security: max-age=31536000
+
+# CSS e JS: o navegador guarda, mas confere a cada visita se mudou (se não mudou, não baixa de novo).
+# Assim uma página nova nunca abre com um CSS ou JS velho, e não é preciso lembrar de nada ao publicar.
+/assets/*
+  Cache-Control: no-cache
+
+# Fotos, capas e imagens de compartilhamento dos demos: 1 dia, com atualização em segundo plano por 7 dias
+# (assim uma capa refeita com o mesmo nome chega logo a quem já visitou).
+/demos/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/demos/capas/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/demos/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

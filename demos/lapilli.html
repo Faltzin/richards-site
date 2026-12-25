@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lapilli · pizza napolitana em BH · conceito Richards</title>
+<meta name="description" content="Demonstração de Richards: site da Lapilli, pizzaria napolitana fictícia em Belo Horizonte, com cardápio e alérgenos, monte sua pizza e reserva de mesa.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f0e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1310" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lapilli (projeto conceito de Richards)">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lapilli · pizza napolitana em BH (projeto conceito de Richards)">
+<meta property="og:description" content="Pizzaria napolitana fictícia em Belo Horizonte: cardápio com alérgenos, monte sua pizza com preço ao vivo e reserva de mesa. Demonstração de Richards.">
+<meta property="og:image" content="https://siterichards.com.br/demos/og/lapilli.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pizza napolitana ilustrada com borda pintadinha e o nome Lapilli, projeto conceito de Richards">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lapilli · pizza napolitana em BH (projeto conceito de Richards)">
+<meta name="twitter:description" content="Pizzaria napolitana fictícia em Belo Horizonte: cardápio com alérgenos, monte sua pizza com preço ao vivo e reserva de mesa.">
+<meta name="twitter:image" content="https://siterichards.com.br/demos/og/lapilli.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e9b86f'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23c8321e'/%3E%3Ccircle cx='24' cy='26' r='6' fill='%23fffaee'/%3E%3Ccircle cx='41' cy='38' r='6.5' fill='%23fffaee'/%3E%3Cpath d='M36 15c6 2 7 9 1 13-6-2-7-9-1-13z' fill='%232f7d32'/%3E%3Ccircle cx='9' cy='30' r='2.6' fill='%233a1f14'/%3E%3Ccircle cx='50' cy='13' r='2.2' fill='%233a1f14'/%3E%3Ccircle cx='47' cy='54' r='2.4' fill='%233a1f14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Shrikhand&amp;display=swap"></noscript>
+<script>(function(d){var h=d.documentElement,t=null;h.classList.add('js');try{t=localStorage.getItem('lapilli-tema')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';h.setAttribute('data-theme',t);var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,p=false;try{p=!sessionStorage.getItem('lapilli-pre');sessionStorage.setItem('lapilli-pre','1')}catch(e){p=false}if(p&&!rm){h.classList.add('pre-on');setTimeout(function(){h.classList.add('pre-fim')},1200)}
+/* fontes e tarefas pesadas só após a 1ª pintura */
+var fila=[],ok=0;function solta(){if(ok)return;ok=1;fila.forEach(function(f){setTimeout(f,0)})}
+window.aposPintura=function(f){ok?setTimeout(f,0):fila.push(f)};
+try{new PerformanceObserver(function(l){if(l.getEntriesByName('first-contentful-paint').length)solta()}).observe({type:'paint',buffered:true})}catch(e){}setTimeout(solta,1500);
+aposPintura(function(){var l=d.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Shrikhand&display=swap';l.media='print';l.onload=function(){l.media='all'};d.head.appendChild(l)})})(document)</script>
+<style>
+/* ===== FONTES DE RESERVA (mesma largura, sem salto) ===== */
+@font-face{font-family:'Shrikhand F';src:local('Georgia Bold Italic'),local('Georgia-BoldItalic');size-adjust:100.4%;ascent-override:102.6%;descent-override:42.8%;line-gap-override:0%}
+@font-face{font-family:'Ins F';src:local('Arial'),local('ArialMT');size-adjust:99.9%;ascent-override:97.1%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:'Ins F';src:local('Arial Bold'),local('Arial-BoldMT');font-weight:600 700;size-adjust:97%;ascent-override:100%;descent-override:25.8%;line-gap-override:0%}
+/* ===== BASE E TEMAS ===== */
+:root{--bg:#f7f0e1;--bg2:#efe3c8;--papel:#fffaf1;--ink:#2b1a12;--mute:#6b5446;--linha:#e2d1b0;--tomate:#c8321e;--tomate-tx:#b52b18;--manj:#2f6a35;--ouro:#e8a33a;--escuro:#2b1a12;--escuro-tx:#f7f0e1;--escuro-mute:#dcc9ae;--monte:#c8321e;--btn-tx:#fff;--sombra:0 24px 50px -28px rgba(70,30,10,.5);--f1:'Shrikhand','Shrikhand F',Georgia,serif;--f2:'Instrument Sans','Ins F',system-ui,sans-serif;--r:24px;--topo:72px;--ease:cubic-bezier(.2,.8,.2,1);--mola:cubic-bezier(.3,1.4,.5,1);--mola2:cubic-bezier(.3,1.6,.5,1);color-scheme:light}
+[data-theme=dark]{--bg:#1c1310;--bg2:#251a15;--papel:#2c1f19;--ink:#f8efdf;--mute:#cdb9a3;--linha:#4a362b;--tomate:#ff6b4f;--tomate-tx:#ff7d63;--manj:#8fcf7a;--ouro:#f2b65a;--escuro:#120c0a;--escuro-tx:#f8efdf;--escuro-mute:#cdb9a3;--monte:#43160e;--btn-tx:#1c1310;--sombra:0 24px 50px -24px rgba(0,0,0,.75);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--topo) + 14px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f2);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+svg{flex:none}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:10px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.05}
+h2{font:400 clamp(2rem,1.15rem + 3vw,3.5rem)/1.04 var(--f1);letter-spacing:-.005em;text-wrap:balance}
+h3{font:700 1.2rem/1.25 var(--f2)}
+p{margin:0}
+.rotulo{display:inline-flex;align-items:center;gap:.6rem;font:700 .78rem/1.2 var(--f2);letter-spacing:.18em;text-transform:uppercase;color:var(--tomate-tx);margin:0 0 .9rem}
+.rotulo::before{content:"";width:24px;height:2px;background:currentColor;border-radius:2px}
+.legenda{font-size:.85rem;color:var(--mute);margin-top:1.2rem}
+.nota{font-size:.85rem;color:var(--mute);line-height:1.45}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ===== FAIXA CONCEITO ===== */
+.conceito{background:#2b1a12;color:#f7f0e1;font-size:.84rem;line-height:1.45;text-align:center;padding:.4rem 1rem;display:flex;gap:.2rem 1rem;justify-content:center;align-items:center;flex-wrap:wrap;position:relative;z-index:60}
+.conceito b{color:#fff}
+.conceito a{display:inline-flex;align-items:center;min-height:44px;color:#f2b65a;font-weight:700}
+.conceito .volta-quero{padding:0 1rem;border:1.5px solid currentColor;border-radius:999px;text-decoration:none}
+.pular{position:absolute;left:12px;top:-80px;z-index:100;background:var(--ink);color:var(--bg);padding:.8rem 1.1rem;border-radius:12px;font-weight:700;text-decoration:none}
+.pular:focus{top:12px}
+
+/* ===== PROGRESSO, PRELOADER E CURSOR ===== */
+.progresso{position:fixed;left:0;right:0;top:0;height:4px;z-index:80;pointer-events:none}
+.progresso i{display:block;height:100%;background:linear-gradient(90deg,#2f6a35,#e8a33a 55%,#c8321e);transform:scaleX(0);transform-origin:0 50%}
+.pre{display:none}
+.pre-on .pre{display:flex;align-items:center;gap:.7rem;position:fixed;left:50%;bottom:22px;z-index:95;transform:translateX(-50%);background:var(--papel);color:var(--ink);border:1.5px solid var(--linha);border-radius:999px;padding:.4rem 1.15rem .4rem .4rem;box-shadow:var(--sombra);font-weight:700;font-size:.92rem;overflow:hidden;animation:preEntra .35s var(--ease) both;transition:opacity .35s,transform .35s,visibility 0s .35s}
+.pre svg{width:40px;height:40px;animation:gira 1.2s linear infinite}
+.pre i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--tomate);transform-origin:0 50%;animation:preBarra 1.1s ease-out both}
+.pre-fim .pre{opacity:0;transform:translate(-50%,18px);visibility:hidden}
+@keyframes preEntra{from{opacity:0;transform:translate(-50%,18px)}}
+@keyframes preBarra{from{transform:scaleX(0)}}
+@keyframes gira{to{transform:rotate(1turn)}}
+
+/* ===== TOPO ===== */
+.topo{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.topo-in{display:flex;align-items:center;gap:.8rem;min-height:var(--topo)}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);min-height:48px;margin-right:auto}
+.logo svg{width:46px;height:46px}
+.logo-t{display:block;font:400 1.65rem/1 var(--f1);color:var(--tomate-tx)}
+.logo-sub{display:block;font:700 .6rem/1 var(--f2);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+.nav{display:flex;gap:.1rem}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;text-decoration:none;font-weight:600;font-size:.97rem;position:relative}
+.nav a::after{content:"";position:absolute;left:.75rem;right:.75rem;bottom:7px;height:2px;background:var(--tomate);border-radius:2px;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.tema{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--linha);background:var(--papel);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .3s}
+.tema:hover{transform:rotate(-14deg)}
+.tema svg{width:22px;height:22px}
+.tema .i-l{display:none}
+[data-theme=dark] .tema .i-s{display:none}
+[data-theme=dark] .tema .i-l{display:block}
+.btn-top{min-height:46px;padding:0 1.15rem;font-size:.95rem}
+.menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--linha);background:var(--papel);cursor:pointer;place-items:center;flex:none}
+.menu-btn span{display:block;width:20px;height:2px;background:currentColor;margin:4px auto;border-radius:2px;transition:transform .3s,opacity .2s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ===== BOTÕES ===== */
+.btn{--bt:var(--tomate);display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:54px;padding:0 1.55rem;border-radius:999px;border:2px solid var(--bt);background:var(--bt);color:var(--btn-tx);font:700 1rem/1.15 var(--f2);text-decoration:none;cursor:pointer;text-align:center;box-shadow:0 14px 28px -16px rgba(150,40,20,.7);transition:transform .35s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px}
+.btn.sec{background:transparent;color:var(--ink);border-color:currentColor;box-shadow:none}
+.btn.cheio{width:100%}
+.btn-txt{background:none;border:0;padding:0 .4rem;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;padding:clamp(26px,4.5vw,60px) 0 clamp(46px,6vw,88px);isolation:isolate}
+.hero-fundo{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 78% 46%,color-mix(in srgb,var(--ouro) 22%,transparent),transparent 42%),radial-gradient(circle,var(--linha) 1.2px,transparent 1.5px) 0 0/24px 24px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero-txt{min-width:0}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem;color:var(--manj);background:color-mix(in srgb,var(--manj) 11%,transparent);padding:.45rem .95rem;border-radius:999px;margin:0 0 1.2rem}
+.kicker svg{width:18px;height:18px}
+.h1{font:400 clamp(2.3rem,1.1rem + 3.6vw,4.05rem)/1.04 var(--f1);letter-spacing:-.01em;margin:0 0 1.25rem;text-wrap:balance}
+.h1 em{font-style:normal;color:var(--tomate-tx);background:linear-gradient(transparent 64%,color-mix(in srgb,var(--ouro) 50%,transparent) 64% 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.h1 .word{will-change:transform}
+.sub{font-size:clamp(1.06rem,.98rem + .35vw,1.25rem);color:var(--mute);max-width:44ch;margin:0 0 1.8rem}
+.acoes{display:flex;flex-wrap:wrap;gap:.8rem}
+.fatos{list-style:none;padding:0;margin:1.8rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.fatos li{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:.35rem .9rem;border-radius:999px;background:var(--papel);border:1px solid var(--linha);font-weight:600;font-size:.9rem}
+.fatos svg{width:17px;height:17px;color:var(--tomate-tx)}
+.status i{position:relative;width:10px;height:10px;border-radius:50%;background:#9b8f84;flex:none}
+.status.aberto i{background:#34a853}
+.status.aberto i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #34a853;animation:pulso 2s ease-out infinite}
+@keyframes pulso{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}
+.hero-arte{position:relative;aspect-ratio:1;width:min(100%,590px);justify-self:end;margin-right:-5%}
+.ha-sombra{position:absolute;left:12%;right:8%;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,25,8,.34),transparent);z-index:-1}
+.ha-giro{position:absolute;inset:6%}
+.ha-giro svg{width:100%;height:100%;display:block}
+.flut{position:absolute;width:var(--w,64px);aspect-ratio:1}
+.flut svg{width:100%;height:100%;display:block;animation:boia 5.5s ease-in-out infinite alternate}
+.flut:nth-child(2n) svg{animation-duration:7s;animation-delay:-2s}
+@keyframes boia{from{transform:translateY(6px) rotate(-6deg)}to{transform:translateY(-10px) rotate(8deg)}}
+.selo{position:absolute;left:-3%;top:2%;width:clamp(92px,10.5vw,138px);aspect-ratio:1}
+.selo svg{width:100%;height:100%;display:block;animation:gira 22s linear infinite}
+.selo text{font:700 9.8px var(--f2);letter-spacing:.12em;text-transform:uppercase;fill:#2b1a12}
+.anota{position:absolute;inset:0;pointer-events:none}
+.anota svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.etq{position:absolute;font:400 clamp(.82rem,.7rem + .3vw,1rem)/1 var(--f1);color:#2b1a12;background:#fffaf1;padding:.45rem .8rem;border-radius:999px;border:1.5px solid #2b1a12;white-space:nowrap;box-shadow:3px 3px 0 #2b1a12}
+
+/* ===== MARQUEE ===== */
+main{overflow-x:clip}
+.mq{background:#c8321e;color:#fffaf1;overflow:hidden;transform:rotate(-1.4deg);margin:clamp(6px,1.5vw,18px) -3vw;padding:.85rem 0;border-block:3px solid #2b1a12;position:relative;z-index:2}
+.mq-trilho{display:flex;width:max-content}
+.mq-on .mq-trilho{animation:mq 40s linear infinite}
+.mq:hover .mq-trilho{animation-play-state:paused}
+.mq ul{display:flex;align-items:center;gap:1.4rem;padding:0 .7rem;margin:0;list-style:none}
+.mq li{font:400 clamp(1.25rem,1rem + 1.1vw,1.9rem)/1.1 var(--f1);white-space:nowrap;display:flex;align-items:center;gap:1.4rem}
+.mq li svg{width:24px;height:24px;color:#f2b65a}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== A CASA (DIFERENCIAIS) ===== */
+.casa{padding:clamp(70px,9vw,130px) 0 clamp(60px,8vw,110px)}
+.casa-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(28px,5vw,76px);align-items:start}
+.casa-txt{position:sticky;top:calc(var(--topo) + 32px)}
+.casa-txt h2{margin-bottom:1.3rem}
+.capitular{font-size:1.12rem;margin-bottom:1rem}
+.capitular::first-letter{font:400 3.7em/.82 var(--f1);float:left;margin:.06em .1em 0 0;color:var(--tomate-tx)}
+.casa-txt p+p{color:var(--mute)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cartao{position:relative;overflow:hidden;background:var(--papel);border-radius:var(--r);padding:clamp(20px,2.4vw,30px);box-shadow:var(--sombra)}
+.cartao h3{margin:.2rem 0 .5rem}
+.cartao p{color:var(--mute);font-size:.97rem}
+.c-grande{grid-row:span 2;background:#2f6a35;color:#fffaf1;display:flex;flex-direction:column}
+.c-grande p{color:#e5efd9}
+.c-grande svg.massa{width:min(100%,250px);margin:0 auto .6rem;display:block}
+.c-largo{grid-column:1/-1;background:var(--bg2)}
+.cartao .num{font:400 clamp(2.6rem,1.6rem + 3vw,4.1rem)/1 var(--f1);color:var(--tomate-tx);margin:.2rem 0 .1rem}
+.num small{font-size:.45em;margin-left:.1em}
+.cartao.c-grande .num{color:#f2b65a}
+.brilho{position:absolute;width:180%;aspect-ratio:1;left:-40%;top:-40%;background:radial-gradient(circle,rgba(255,255,255,.32),transparent 42%);opacity:0;transition:opacity .35s;pointer-events:none}
+.tilt-on .brilho{opacity:1}
+.ings{display:block;width:230px;max-width:100%;height:44px;margin-top:1rem;overflow:visible}
+
+/* ===== CAMINHO (HORIZONTAL FIXADO) ===== */
+.caminho{background:var(--escuro);color:var(--escuro-tx);padding:clamp(70px,8vw,110px) 0 clamp(50px,6vw,84px);overflow:hidden}
+.cm-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 3rem;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,46px)}
+.cm-cab p{color:var(--escuro-mute);max-width:40ch}
+.caminho .rotulo{color:#f2b65a}
+.cm-janela{overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#f2b65a transparent;padding:0 max(20px,calc((100vw - 1240px)/2)) 16px}
+.cm-trilho{display:flex;gap:clamp(16px,2vw,26px);list-style:none;margin:0;padding:0;width:max-content}
+.cm-painel{width:min(80vw,390px);flex:none;scroll-snap-align:center;background:#3a2519;border-radius:var(--r);padding:16px 16px 24px}
+.cm-arte{border-radius:18px;aspect-ratio:4/3;display:grid;place-items:center;margin-bottom:1.1rem;overflow:hidden}
+.cm-arte svg{width:100%;height:100%;display:block}
+.cm-quando{font:700 .76rem/1 var(--f2);letter-spacing:.16em;text-transform:uppercase;color:#f2b65a;margin:0 .3rem .55rem}
+.cm-painel h3{font:400 1.5rem/1.1 var(--f1);margin:0 .3rem .55rem}
+.cm-painel p:last-child{color:var(--escuro-mute);margin:0 .3rem}
+.cm-pin{height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--topo) + 14px) 0 26px}
+.cm-pin .cm-cab{margin-bottom:clamp(16px,3vh,34px)}
+.cm-pin .cm-janela{overflow:visible;scroll-snap-type:none;padding-bottom:0}
+.cm-pin .cm-painel{width:min(31vw,390px)}
+.cm-pin .cm-arte{aspect-ratio:auto;height:min(31vh,280px)}
+
+/* ===== CARDÁPIO ===== */
+.cardapio{padding:clamp(70px,9vw,124px) 0}
+.cab-sec{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 3rem;flex-wrap:wrap;margin-bottom:2rem}
+.cab-lead{max-width:44ch;color:var(--mute)}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;position:relative}
+.chip{min-height:46px;padding:0 1.1rem;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:700;cursor:pointer;transition:transform .25s var(--ease)}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.contagem{color:var(--mute);font-size:.95rem;margin-bottom:1.3rem;min-height:1.6em}
+.aviso-alg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem 1.2rem;align-items:center;background:var(--papel);border:2px dashed var(--manj);border-radius:var(--r);padding:18px 22px;margin-bottom:2.2rem;position:relative}
+.aviso-alg>svg{width:36px;height:36px;color:var(--manj)}
+.aviso-alg h3{font:700 1.05rem/1.2 var(--f2);margin:0 0 .25rem}
+.aviso-alg p{color:var(--mute);font-size:.95rem}
+.aviso-alg .btn{min-height:48px;font-size:.95rem}
+.grade-pz{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:dense;gap:clamp(14px,2vw,26px);min-height:420px}
+.pz{position:relative;background:var(--papel);border-radius:28px;padding:16px 20px 22px;display:flex;flex-direction:column;box-shadow:var(--sombra)}
+.pz-arte{position:relative;perspective:900px;aspect-ratio:1;margin:0 auto 8px;width:min(100%,240px)}
+.pz-disco{width:100%;height:100%;transition:transform 1.1s var(--ease);content-visibility:auto}
+.pz-disco svg{width:100%;height:100%;display:block}
+.pz:hover .pz-disco,.pz:focus-within .pz-disco{transform:rotateX(54deg) rotateZ(160deg) translateZ(10px)}
+.pz-sombra{position:absolute;left:8%;right:8%;bottom:-4%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,25,10,.32),transparent);transform:scale(.8);opacity:.7;transition:transform 1.1s var(--ease),opacity .6s;z-index:-1}
+.pz:hover .pz-sombra,.pz:focus-within .pz-sombra{transform:scale(1.08) translateY(-60%);opacity:1}
+.pz-fita{position:absolute;top:6px;left:-8px;background:#2f6a35;color:#fffaf1;font:400 .9rem/1 var(--f1);padding:.45rem .8rem;border-radius:10px;transform:rotate(-6deg);box-shadow:3px 3px 0 #2b1a12}
+.pz-tit{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;margin-bottom:.45rem}
+.pz h3{font:400 1.5rem/1.08 var(--f1)}
+.pz-preco{font:700 1.02rem/1 var(--f2);background:var(--tomate);color:var(--btn-tx);padding:.5rem .7rem;border-radius:999px;white-space:nowrap;transform:rotate(-4deg);flex:none}
+.pz-desc{color:var(--mute);font-size:.95rem;margin-bottom:.8rem}
+.pz-tags{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 .7rem}
+.tg{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;font-weight:700;padding:.22rem .6rem;border-radius:999px}
+.tg svg{width:15px;height:15px}
+.tg-veg{background:color-mix(in srgb,var(--manj) 13%,var(--papel));color:var(--manj)}
+.tg-pic{background:color-mix(in srgb,var(--tomate) 11%,var(--papel));color:var(--tomate-tx)}
+.pz-alg{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;font-size:.82rem;margin-bottom:1rem;color:var(--mute)}
+.alg{display:inline-flex;align-items:center;padding:.12rem .5rem;border-radius:6px;border:1.5px solid var(--linha);font-weight:700;color:var(--ink)}
+.pz-corpo{display:flex;flex-direction:column;flex:1}
+.pz-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:0 1rem;white-space:nowrap;font-size:.95rem;border-radius:999px;border:2px solid var(--tomate);background:transparent;color:var(--tomate-tx);font-weight:700;cursor:pointer;transition:transform .25s var(--ease)}
+.pz-btn:hover{transform:translateX(4px)}
+.pz-btn svg{width:18px;height:18px}
+.pz-nota{margin-top:auto;font-size:.88rem;color:var(--mute);font-style:italic}
+.pz-fantasma{z-index:1}
+.pz-cta{background:#2f6a35;color:#fffaf1;padding:26px 28px;justify-content:center;overflow:hidden}
+[data-theme=dark] .pz-cta{background:#24432a}
+.pz-cta .rotulo{color:#ffd98a;margin-bottom:.6rem}
+.pz-cta h3{font:400 clamp(1.6rem,1.2rem + 1.2vw,2.2rem)/1.08 var(--f1);margin:0 0 .6rem;max-width:16ch}
+.pz-cta p{color:#e5efd9;margin:0 0 1.2rem;max-width:36ch}
+.pz-cta .btn{align-self:flex-start;position:relative}
+.pz-cta>svg{position:absolute;right:-46px;bottom:-56px;width:210px;height:210px;animation:gira 30s linear infinite}
+@media (min-width:640px){.grade-pz{grid-template-columns:repeat(2,minmax(0,1fr))}.pz-largo,.pz-cta{grid-column:span 2}.pz-largo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;background:var(--bg2)}.pz-largo .pz-arte{width:min(100%,290px)}.pz-largo h3{font-size:2rem}}
+@media (min-width:1100px){.grade-pz{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:639px){.pz{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px;padding:14px 16px 16px;border-radius:22px}.pz-arte{width:92px;margin:6px 0 0}.pz h3{font-size:1.25rem}.pz-tit{flex-wrap:wrap;gap:.35rem .6rem}.pz-preco{font-size:.9rem;padding:.4rem .6rem}.pz-desc{font-size:.9rem;margin-bottom:.6rem}.pz-fita{font-size:.7rem;left:-6px;top:-10px;padding:.3rem .45rem}.pz-cta{display:block}.pz-cta>svg{width:150px;height:150px;right:-40px;bottom:-44px;opacity:.4}.pz-btn{white-space:normal;align-self:stretch;justify-content:center;margin-left:-106px;line-height:1.25;padding:.4rem .9rem;text-align:center}}
+
+.ver-todas{display:none}
+@media (max-width:639px){
+.grade-pz.curta>.pz:nth-of-type(n+7):not(.pz-cta){display:none}
+.grade-pz.curta~.ver-todas{display:flex;width:100%;margin-top:14px}
+.pz{grid-template-columns:84px minmax(0,1fr);padding:14px 14px 14px}
+.pz-arte{width:84px}
+.pz-desc{margin-bottom:.45rem}
+.pz-tags{margin-bottom:.4rem}
+.pz-alg{margin-bottom:.6rem;font-size:.78rem}
+.pz-btn{margin-left:0;align-self:flex-start;min-height:44px;font-size:.88rem}
+}
+
+/* ===== MONTE SUA PIZZA (ASSINATURA) ===== */
+.monte{background:var(--monte);color:#fffaf1;padding:clamp(70px,9vw,124px) 0;position:relative;overflow:hidden;overflow:clip}
+.monte .rotulo,.monte .cab-lead{color:#fffaf1}
+.monte .cab-lead{opacity:.95}
+.monte-fundo{position:absolute;right:-120px;top:-120px;width:460px;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,250,241,.25);pointer-events:none}
+.mp{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(18px,3vw,34px);align-items:start;position:relative}
+.mp-opcoes,.mp-palco{background:var(--papel);color:var(--ink);border-radius:30px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);min-width:0}
+.mp-opcoes{grid-column:1;grid-row:1;padding:clamp(18px,2.6vw,34px)}
+.mp-palco{grid-column:2;grid-row:1;position:sticky;top:calc(var(--topo) + 16px);padding:clamp(18px,2.4vw,30px)}
+.mp-bloco{border:0;margin:0 0 1.5rem;padding:0;min-width:0}
+.mp-bloco legend{display:flex;align-items:center;gap:.6rem;font:700 1.08rem/1.2 var(--f2);margin:0 0 .8rem;padding:0}
+.mp-bloco legend b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tomate);color:var(--btn-tx);font:400 1rem/1 var(--f1);flex:none}
+.mp-bloco legend span{font-weight:500;color:var(--mute);font-size:.92rem}
+.mp-ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+#mpMolhos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op{position:relative;display:block;cursor:pointer}
+.op input,.ig input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
+.op-c,.ig-c{border-radius:16px;border:2px solid var(--linha);background:var(--bg);transition:transform .2s var(--ease)}
+.op-c{display:flex;flex-direction:column;gap:.1rem;min-height:62px;padding:.65rem .9rem}
+.op-c b{font-weight:700;line-height:1.2}
+.op-c small{color:var(--mute);font-size:.84rem;line-height:1.3}
+.op-c em{font-style:normal;font-weight:700;color:var(--tomate-tx);font-size:.88rem}
+.op:hover .op-c,.ig:hover .ig-c{transform:translateY(-2px)}
+.op input:checked+.op-c{border-color:var(--tomate);background:color-mix(in srgb,var(--tomate) 8%,var(--papel))}
+.op input:focus-visible+.op-c,.ig input:focus-visible+.ig-c{outline:3px solid var(--ouro);outline-offset:2px}
+.mp-presets{display:flex;flex-wrap:wrap;gap:.45rem}
+.mp-presets button{min-height:44px;padding:0 1rem;border-radius:999px;border:2px dashed var(--ink);background:transparent;font-weight:700;cursor:pointer;transition:transform .25s}
+.mp-presets button:hover{transform:rotate(-2deg) translateY(-2px)}
+.mp-meio{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;padding:14px 16px;border-radius:20px;background:var(--bg2);margin:0 0 1.5rem}
+.sw{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;background:none;border:0;padding:0;font-weight:700;font-size:1.02rem;cursor:pointer}
+.sw-t{width:54px;height:32px;border-radius:999px;background:var(--linha);position:relative;flex:none}
+.sw-t::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fffaf1;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .3s var(--mola)}
+.sw[aria-checked=true] .sw-t{background:var(--manj)}
+.sw[aria-checked=true] .sw-t::after{transform:translateX(22px)}
+.lados{display:flex;flex-wrap:wrap;gap:.4rem}
+.lados button{min-height:44px;padding:0 .95rem;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:700;font-size:.9rem;cursor:pointer}
+.lados button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mp-aviso{flex-basis:100%;font-size:.88rem;color:var(--mute);min-height:1.3em}
+.mp-igs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.5rem}
+.ig{position:relative;display:block;cursor:pointer}
+.ig-c{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:.55rem;align-items:center;min-height:58px;padding:.45rem .75rem .45rem .5rem}
+.ig-ic{grid-row:span 2;width:36px;height:36px;border-radius:50%;background:#efd09a;transition:transform .35s var(--mola2)}
+.ig-c b{font-size:.9rem;line-height:1.15;align-self:end;padding-right:12px}
+.ig-c small{font-size:.8rem;color:var(--mute);font-weight:600;align-self:start}
+.ig input:checked+.ig-c{border-color:var(--manj);background:color-mix(in srgb,var(--manj) 10%,var(--papel))}
+.ig input:checked+.ig-c .ig-ic{transform:rotate(-16deg) scale(1.1)}
+.ig-ic use[href*=can],.ig-ic use[href*=alh],.ig-ic use[href*=lingu]{transform:scale(1.8)}
+.ig-ic use[href*=azei],.ig-ic use[href*=gorg],.ig-ic use[href*=parm]{transform:scale(1.4)}
+.ig input:checked+.ig-c::after{content:"";position:absolute;top:9px;right:11px;width:6px;height:11px;border:solid var(--manj);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.mp-limite{font-weight:700;font-size:.9rem;color:var(--tomate-tx);min-height:1.4em;margin:-.9rem 0 .9rem}
+.treme{animation:treme .4s}
+@keyframes treme{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.mp-tabua{position:relative;max-width:min(430px,54vh);margin:0 auto .6rem}
+.mp-svg{width:100%;height:auto;display:block;overflow:visible}
+.mp-esc{transform-box:view-box;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+#mpCrosta use,#mpMolho use{opacity:0;transition:opacity .45s}
+#mpCrosta use.on,#mpMolho use.on{opacity:1}
+.pc{transform-box:fill-box;transform-origin:center}
+.mp-veu{fill:var(--papel);opacity:0;transition:opacity .3s}
+.mp-veu.on{opacity:.5}
+.mp-linha{stroke:#2b1a12;stroke-width:1.8;stroke-dasharray:5 5;opacity:0;transition:opacity .3s}
+.meio .mp-linha{opacity:.85}
+.mp-rots{display:flex;justify-content:space-between;gap:1rem;font-weight:700;font-size:.85rem;color:var(--mute);margin:-.2rem 0 .4rem}
+.mp-rots span{padding:.2rem .6rem;border-radius:999px}
+.mp-rots span.on{background:var(--ink);color:var(--bg)}
+.mp-desc{font-weight:600;font-size:.95rem;margin-bottom:.4rem}
+.mp-alg{font-size:.88rem;color:var(--mute)}
+.mp-preco{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;border-top:2px dashed var(--linha);padding-top:.9rem;margin-top:.9rem}
+.mp-preco span{font-weight:700}
+#mpPreco{font:400 clamp(1.9rem,1.3rem + 2vw,2.7rem)/1 var(--f1);color:var(--tomate-tx);display:inline-block}
+.mp-preco small{flex-basis:100%;font-size:.8rem;color:var(--mute)}
+.mp-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:1rem}
+
+/* ===== DEPOIMENTOS (CARROSSEL) ===== */
+.depo{padding:clamp(70px,9vw,124px) 0;background:var(--bg2)}
+.aviso-ilustr{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.92rem;background:var(--papel);border:1.5px solid var(--linha);padding:.55rem .95rem;border-radius:999px}
+.aviso-ilustr svg{width:18px;height:18px;color:var(--tomate-tx)}
+.car{position:relative}
+.car-vp{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px}
+.car-vp::-webkit-scrollbar{display:none}
+.car-js .car-vp{overflow:hidden;touch-action:pan-y;cursor:grab}
+.car-js .car-vp.agarrado{cursor:grabbing}
+.car-tr{display:flex;gap:20px;transition:transform .6s var(--ease)}
+.car-tr.arrastando{transition:none}
+.car-sl{flex:0 0 min(86%,560px);scroll-snap-align:start;user-select:none}
+.car-sl figure{margin:0;height:100%;background:var(--papel);border-radius:28px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;box-shadow:var(--sombra)}
+.car-sl blockquote{margin:0;font:400 clamp(1.2rem,1rem + .9vw,1.6rem)/1.32 var(--f1)}
+.car-sl figcaption{display:flex;align-items:center;gap:.8rem;font-size:.95rem}
+.quem b{display:block}
+.quem span{display:block;color:var(--mute)}
+.av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:400 1.2rem/1 var(--f1);color:#fffaf1;flex:none}
+.car-ctrl{display:flex;align-items:center;gap:.8rem;margin-top:1.4rem}
+.car-ctrl button{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink);background:var(--papel);display:grid;place-items:center;cursor:pointer;transition:transform .25s}
+.car-ctrl button:hover:not(:disabled){transform:scale(1.06)}
+.car-ctrl button:disabled{opacity:.35;cursor:default}
+.car-ctrl svg{width:22px;height:22px}
+.car-ant svg{transform:scaleX(-1)}
+.car-pos{font-weight:700;min-width:4ch;text-align:center}
+
+/* ===== RESERVAS (FORMULÁRIO) ===== */
+.reservas{padding:clamp(70px,9vw,124px) 0}
+.res-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.res-txt h2{margin-bottom:1.1rem}
+.res-txt .lead{color:var(--mute);font-size:1.08rem;max-width:40ch;margin-bottom:1.6rem}
+.res-txt svg{width:100%;max-width:440px;height:auto;display:block}
+.res-card{background:var(--papel);border-radius:30px;padding:clamp(20px,3vw,36px);box-shadow:var(--sombra);position:relative}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.campo{margin:0 0 1.1rem;border:0;padding:0;min-width:0;position:relative}
+.campo>label,.campo>legend{display:block;font-weight:700;margin:0 0 .45rem;padding:0}
+.campo>label span,.campo>legend span{font-weight:500;color:var(--mute)}
+.campo input:not([type=radio]),.campo textarea{width:100%;min-height:52px;padding:.75rem 1rem;border-radius:14px;border:2px solid var(--linha);background:var(--bg);font-size:16px;color:var(--ink)}
+.campo textarea{min-height:84px;resize:vertical;line-height:1.45}
+.campo input:not([type=radio]):focus,.campo textarea:focus{border-color:var(--ink)}
+.campo input[aria-invalid=true]{border-color:var(--tomate)}
+.campo input.valido{border-color:var(--manj)}
+.campo .ok-ic{position:absolute;right:14px;top:2.65rem;width:20px;height:20px;color:var(--manj);opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s var(--mola2);pointer-events:none}
+.campo input.valido~.ok-ic{opacity:1;transform:none}
+.erro{color:var(--tomate-tx);font-weight:700;font-size:.88rem;margin-top:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.op-dia .op-c{min-height:0;width:74px;align-items:center;text-align:center;padding:.45rem .3rem}
+.op-dia .op-c b{font:400 1.4rem/1.1 var(--f1)}
+.op-dia .op-c small{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.op-h .op-c,.op-s .op-c{min-height:46px;justify-content:center;padding:0 1rem;font-weight:700}
+.qtd{display:inline-flex;align-items:center;gap:.3rem;border:2px solid var(--linha);border-radius:999px;padding:3px;background:var(--bg)}
+.qtd button{width:44px;height:44px;border-radius:50%;border:0;background:var(--papel);font-size:1.3rem;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.qtd button:disabled{opacity:.35;cursor:default}
+.qtd output{min-width:2.4ch;text-align:center;font-weight:700;font-size:1.1rem}
+.res-ok{text-align:center;padding:clamp(10px,3vw,30px) 0}
+.res-ok h3{font:400 clamp(1.7rem,1.3rem + 1.4vw,2.3rem)/1.1 var(--f1);margin:1rem 0 .6rem}
+.res-ok p{color:var(--mute);max-width:44ch;margin:0 auto .8rem}
+.res-ok .resumo{font-weight:700;color:var(--ink)}
+.carimbo-pz{width:120px;height:120px;margin:0 auto;position:relative}
+.carimbo-pz svg{width:100%;height:100%;display:block}
+.entra .carimbo-pz svg{animation:carimbo .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes carimbo{from{transform:scale(2.4) rotate(-120deg);opacity:0}}
+.confete{position:absolute;left:50%;top:50%;width:0;height:0}
+.confete i{position:absolute;width:12px;height:18px;margin:-9px 0 0 -6px;border-radius:50% 50% 50% 0;background:#2f7d32;opacity:0}
+.confete i:nth-child(3n){background:#c8321e;border-radius:50%;width:10px;height:10px}
+.confete i:nth-child(4n){background:#e8a33a}
+.entra .confete i{animation:confete .9s cubic-bezier(.2,.8,.3,1) both;animation-delay:.15s}
+@keyframes confete{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+
+/* ===== FAQ ===== */
+.faq{padding:clamp(70px,9vw,124px) 0}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.faq-cab{position:sticky;top:calc(var(--topo) + 32px)}
+.faq-cab h2{margin-bottom:1rem}
+.faq-cab p{color:var(--mute);margin-bottom:1.3rem}
+.faq-item{border-bottom:2px solid var(--ink)}
+.faq-item:first-child{border-top:2px solid var(--ink)}
+.faq-item h3{margin:0;font:inherit}
+.faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:74px;padding:1rem 0;background:none;border:0;text-align:left;font:700 clamp(1.05rem,1rem + .3vw,1.22rem)/1.3 var(--f2);cursor:pointer}
+.faq-item i{position:relative;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);flex:none;transition:transform .4s var(--mola)}
+.faq-item i::before,.faq-item i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;margin:-1.25px 0 0 -7px;background:currentColor;border-radius:2px}
+.faq-item i::after{transform:rotate(90deg)}
+.faq-item button[aria-expanded=true] i{transform:rotate(135deg);background:var(--tomate);border-color:var(--tomate);color:var(--btn-tx)}
+.faq-p p{padding:0 0 1.3rem;color:var(--mute);max-width:62ch}
+
+/* ===== CTA FINAL ===== */
+.cta{padding:clamp(70px,10vw,140px) 20px;background-color:#fffaf1;background-image:linear-gradient(90deg,rgba(200,50,30,.5) 50%,transparent 0),linear-gradient(rgba(200,50,30,.5) 50%,transparent 0);background-size:58px 58px;display:grid;place-items:center}
+[data-theme=dark] .cta{background-color:#2c1f19;background-image:linear-gradient(90deg,rgba(255,107,79,.2) 50%,transparent 0),linear-gradient(rgba(255,107,79,.2) 50%,transparent 0)}
+.cta-prato{width:min(740px,100%);aspect-ratio:1;border-radius:50%;background:var(--papel);display:grid;place-content:center;justify-items:center;text-align:center;padding:clamp(28px,8vw,104px);box-shadow:0 0 0 16px color-mix(in srgb,var(--papel) 75%,transparent),0 40px 80px -30px rgba(0,0,0,.55)}
+.cta-prato h2{font-size:clamp(2.2rem,1.3rem + 3.6vw,4rem);margin-bottom:1rem}
+.cta-prato p{color:var(--mute);max-width:36ch;margin:0 auto 1.6rem}
+.cta-prato .acoes{justify-content:center}
+
+/* ===== RODAPÉ ===== */
+.rodape{background:var(--escuro);color:var(--escuro-tx);padding:clamp(56px,7vw,90px) 0 28px}
+.rod-grid{display:grid;grid-template-columns:1.25fr 1fr .8fr 1.25fr;gap:32px}
+.rodape .logo{color:#f7f0e1;margin:0 0 1rem}
+.rodape .logo-t{color:#ff8a6e}
+.rodape .logo-sub{color:var(--escuro-mute)}
+.rodape h3{font:400 1.3rem/1.1 var(--f1);margin:0 0 1rem;color:#f2b65a}
+.rodape p,.rodape li{color:var(--escuro-mute)}
+.horario,.rod-links{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.horario li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed rgba(247,240,225,.18);padding-bottom:.4rem}
+.rod-links a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:#f7f0e1;text-decoration:none;font-weight:600}
+.rod-links a:hover{text-decoration:underline}
+.rod-links svg{width:20px;height:20px;color:#f2b65a}
+.rodape .status{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-weight:700;color:#f7f0e1}
+.mapa svg{width:100%;height:auto;border-radius:18px;display:block}
+.base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;border-top:1px solid rgba(247,240,225,.14);margin-top:40px;padding-top:20px;font-size:.88rem;color:var(--escuro-mute)}
+
+/* ===== WHATSAPP, TOAST, MODAIS E REALCE ===== */
+.zap{position:fixed;right:18px;bottom:18px;z-index:70;width:60px;height:60px;border-radius:50%;background:#2f6a35;color:#fffaf1;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.zap:hover{transform:scale(1.08) rotate(-6deg)}
+.zap svg{width:30px;height:30px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);font-weight:700;font-size:.95rem;line-height:1.45;padding:.9rem 1.2rem;border-radius:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);width:max-content;max-width:min(92vw,580px);text-align:center;transition:opacity .3s,transform .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.dlg{border:0;padding:0;border-radius:28px;background:var(--papel);color:var(--ink);width:min(660px,calc(100% - 24px));max-height:min(90vh,880px);box-shadow:0 40px 90px -30px rgba(0,0,0,.65)}
+.dlg::backdrop{background:rgba(28,19,16,.66)}
+.dlg[open]{animation:dlgEntra .45s var(--ease)}
+@keyframes dlgEntra{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.dlg-in{padding:clamp(22px,3vw,34px);overflow:auto;max-height:min(90vh,880px)}
+.dlg h2{font-size:clamp(1.8rem,1.4rem + 1.5vw,2.4rem);margin:0 3.4rem .8rem 0}
+.dlg-x{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:2px solid var(--linha);background:var(--papel);display:grid;place-items:center;cursor:pointer;z-index:2}
+.dlg-x svg{width:20px;height:20px}
+.tab-wrap{overflow-x:auto;margin:1rem 0}
+.tab-alg{width:100%;border-collapse:collapse;font-size:.94rem}
+.tab-alg th,.tab-alg td{padding:.55rem .45rem;border-bottom:1px solid var(--linha);text-align:center}
+.tab-alg th:first-child,.tab-alg td:first-child{text-align:left}
+.tab-alg thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.si{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tomate);color:var(--btn-tx)}
+.si svg{width:14px;height:14px}
+.nao{color:var(--mute)}
+.ticket{list-style:none;margin:1rem 0;padding:16px 18px;background:var(--bg);border:2px dashed var(--linha);border-radius:18px;display:grid;gap:.5rem}
+.ticket li{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem}
+.ticket li span:first-child{color:var(--mute);flex:none}
+.ticket li b{text-align:right}
+.ped-linha{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;font-weight:700}
+.ped-total{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:2px dashed var(--linha);padding-top:.9rem;font-weight:700}
+.ped-total output{font:400 2rem/1 var(--f1);color:var(--tomate-tx)}
+.ped-total small{flex-basis:100%;font-weight:500;color:var(--mute);font-size:.8rem}
+.ped-acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.ped-ok{margin-top:1.2rem;padding:18px;border-radius:18px;background:color-mix(in srgb,var(--manj) 10%,var(--papel));border:2px solid var(--manj)}
+.ped-ok h3{font:400 1.5rem/1.1 var(--f1);margin:.6rem 0 .4rem}
+.ped-ok p{color:var(--mute);font-size:.95rem}
+.carimbo{display:inline-block;font:400 1rem/1 var(--f1);color:var(--tomate-tx);border:3px solid currentColor;border-radius:12px;padding:.4rem .8rem;transform:rotate(-7deg)}
+.ped-ok.entra .carimbo{animation:carimbo2 .55s var(--mola2) both}
+@keyframes carimbo2{from{transform:rotate(-7deg) scale(2.2);opacity:0}}
+.ped-msg{white-space:pre-wrap;font:500 .9rem/1.5 var(--f2);background:var(--papel);border-radius:14px;padding:14px;margin:.8rem 0 0;border:1px solid var(--linha);overflow-wrap:anywhere}
+.realce{position:relative}
+.realce::after{content:"";position:absolute;inset:-8px;border:3px solid var(--ouro);border-radius:30px;pointer-events:none;animation:realce 2.4s ease both;z-index:3}
+@keyframes realce{0%{opacity:0;transform:scale(1.03)}20%,70%{opacity:1;transform:none}100%{opacity:0}}
+.entra{animation:entra .5s var(--ease) both}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width:1099px){.rod-grid{grid-template-columns:1fr 1fr}.btn-top{display:none}}
+@media (max-width:959px){
+.menu-btn{display:grid}
+.nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:.6rem 20px 1.4rem;border-bottom:2px solid var(--ink);box-shadow:0 30px 40px -30px rgba(0,0,0,.4);opacity:0;transform:translateY(-10px);visibility:hidden;transition:opacity .3s,transform .35s var(--ease),visibility 0s .35s}
+.nav.aberto{opacity:1;transform:none;visibility:visible;transition:opacity .3s,transform .35s var(--ease)}
+.nav a{font:400 1.7rem/1.1 var(--f1);min-height:58px;padding:0;border-bottom:1px dashed var(--linha);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .35s}
+.nav a::after{display:none}
+.nav.aberto a{opacity:1;transform:none}
+.nav.aberto a:nth-child(2){transition-delay:.04s}.nav.aberto a:nth-child(3){transition-delay:.08s}.nav.aberto a:nth-child(4){transition-delay:.12s}.nav.aberto a:nth-child(5){transition-delay:.16s}
+.hero-grid{grid-template-columns:1fr}
+.hero-arte{justify-self:center;margin:0 auto;width:min(90vw,500px)}
+.casa-grid,.res-grid,.faq-grid{grid-template-columns:1fr}
+.casa-txt,.faq-cab{position:static}
+.mp{display:flex;flex-direction:column;align-items:stretch}
+.mp-palco{order:-1;top:calc(var(--topo) + 8px);z-index:6;display:grid;grid-template-columns:118px minmax(0,1fr);gap:.2rem .9rem;align-items:center;padding:12px 14px;border-radius:22px}
+.mp-opcoes input,.mp-opcoes button{scroll-margin-top:290px}
+.mp-tabua{grid-row:span 3;margin:0;max-width:none}
+.mp-rots,.mp-desc{display:none}
+.mp-alg{font-size:.8rem}
+.mp-preco{border:0;margin:0;padding:0}
+.mp-preco small{display:none}
+#mpPreco{font-size:1.7rem}
+.mp-acoes{margin:0}
+.mp-acoes .btn{min-height:46px;padding:0 1rem;font-size:.92rem}
+.mp-acoes .btn-txt{display:none}
+}
+@media (max-width:640px){
+.casa,.cardapio,.monte,.reservas{padding-block:56px}
+.res-txt svg{max-width:250px;margin-inline:auto}
+.bento{grid-template-columns:1fr 1fr;gap:12px}
+.c-grande,.c-largo{grid-column:1/-1}
+.c-grande{grid-row:auto}
+.bento .cartao:not(.c-grande):not(.c-largo){padding:18px 16px}
+.hero-grid{position:relative}
+.hero-txt{position:relative;z-index:1}
+.hero-arte{position:absolute;right:-17vw;bottom:-10px;width:56vw;margin:0;z-index:0;pointer-events:none}
+.hero-arte .anota,.hero-arte .selo,.hero-arte .flut{display:none}
+.aviso-alg{grid-template-columns:auto minmax(0,1fr)}
+.aviso-alg .btn{grid-column:1/-1}
+.rod-grid{grid-template-columns:1fr 1fr;gap:26px 18px}
+.rod-grid>:nth-child(-n+2){grid-column:1/-1}
+.conceito{font-size:.8rem}
+.duas{grid-template-columns:1fr}
+.cta-prato{aspect-ratio:auto;border-radius:32px;padding:34px 22px}
+.toast{bottom:92px}
+.etq-x,.anota .lx{display:none}
+}
+@media (max-width:400px){.logo-sub{display:none}.mp-palco{grid-template-columns:96px minmax(0,1fr)}}
+/* ===== TEXTURA: farinha na bancada escura (SVG dentro do CSS) ===== */
+.caminho,.monte,.rodape{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .9 0 0 0 40 -28.6'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23f)' opacity='.3'/%3E%3C/svg%3E"),radial-gradient(120% 70% at 50% 0%,rgba(242,182,90,.08),transparent 60%)}
+/* ===== DESEMPENHO: abaixo da dobra ===== */
+#cardapio,#monte,#depoimentos,#reservas,#duvidas,#fim{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+.mq-trilho{animation:none!important;width:auto;flex-wrap:wrap;justify-content:center}
+.mq ul[aria-hidden]{display:none}
+.mq ul{flex-wrap:wrap;justify-content:center;row-gap:.6rem}
+.pz:hover .pz-disco,.pz:focus-within .pz-disco{transform:none}
+.pre{display:none!important}
+}
+</style>
+<!-- No site real, completar com: streetAddress, postalCode, telephone, geo, sameAs, url absoluta e avaliações reais (se houver). -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Restaurant","@id":"#restaurante","name":"Lapilli","description":"Pizzaria napolitana de forno a lenha em Belo Horizonte, com massa de 48 horas e pizza montada do seu jeito. Marca fictícia de um projeto conceito de Richards.","servesCuisine":["Pizza napolitana","Italiana"],"priceRange":"R$ 38 a R$ 68","acceptsReservations":true,"image":"og/lapilli.jpg","logo":{"@id":"#logo"},"address":{"@type":"PostalAddress","addressLocality":"Belo Horizonte","addressRegion":"MG","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"18:00","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"18:00","closes":"22:30"}],"hasMenu":{"@id":"#menu"}},
+{"@type":"ImageObject","@id":"#logo","contentUrl":"og/lapilli.jpg","width":1200,"height":630,"caption":"Lapilli, pizzaria napolitana fictícia"},
+{"@type":"Menu","@id":"#menu","name":"Cardápio da Lapilli","inLanguage":"pt-BR","hasMenuSection":[
+{"@type":"MenuSection","name":"Clássicas","hasMenuItem":[{"@type":"MenuItem","name":"Margherita","offers":{"@type":"Offer","price":"46.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Marinara","offers":{"@type":"Offer","price":"38.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Diavola","offers":{"@type":"Offer","price":"56.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Quattro formaggi","offers":{"@type":"Offer","price":"62.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Capricciosa","offers":{"@type":"Offer","price":"64.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Napoletana","offers":{"@type":"Offer","price":"52.00","priceCurrency":"BRL"}}]},
+{"@type":"MenuSection","name":"Da casa","hasMenuItem":[{"@type":"MenuItem","name":"Lapilli","offers":{"@type":"Offer","price":"68.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Mineira do forno","offers":{"@type":"Offer","price":"66.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Horta de quintal","offers":{"@type":"Offer","price":"58.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Cogumelo de domingo","offers":{"@type":"Offer","price":"62.00","priceCurrency":"BRL"}},{"@type":"MenuItem","name":"Fogo no morro","offers":{"@type":"Offer","price":"60.00","priceCurrency":"BRL"}}]},
+{"@type":"MenuSection","name":"Doce","hasMenuItem":[{"@type":"MenuItem","name":"Romeu e Julieta","offers":{"@type":"Offer","price":"44.00","priceCurrency":"BRL"}}]}
+]},
+{"@type":"WebSite","@id":"#site","name":"Lapilli (projeto conceito de Richards)","inLanguage":"pt-BR","publisher":{"@id":"#restaurante"}},
+{"@type":"WebPage","@id":"#pagina","name":"Lapilli · pizza napolitana em BH · conceito Richards","inLanguage":"pt-BR","isPartOf":{"@id":"#site"},"about":{"@id":"#restaurante"},"primaryImageOfPage":{"@id":"#logo"},"breadcrumb":{"@id":"#trilha"}},
+{"@type":"BreadcrumbList","@id":"#trilha","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfólio Richards","item":"../index.html"},{"@type":"ListItem","position":2,"name":"Lapilli"}]},
+{"@type":"FAQPage","@id":"#faq","mainEntity":[
+{"@type":"Question","name":"Vocês têm pizza sem glúten?","acceptedAnswer":{"@type":"Answer","text":"Não, e preferimos ser honestos: a massa é de trigo e o forno é um só. Por isso a Lapilli não é indicada para quem tem doença celíaca."}},
+{"@type":"Question","name":"Por que a borda tem pintinhas escuras?","acceptedAnswer":{"@type":"Answer","text":"São os lapilli que dão nome à casa: bolhas da massa que tostam no calor de 450 °C. Não é queimado, é o sinal de que a pizza passou pelo fogo certo."}},
+{"@type":"Question","name":"A pizza vem cortada?","acceptedAnswer":{"@type":"Answer","text":"Na tradição napolitana ela chega inteira, para comer com garfo e faca ou dobrada ao meio. Se preferir em pedaços, é só pedir."}},
+{"@type":"Question","name":"Dá para pedir meio a meio?","acceptedAnswer":{"@type":"Answer","text":"Dá, em qualquer tamanho. No montador, cada ingrediente que vai em só uma metade custa metade do preço."}},
+{"@type":"Question","name":"Vocês entregam?","acceptedAnswer":{"@type":"Answer","text":"Entregamos perto da casa, para a pizza chegar ainda macia. Pizza napolitana não gosta de viagem longa, então o raio de entrega é curto."}},
+{"@type":"Question","name":"Tem opção vegana?","acceptedAnswer":{"@type":"Answer","text":"Tem: a Marinara é vegana. No montador, você também pode tirar o queijo de qualquer pizza."}}
+]}
+]}
+</script>
+</head>
+<body>
+<div class="conceito" role="note"><span><b>Projeto conceito de Richards.</b> Lapilli é uma marca fictícia: este site não está publicado e nada do que você fizer aqui é enviado.</span><a class="volta" href="../index.html#trabalhos">Voltar ao portfólio</a><a class="volta volta-quero" href="../index.html?demo=lapilli#contato">Quero um site assim</a></div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+<defs>
+<radialGradient id="gCr"><stop offset="0" stop-color="#f6d9a0"/><stop offset=".72" stop-color="#e8b46b"/><stop offset=".9" stop-color="#d08a44"/><stop offset="1" stop-color="#a9692f"/></radialGradient>
+<radialGradient id="gCrI"><stop offset="0" stop-color="#e2b884"/><stop offset=".72" stop-color="#c98f55"/><stop offset=".9" stop-color="#a86a35"/><stop offset="1" stop-color="#7d4a22"/></radialGradient>
+<radialGradient id="gTab"><stop offset="0" stop-color="#dca56a"/><stop offset=".85" stop-color="#c58a50"/><stop offset="1" stop-color="#a26b37"/></radialGradient>
+</defs>
+<symbol id="pz-manchas" overflow="visible"><g fill="#3a1f14" opacity=".78"><ellipse cx="86" cy="0" rx="3.6" ry="2.1"/><ellipse cx="75" cy="48" rx="2.5" ry="1.5"/><ellipse cx="49" cy="77" rx="2.1" ry="1.4"/><ellipse cx="8" cy="89" rx="1.9" ry="1.7"/><ellipse cx="-17" cy="88" rx="2.2" ry="2.5"/><ellipse cx="-52" cy="76" rx="1.9" ry="1.4"/><ellipse cx="-74" cy="48" rx="2.7" ry="2.2"/><ellipse cx="-91" cy="17" rx="2.7" ry="2"/><ellipse cx="-85" cy="-37" rx="2.9" ry="2.4"/><ellipse cx="-55" cy="-66" rx="1.9" ry="1.7"/><ellipse cx="-33" cy="-79" rx="1.7" ry="2.2"/><ellipse cx="1" cy="-89" rx="2.5" ry="2.4"/><ellipse cx="46" cy="-79" rx="2.2" ry="1.7"/><ellipse cx="61" cy="-62" rx="3.5" ry="1.6"/><ellipse cx="85" cy="-32" rx="2.2" ry="1.3"/></g><g fill="#fff1cf" opacity=".5"><ellipse cx="91" cy="5" rx="2.6" ry="2.3"/><ellipse cx="55" cy="71" rx="2.9" ry="2.4"/><ellipse cx="12" cy="89" rx="4" ry="2"/><ellipse cx="-52" cy="75" rx="2.9" ry="2.2"/><ellipse cx="-86" cy="14" rx="3.6" ry="2.4"/><ellipse cx="-72" cy="-50" rx="4.5" ry="1.5"/><ellipse cx="-28" cy="-83" rx="2.3" ry="2.4"/><ellipse cx="21" cy="-86" rx="3.5" ry="1.4"/><ellipse cx="81" cy="-39" rx="2.7" ry="1.4"/></g></symbol>
+<symbol id="pz-crosta" overflow="visible"><circle r="96" fill="url(#gCr)"/><circle r="82" fill="#efd09a"/><circle r="89" fill="none" stroke="#fbe6bd" stroke-width="2.4" opacity=".45"/><use href="#pz-manchas"/></symbol>
+<symbol id="pz-crosta-int" overflow="visible"><circle r="96" fill="url(#gCrI)"/><circle r="82" fill="#d9b07a"/><circle r="89" fill="none" stroke="#f1d3a0" stroke-width="2.4" opacity=".4"/><use href="#pz-manchas" transform="rotate(40)"/><g fill="#6b4122" opacity=".55"><ellipse cx="90" cy="19" rx="0.9" ry="1"/><ellipse cx="79" cy="44" rx="1.1" ry="0.9"/><ellipse cx="28" cy="82" rx="1.1" ry="1"/><ellipse cx="-7" cy="84" rx="1" ry="0.9"/><ellipse cx="-51" cy="70" rx="1.1" ry="1"/><ellipse cx="-67" cy="51" rx="1.1" ry="0.9"/><ellipse cx="-84" cy="14" rx="1" ry="1.1"/><ellipse cx="-81" cy="-26" rx="1.1" ry="0.9"/><ellipse cx="-62" cy="-70" rx="0.9" ry="0.9"/><ellipse cx="-27" cy="-89" rx="1.1" ry="1.1"/><ellipse cx="25" cy="-89" rx="1.1" ry="0.8"/><ellipse cx="64" cy="-63" rx="0.9" ry="1"/><ellipse cx="80" cy="-25" rx="1.2" ry="0.9"/></g></symbol>
+<symbol id="pz-crosta-mae" overflow="visible"><circle r="96" fill="url(#gCr)"/><circle r="82" fill="#f1d39e"/><circle r="89" fill="none" stroke="#fbe6bd" stroke-width="2.4" opacity=".45"/><use href="#pz-manchas" transform="rotate(15)"/><use href="#pz-manchas" transform="rotate(-70) scale(.99)"/></symbol>
+<symbol id="pz-molho-pomodoro" overflow="visible"><path d="M72-18.9Q78.6 0 71.9 18.8Q65.3 37.7 52 52.3Q38.7 67 19.3 71.3Q0 75.6-19.7 71.9Q-39.4 68.2-53.2 53.5Q-67.1 38.7-72.3 19.4Q-77.5 0-71.6-19Q-65.8-38-52-52.1Q-38.2-66.2-19.1-72Q0-77.8 19-71.9Q38.1-65.9 51.8-51.9Q65.5-37.8 72-18.9Z" fill="#c62e1b"/><g fill="#e2492c" opacity=".5"><ellipse cx="-9" cy="-37" rx="18" ry="10" transform="rotate(58)"/><ellipse cx="-11" cy="-28" rx="16" ry="8" transform="rotate(150)"/><ellipse cx="-18" cy="-5" rx="19" ry="7" transform="rotate(169)"/><ellipse cx="4" cy="-35" rx="17" ry="6" transform="rotate(66)"/></g><g fill="#8f1c10" opacity=".3"><circle cx="-3" cy="-15" r="2"/><circle cx="-62" cy="8" r="4.1"/><circle cx="-24" cy="-53" r="4"/><circle cx="-16" cy="-9" r="3.3"/></g></symbol>
+<symbol id="pz-molho-piccante" overflow="visible"><path d="M71.8-19.5Q76.1 0 72.4 19.8Q68.6 39.6 53.3 52.7Q37.9 65.7 19 72.4Q0 79.1-19.7 73.6Q-39.3 68.1-53.6 53.6Q-67.9 39.2-72.2 19.6Q-76.4 0-72.7-19.9Q-68.9-39.8-53.4-52.7Q-37.9-65.7-19-71.9Q0-78.2 19.6-73.1Q39.2-68 53.4-53.5Q67.5-39 71.8-19.5Z" fill="#b32416"/><g fill="#d4401f" opacity=".5"><ellipse cx="-12" cy="56" rx="11" ry="9" transform="rotate(116)"/><ellipse cx="-27" cy="30" rx="19" ry="10" transform="rotate(82)"/><ellipse cx="18" cy="-19" rx="16" ry="7" transform="rotate(9)"/><ellipse cx="19" cy="-19" rx="14" ry="8" transform="rotate(13)"/></g><g fill="#6e120a" opacity=".3"><circle cx="27" cy="-46" r="2.7"/><circle cx="38" cy="17" r="3.1"/><circle cx="-17" cy="-26" r="3.9"/><circle cx="45" cy="-12" r="2.6"/></g><g fill="#5e0c06"><circle cx="-23" cy="-3" r="1"/><circle cx="13" cy="-40" r="1.1"/><circle cx="-46" cy="-10" r="1"/><circle cx="29" cy="61" r="1.1"/><circle cx="-25" cy="-31" r="1.1"/><circle cx="66" cy="-7" r="0.7"/><circle cx="-1" cy="-7" r="1.1"/><circle cx="-45" cy="-54" r="1.1"/><circle cx="47" cy="-32" r="0.8"/><circle cx="-27" cy="-63" r="0.8"/></g></symbol>
+<symbol id="pz-molho-pesto" overflow="visible"><path d="M73-19.7Q77.9 0 72.2 19.2Q66.6 38.4 52.2 51.9Q37.8 65.4 18.9 70.4Q0 75.4-18.8 70.4Q-37.7 65.3-51.4 51.4Q-65.2 37.6-70.4 18.8Q-75.6 0-71.1-19.2Q-66.6-38.4-52.7-52.9Q-38.9-67.4-19.5-73.3Q0-79.3 19.6-73.5Q39.1-67.8 53.7-53.6Q68.2-39.4 73-19.7Z" fill="#557f2a"/><g fill="#7aa23f" opacity=".5"><ellipse cx="-6" cy="24" rx="15" ry="7" transform="rotate(104)"/><ellipse cx="-17" cy="-15" rx="16" ry="8" transform="rotate(118)"/><ellipse cx="-12" cy="19" rx="17" ry="7" transform="rotate(16)"/><ellipse cx="-8" cy="18" rx="9" ry="7" transform="rotate(165)"/></g><g fill="#2f4f16" opacity=".3"><circle cx="-36" cy="41" r="2.8"/><circle cx="-21" cy="23" r="4.5"/><circle cx="44" cy="5" r="2.3"/><circle cx="14" cy="35" r="2.4"/></g><g fill="#e9e2b8"><circle cx="9" cy="17" r="1.3"/><circle cx="9" cy="8" r="1.2"/><circle cx="4" cy="6" r="0.9"/><circle cx="58" cy="-42" r="1.2"/><circle cx="19" cy="20" r="0.7"/><circle cx="2" cy="-11" r="0.8"/><circle cx="32" cy="38" r="1.2"/><circle cx="26" cy="-5" r="0.9"/></g></symbol>
+<symbol id="pz-molho-bianca" overflow="visible"><path d="M72.4-19.2Q78.4 0 72.1 19Q65.9 38.1 52.4 52.7Q38.8 67.3 19.4 71.6Q0 76-18.9 70.7Q-37.8 65.5-53 52.4Q-68.2 39.4-72.4 19.7Q-76.5 0-71.9-19.4Q-67.3-38.9-52.8-52.5Q-38.2-66.2-19.1-72.3Q0-78.4 19.7-73.4Q39.5-68.4 52.9-53.3Q66.4-38.3 72.4-19.2Z" fill="#f2dfb3"/><g fill="#fbefd0" opacity=".5"><ellipse cx="2" cy="26" rx="16" ry="9" transform="rotate(53)"/><ellipse cx="-47" cy="5" rx="16" ry="8" transform="rotate(110)"/><ellipse cx="-32" cy="-14" rx="9" ry="5" transform="rotate(158)"/><ellipse cx="-15" cy="32" rx="16" ry="9" transform="rotate(8)"/></g><g fill="#d9b77a" opacity=".3"><circle cx="7" cy="59" r="2.4"/><circle cx="31" cy="-9" r="2.4"/><circle cx="-5" cy="-25" r="3.4"/><circle cx="-3" cy="-20" r="4.7"/></g><g fill="#8a9a4a"><circle cx="1" cy="58" r="1.3"/><circle cx="-8" cy="11" r="0.8"/><circle cx="13" cy="-38" r="1.1"/><circle cx="24" cy="24" r="1.3"/><circle cx="-51" cy="-31" r="0.7"/><circle cx="11" cy="-68" r="0.9"/><circle cx="44" cy="22" r="0.8"/><circle cx="-31" cy="45" r="1.1"/><circle cx="-45" cy="-16" r="1.2"/></g></symbol>
+<symbol id="ig-fior" overflow="visible"><path d="M9.4-4.1Q10.6 0 9.2 4Q7.9 7.9 4 9.4Q0 10.8-2.9 8.3Q-5.8 5.8-7.7 2.9Q-9.6 0-8.1-3.3Q-6.6-6.6-3.3-7.4Q0-8.3 4.1-8.2Q8.2-8.2 9.4-4.1Z" fill="#fffaee" stroke="#ecd7ae" stroke-width=".9"/><ellipse cx="-2.5" cy="-3" rx="3.2" ry="1.7" fill="#fff" opacity=".85"/></symbol>
+<symbol id="ig-bufala" overflow="visible"><path d="M11.8-4.5Q14.6 0 11.9 4.6Q9.1 9.1 4.6 11.3Q0 13.5-4.6 11.4Q-9.2 9.2-11.9 4.6Q-14.6 0-11.8-4.5Q-9.1-9.1-4.5-12Q0-14.9 4.5-11.9Q8.9-8.9 11.8-4.5Z" fill="#ffffff" stroke="#e6d3ad" stroke-width=".9"/><ellipse cx="-3.2" cy="-3.9" rx="4.2" ry="2.2" fill="#fff" opacity=".85"/></symbol>
+<symbol id="ig-gorgonzola" overflow="visible"><path d="M7-2.3Q9.4 0 7.3 2.6Q5.1 5.1 2.6 6.6Q0 8-2.3 6.3Q-4.7 4.7-5.6 2.3Q-6.6 0-6.4-3.1Q-6.1-6.1-3.1-6.3Q0-6.5 2.3-5.6Q4.7-4.7 7-2.3Z" fill="#f7f0dc" stroke="#e0d0a8" stroke-width=".9"/><ellipse cx="-2" cy="-2.4" rx="2.6" ry="1.4" fill="#fff" opacity=".85"/><circle cx="-2" cy="1.5" r="1.1" fill="#4f7468"/><circle cx="2.4" cy="-.8" r=".9" fill="#4f7468"/><circle cx=".6" cy="3" r=".7" fill="#6d8f84"/></symbol>
+<symbol id="ig-parmesao" overflow="visible"><path d="M-6.5-1.6L5.2-3.1L6.6.9L-5.4 2.6Z" fill="#f3e3a6" stroke="#d6bf74" stroke-width=".6"/><path d="M-4-.6L3.6-1.5" stroke="#fff6cf" stroke-width=".8"/></symbol>
+<symbol id="ig-canastra" overflow="visible"><rect x="-4.6" y="-4.6" width="9.2" height="9.2" rx="2.2" fill="#f1c65a" stroke="#cf9d31" stroke-width=".9"/><path d="M-2.8-2.6H1.6" stroke="#fbe39b" stroke-width="1.2" stroke-linecap="round"/></symbol>
+<symbol id="ig-manjericao" overflow="visible"><path d="M0-9C6-6.5 7.5 2.5 0 9.5C-7.5 2.5-6-6.5 0-9Z" fill="#2f7d32"/><path d="M0-7.5V8" stroke="#1d5a22" stroke-width="1" fill="none"/><path d="M-1.6-4.5C-3.4-1-3.2 3-1 6" stroke="#6dbb58" stroke-width=".9" fill="none" opacity=".75"/></symbol>
+<symbol id="ig-tomate" overflow="visible"><circle r="6.8" fill="#d32f1c"/><circle r="5.3" fill="#ef5b3c"/><path d="M0-3.8V3.8M-3.3-1.9L3.3 1.9M3.3-1.9L-3.3 1.9" stroke="#fbb592" stroke-width="1"/><circle r="1.3" fill="#ffd3a8"/><circle cx="-2.6" cy="-3.6" r="1" fill="#fff" opacity=".7"/></symbol>
+<symbol id="ig-cogumelo" overflow="visible"><path d="M-7.5.6C-7.5-5-3.4-7.6 0-7.6S7.5-5 7.5.6C4.6 1.6 2.4 1.4 2.2 1.4V6.4C2.2 7.8-2.2 7.8-2.2 6.4V1.4C-2.4 1.4-4.6 1.6-7.5.6Z" fill="#ead7b5" stroke="#9a6d43" stroke-width="1.1"/><path d="M-5-1.2C-3-3.6 3-3.6 5-1.2" stroke="#c9a77c" stroke-width=".8" fill="none"/></symbol>
+<symbol id="ig-azeitona" overflow="visible"><circle r="3.8" fill="none" stroke="#231b17" stroke-width="2.6"/><path d="M-2.4-2.4A3.4 3.4 0 0 1 1.6-3" stroke="#6b5a50" stroke-width=".8" fill="none"/></symbol>
+<symbol id="ig-cebola" overflow="visible"><path d="M-6.8 2.4A7 7 0 0 1 6.8 2.4" fill="none" stroke="#8a3279" stroke-width="1.8" stroke-linecap="round"/><path d="M-4.4 3.2A4.6 4.6 0 0 1 4.4 3.2" fill="none" stroke="#c07ab1" stroke-width="1.2" stroke-linecap="round"/></symbol>
+<symbol id="ig-pimentao" overflow="visible"><path d="M-8-1.2C-3.5-3.6 3.5-3.6 8-1.2L7.6 1.8C3.2-.2-3.2-.2-7.6 1.8Z" fill="#3c8b37"/><path d="M-6-1C-2-2.6 2-2.6 6-1" stroke="#8fd07a" stroke-width=".7" fill="none"/></symbol>
+<symbol id="ig-alho" overflow="visible"><ellipse rx="3.6" ry="2.8" fill="#fbf3dc" stroke="#d9c79c" stroke-width=".7"/><ellipse rx="1.4" ry="1" fill="#efdcae"/></symbol>
+<symbol id="ig-calabresa" overflow="visible"><circle r="7.2" fill="#9f3322"/><circle r="6" fill="#c24a32"/><g fill="#f3c6a6"><circle cx="-2.2" cy="-1.6" r="1.1"/><circle cx="2.3" cy=".9" r="1"/><circle cx="-.4" cy="2.8" r=".8"/><circle cx="1.6" cy="-2.9" r=".7"/></g></symbol>
+<symbol id="ig-linguica" overflow="visible"><path d="M4.1-2Q5.1 0 4.2 2.1Q3.4 4.3 1 5Q-1.3 5.8-3.1 4.1Q-5 2.4-4.2 0.4Q-3.4-1.6-2.2-2.9Q-0.9-4.1 1.1-4Q3.2-4 4.1-2Z" fill="#8b4a2b"/><circle cx="-1" cy="-1" r="1.6" fill="#b56a43"/></symbol>
+<symbol id="ig-presunto" overflow="visible"><path d="M-10-1.6C-6-6.4-1.6 2.4 2.4-1.6S8.8-1.4 10 .8C7 4.4 2.6-1.6-1.4 2.4S-7 4.4-10 1.4Z" fill="#df7f86"/><path d="M-8-.6C-5-3.6-1.4 1.4 2.4-1.2" stroke="#f8d0cc" stroke-width="1.1" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="ig-rucula" overflow="visible"><path d="M0 10C-1 6-5.6 6.2-3.4 2.6S-6.6-.8-3.4-3.2-2.4-8.6 0-10C2.4-8.6 4.6-5.6 3.4-3.2S6.6 .2 3.4 2.6 1 6 0 10Z" fill="#3b7c29"/><path d="M0-8V9" stroke="#285d1b" stroke-width=".8"/></symbol>
+<symbol id="ig-anchova" overflow="visible"><path d="M-10 0C-6.5-2.8 6.5-2.8 10 0C6.5 2.8-6.5 2.8-10 0Z" fill="#8c7b66"/><path d="M-9 0H9" stroke="#5a4b3c" stroke-width=".7"/><path d="M-6-1.2H6" stroke="#c9bba5" stroke-width=".6"/></symbol>
+<symbol id="ig-oregano" overflow="visible"><g fill="#5f7a2c"><circle cx="-3" cy="-1" r=".9"/><circle cx="1.5" cy="-2.4" r=".7"/><circle cx="2.8" cy="1.6" r=".9"/><circle cx="-1" cy="2.4" r=".6"/></g></symbol>
+<symbol id="ig-limao" overflow="visible"><path d="M-4-.8Q0-2.4 4-.8M-2 1.6Q1 .6 3.4 1.8" stroke="#ecc624" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="ig-goiabada" overflow="visible"><rect x="-5" y="-5" width="10" height="10" rx="2" fill="#a3221a"/><path d="M-3-3H2" stroke="#d6574a" stroke-width="1.3" stroke-linecap="round"/></symbol>
+<symbol id="ig-mel" overflow="visible"><path d="M-62-18C-40-40-10 10 18-14S56-30 64 2M-50 30C-30 8 0 46 30 22S58 14 60 34" fill="none" stroke="#e6a118" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.2c-.4 0-.9.5-.9 1.4 0 2.6 3.1 5.8 6 5.8.9 0 1.4-.6 1.4-1l-.1-.6-1.7-.8-.9.9c-1.2-.5-2.4-1.7-2.9-2.9l.9-.9-.8-1.8z" fill="currentColor"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+<symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-lua" viewBox="0 0 24 24"><path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.5 6.5 0 0 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-fogo" viewBox="0 0 24 24"><path d="M13 2.5c.8 3.2 4.5 4.8 4.5 9.2a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.4 3-5.8 0 2.2.9 3.5 2.3 3.5 0-2.6.5-4.8 1.2-6.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-folha" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-pimenta" viewBox="0 0 24 24"><path d="M14.5 7.5c3 0 4.5 2.5 3.5 6-1.3 4.5-6 7-11.5 7.5 3.5-2 5-4.5 5.5-8.2.3-3 1-5.3 2.5-5.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 7.5c0-2 1-3.5 3-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2.5l2.3 6.6 6.9.3-5.4 4.3 1.9 6.7L12 16.5l-5.7 3.9 1.9-6.7-5.4-4.3 6.9-.3z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="progresso" aria-hidden="true"><i></i></div>
+<div class="pre" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#pz-crosta"/><use href="#pz-molho-pomodoro"/><use href="#ig-fior" transform="translate(-30 -20) scale(1.6)"/><use href="#ig-fior" transform="translate(28 22) scale(1.6)"/><use href="#ig-manjericao" transform="translate(20 -30) rotate(30) scale(1.8)"/></svg><span>Acendendo o forno…</span><i></i></div>
+
+<header class="topo" id="topo">
+<div class="wrap topo-in">
+<a class="logo" href="#inicio">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#e9b86f"/><circle cx="24" cy="24" r="17.5" fill="#c8321e"/><path d="M14 19q4-5 8 0t-1 6q-6 1-7-6z" fill="#fffaee"/><path d="M27 28q5-3 8 1t-2 7q-6 0-6-8z" fill="#fffaee"/><path d="M28 10c5 1.5 6 7 1 10.5-5-1.5-6-7-1-10.5z" fill="#2f7d32"/><g fill="#3a1f14"><circle cx="5.5" cy="22" r="1.7"/><circle cx="37" cy="8.5" r="1.5"/><circle cx="40.5" cy="35" r="1.8"/><circle cx="16" cy="43" r="1.4"/></g></svg>
+<span><span class="logo-t">Lapilli</span> <span class="logo-sub">pizza napoletana · bh</span><span class="sr"> (voltar ao início)</span></span>
+</a>
+<nav id="nav" class="nav" aria-label="Seções do site">
+<a href="#cardapio">Cardápio</a>
+<a href="#monte">Monte a sua</a>
+<a href="#casa">O forno</a>
+<a href="#reservas">Reservas</a>
+<a href="#duvidas">Dúvidas</a>
+</nav>
+<button class="tema" type="button" aria-pressed="false" aria-label="Tema escuro" title="Alternar tema claro e escuro"><svg class="i-s" aria-hidden="true"><use href="#i-sol"/></svg><svg class="i-l" aria-hidden="true"><use href="#i-lua"/></svg></button>
+<a class="btn btn-top mag" href="#monte">Quero montar a minha</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</div>
+</header>
+
+<main id="conteudo">
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio" aria-labelledby="t-hero">
+<div class="hero-fundo" aria-hidden="true"></div>
+<div class="wrap hero-grid">
+<div class="hero-txt">
+<p class="kicker"><svg aria-hidden="true"><use href="#i-fogo"/></svg>Forno a lenha em Belo Horizonte</p>
+<h1 id="t-hero" class="h1"><span class="h1-a">Pizza napolitana de forno a lenha,</span> <em class="h1-b">do seu jeito.</em></h1>
+<p class="sub">Massa de 48 horas que não pesa no estômago e preço na tela antes de você pedir, até no meio a meio.</p>
+<div class="acoes">
+<a class="btn mag" href="#monte">Quero montar minha pizza<svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+<a class="btn sec mag" href="#cardapio">Quero ver o cardápio</a>
+</div>
+<ul class="fatos">
+<li class="status" title="Horário de exemplo"><i aria-hidden="true"></i><span>Forno aceso de terça a domingo</span></li>
+<li><svg aria-hidden="true"><use href="#i-relogio"/></svg>90 segundos de forno</li>
+<li><svg aria-hidden="true"><use href="#i-folha"/></svg>Vegetarianas e vegana</li>
+</ul>
+</div>
+<div class="hero-arte" role="img" aria-label="Ilustração de uma pizza margherita com legendas: borda com lapilli, fior di latte, pomodoro San Marzano e manjericão do dia">
+<span class="ha-sombra" aria-hidden="true"></span>
+<div class="ha-giro" data-prof=".35" aria-hidden="true">
+<svg viewBox="-100 -100 200 200"><use href="#pz-crosta"/><use href="#pz-molho-pomodoro" transform="rotate(24)"/><use href="#ig-fior" transform="translate(48 6) rotate(20) scale(1.3)"/><use href="#ig-fior" transform="translate(24 44) rotate(80) scale(1.2)"/><use href="#ig-fior" transform="translate(-22 48) rotate(140) scale(1.3)"/><use href="#ig-fior" transform="translate(-52 -2) rotate(250) scale(1.25)"/><use href="#ig-fior" transform="translate(-24 -46) rotate(300) scale(1.2)"/><use href="#ig-fior" transform="translate(26 -46) rotate(340) scale(1.3)"/><use href="#ig-fior" transform="translate(0 2) rotate(110) scale(1.4)"/><use href="#ig-manjericao" transform="translate(26 18) rotate(32) scale(1.5)"/><use href="#ig-manjericao" transform="translate(-22 -20) rotate(-40) scale(1.6)"/><use href="#ig-manjericao" transform="translate(-30 26) rotate(70) scale(1.4)"/><use href="#ig-manjericao" transform="translate(56 -20) rotate(120) scale(1.4)"/><use href="#ig-manjericao" transform="translate(4 -30) rotate(10) scale(1.5)"/><ellipse cx="-30" cy="-36" rx="30" ry="11" fill="#fff" opacity=".08" transform="rotate(-38 -30 -36)"/></svg>
+</div>
+<div class="flut" style="--w:15%;left:2%;top:58%" data-prof=".9" aria-hidden="true"><svg viewBox="-12 -12 24 24"><use href="#ig-manjericao"/></svg></div>
+<div class="flut" style="--w:12%;right:4%;top:6%" data-prof="1.2" aria-hidden="true"><svg viewBox="-9 -9 18 18"><use href="#ig-tomate"/></svg></div>
+<div class="flut" style="--w:11%;left:30%;bottom:-2%" data-prof="1.4" aria-hidden="true"><svg viewBox="-9 -9 18 18"><use href="#ig-tomate"/></svg></div>
+<div class="selo" data-prof=".6" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="selo-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="58" fill="#e8a33a"/><circle cx="60" cy="60" r="33" fill="#fffaf1"/><text><textPath href="#selo-c">forno a lenha · 450 graus · 48 horas ·</textPath></text><g transform="translate(46 44) scale(1.2)"><use href="#i-fogo" width="24" height="24" style="color:#c8321e"/></g></svg></div>
+<div class="anota" aria-hidden="true">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#2b1a12" stroke-width=".35" stroke-dasharray="1 1"><path d="M84 16L77 25"/><path class="lx" d="M8 40L27 45"/><path class="lx" d="M14 84L32 70"/><path d="M90 74L72 62"/></g><g fill="#2b1a12"><circle cx="77" cy="25" r=".9"/><circle class="lx" cx="27" cy="45" r=".9"/><circle class="lx" cx="32" cy="70" r=".9"/><circle cx="72" cy="62" r=".9"/></g></svg>
+<span class="etq" style="right:2%;top:10%">borda com lapilli</span>
+<span class="etq etq-x" style="left:-6%;top:34%">fior di latte</span>
+<span class="etq etq-x" style="left:-2%;bottom:10%">pomodoro San Marzano</span>
+<span class="etq" style="right:-4%;bottom:20%">manjericão do dia</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="mq" role="region" aria-label="O que tem na Lapilli">
+<div class="mq-trilho">
+<ul><li>Massa de 48 horas<svg aria-hidden="true"><use href="#i-estrela"/></svg></li><li>Forno a lenha a 450 °C<svg aria-hidden="true"><use href="#i-estrela"/></svg></li><li>Tomate San Marzano<svg aria-hidden="true"><use href="#i-estrela"/></svg></li><li>Meio a meio sem drama<svg aria-hidden="true"><use href="#i-estrela"/></svg></li><li>Canastra na pizza, sim senhor<svg aria-hidden="true"><use href="#i-estrela"/></svg></li><li>Borda com pintinhas<svg aria-hidden="true"><use href="#i-estrela"/></svg></li></ul>
+</div>
+</div>
+
+<!-- ===== A CASA ===== -->
+<section class="casa" id="casa" aria-labelledby="t-casa">
+<div class="wrap casa-grid">
+<div class="casa-txt" data-rv>
+<p class="rotulo">O forno e a massa</p>
+<h2 id="t-casa" data-split>A borda é a melhor parte</h2>
+<p class="capitular">Lapilli são as pedrinhas que o Vesúvio solta quando acorda. Aqui, são as pintinhas tostadas que aparecem na borda quando a massa encontra fogo de verdade. Não é queimado: é assinatura.</p>
+<p>A casa nasceu de uma teimosia: fazer pizza napolitana do jeito certo sem deixar de ser mineira. A massa segue a receita de Nápoles; o resto conversa com Belo Horizonte, do canastra à goiabada.</p>
+<p class="legenda">Números ilustrativos.</p>
+</div>
+<div class="bento">
+<article class="cartao c-grande tilt" data-rv>
+<span class="brilho" aria-hidden="true"></span>
+<svg class="massa" viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="132" rx="88" ry="12" fill="#1f4a24"/><path d="M28 120c0-50 36-86 82-86s82 36 82 86c0 10-36 16-82 16s-82-6-82-16z" fill="#fbefd6"/><path d="M44 110c2-36 30-62 66-62" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/><g fill="#efdcae"><circle cx="134" cy="70" r="7"/><circle cx="152" cy="92" r="5"/><circle cx="96" cy="64" r="4"/><circle cx="118" cy="98" r="6"/><circle cx="80" cy="96" r="4"/></g><g fill="#fff"><circle cx="132" cy="68" r="2"/><circle cx="116" cy="96" r="1.6"/></g><g fill="none" stroke="#f2b65a" stroke-width="3" stroke-linecap="round"><path d="M176 26a14 14 0 1 0 14 14"/><path d="M190 40l-4-6M190 40l6-4"/></g></svg>
+<p class="num"><span aria-hidden="true" data-conta="48">48</span><span class="sr">48</span><small>h</small></p>
+<h3>de descanso para a massa</h3>
+<p>A massa fermenta devagar, na geladeira, por dois dias. Fica leve e aerada: dá para comer a borda inteira sem sair pesado.</p>
+</article>
+<article class="cartao tilt" data-rv>
+<span class="brilho" aria-hidden="true"></span>
+<p class="num"><span aria-hidden="true" data-conta="450">450</span><span class="sr">450</span><small>°C</small></p>
+<h3>Forno a lenha</h3>
+<p>Eucalipto seco e fogo alto. A borda estufa e ganha as pintinhas que dão nome à casa.</p>
+</article>
+<article class="cartao tilt" data-rv>
+<span class="brilho" aria-hidden="true"></span>
+<p class="num"><span aria-hidden="true" data-conta="90">90</span><span class="sr">90</span><small>s</small></p>
+<h3>Do forno à mesa</h3>
+<p>É o tempo que a pizza fica no forno. O miolo continua macio e o queijo derrete sem secar.</p>
+</article>
+<article class="cartao c-largo tilt" data-rv>
+<span class="brilho" aria-hidden="true"></span>
+<h3>Ingrediente que tem nome</h3>
+<p>Tomate pelado San Marzano, fior di latte fresco, azeite extravirgem, manjericão colhido no dia e queijo canastra, porque estamos em Minas.</p>
+<svg class="ings" viewBox="0 0 230 44" aria-hidden="true"><use href="#ig-tomate" transform="translate(22 22) scale(2.4)"/><use href="#ig-fior" transform="translate(70 22) scale(1.7)"/><use href="#ig-canastra" transform="translate(116 22) scale(3)"/><use href="#ig-manjericao" transform="translate(160 22) rotate(40) scale(1.9)"/><use href="#ig-alho" transform="translate(204 22) scale(3)"/></svg>
+</article>
+</div>
+</div>
+</section>
+
+<!-- ===== CAMINHO DA PIZZA (HORIZONTAL FIXADO) ===== -->
+<section class="caminho" id="caminho" aria-labelledby="t-caminho">
+<div class="wrap cm-cab">
+<div><p class="rotulo">Da farinha à mesa</p><h2 id="t-caminho" data-split>Três dias para noventa segundos</h2></div>
+<p>Role a página e acompanhe uma pizza da Lapilli do começo ao fim.</p>
+</div>
+<div class="cm-janela" tabindex="0" role="region" aria-label="Etapas do preparo da pizza, deslize para o lado">
+<ol class="cm-trilho">
+<li class="cm-painel">
+<div class="cm-arte" style="background:#f2c57a"><svg viewBox="0 0 240 180" aria-hidden="true"><ellipse cx="120" cy="158" rx="104" ry="10" fill="#2b1a12" opacity=".15"/><rect x="22" y="128" width="196" height="26" rx="10" fill="#a86f3c"/><path d="M36 140h168" stroke="#8a5a2f" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M46 132C62 76 96 58 120 58s58 18 74 74z" fill="#fffaf1"/><path d="M62 128C74 92 96 76 116 74" fill="none" stroke="#f3e6c8" stroke-width="6" stroke-linecap="round"/><ellipse cx="122" cy="92" rx="30" ry="9" fill="#a9d3da"/><ellipse cx="116" cy="90" rx="14" ry="3.5" fill="#e2f3f5"/><g fill="#fffaf1"><circle cx="52" cy="60" r="4"/><circle cx="40" cy="82" r="2.5"/><circle cx="64" cy="44" r="2"/></g><g transform="translate(192 22) rotate(16)" stroke="#b07f2c" stroke-linecap="round" stroke-width="9"><path d="M0 4v100" stroke-width="3"/><path id="trigo" d="M0 0v-10M0 14l-9-10M0 14l9-10M0 30l-9-10M0 30l9-10M0 46l-9-10M0 46l9-10"/><use href="#trigo" stroke="#fbe1a0" stroke-width="5.5"/></g></svg></div>
+<p class="cm-quando">Dia 1, de manhã</p>
+<h3>Farinha, água, sal e fermento</h3>
+<p>Só isso. A farinha é italiana tipo 00, a água é filtrada e o sal é marinho. O segredo está no tempo.</p>
+</li>
+<li class="cm-painel">
+<div class="cm-arte" style="background:#24314a"><svg viewBox="0 0 240 180" aria-hidden="true"><path d="M190 24a17 17 0 1 0 15 25a14 14 0 1 1-15-25z" fill="#fff3d0"/><g fill="#fff3d0"><path d="M42 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M84 16l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><circle cx="150" cy="28" r="2"/><circle cx="118" cy="44" r="1.5"/></g><text x="120" y="72" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="28" fill="#f2b65a">48 h</text><rect x="22" y="86" width="196" height="74" rx="12" fill="#8a5a31"/><rect x="30" y="94" width="180" height="58" rx="8" fill="#5f3b1f"/><g fill="#fbefd6"><circle cx="76" cy="124" r="24"/><circle cx="120" cy="124" r="24"/><circle cx="164" cy="124" r="24"/></g><g fill="#fff" opacity=".75"><ellipse cx="68" cy="114" rx="8" ry="4"/><ellipse cx="112" cy="114" rx="8" ry="4"/><ellipse cx="156" cy="114" rx="8" ry="4"/></g><g fill="#efdcae"><circle cx="84" cy="130" r="3"/><circle cx="128" cy="132" r="2.6"/><circle cx="170" cy="128" r="3.2"/></g></svg></div>
+<p class="cm-quando">Dias 1 a 3</p>
+<h3>Quarenta e oito horas de descanso</h3>
+<p>As bolinhas de massa dormem na geladeira por dois dias. É aí que nascem as bolhas e o sabor.</p>
+</li>
+<li class="cm-painel">
+<div class="cm-arte" style="background:#f7f0e1"><svg viewBox="0 0 240 180" aria-hidden="true"><ellipse cx="120" cy="150" rx="100" ry="12" fill="#2b1a12" opacity=".1"/><ellipse cx="120" cy="104" rx="98" ry="44" fill="#e8b46b"/><ellipse cx="120" cy="100" rx="82" ry="34" fill="#f8e6c2"/><g fill="#ecd3a2"><ellipse cx="88" cy="92" rx="7" ry="4"/><ellipse cx="110" cy="84" rx="6" ry="3.5"/><ellipse cx="140" cy="90" rx="7" ry="4"/><ellipse cx="124" cy="108" rx="7" ry="4"/><ellipse cx="96" cy="112" rx="6" ry="3.5"/><ellipse cx="154" cy="108" rx="6" ry="3.5"/></g><g fill="none" stroke="#c8321e" stroke-width="3.5" stroke-linecap="round"><path d="M14 92q-7 10 0 20M226 92q7 10 0 20M104 42q16-9 32 0"/></g></svg></div>
+<p class="cm-quando">Na hora do pedido</p>
+<h3>Aberta na mão, nunca no rolo</h3>
+<p>O pizzaiolo empurra o ar para a borda com as pontas dos dedos. O rolo esmagaria as bolhas.</p>
+</li>
+<li class="cm-painel">
+<div class="cm-arte" style="background:#f7d9a6"><svg viewBox="0 0 240 180" aria-hidden="true"><rect x="18" y="138" width="204" height="26" rx="6" fill="#6e4224"/><path d="M34 142V104a86 78 0 0 1 172 0v38z" fill="#b5523a"/><g fill="none" stroke="#8f3b28" stroke-width="2.4" opacity=".75"><path d="M52 142v-36a68 62 0 0 1 136 0v36"/><path d="M70 60l8 12M120 40v14M170 60l-8 12M48 100h14M178 100h14"/></g><path d="M80 142v-24a40 32 0 0 1 80 0v24z" fill="#2b1a12"/><path d="M96 142c-3-14 8-17 6-30 9 7 13 15 11 23 4-6 4-13 2-19 11 9 13 19 9 26z" fill="#f2b65a"/><path d="M106 142c-2-8 5-10 4-17 6 5 8 10 6 17z" fill="#ff6b4f"/><rect x="146" y="130" width="84" height="6" rx="3" fill="#c79a5c"/><ellipse cx="140" cy="133" rx="16" ry="5.5" fill="#d9b07a"/><circle cx="198" cy="40" r="25" fill="#fffaf1"/><text x="198" y="45" text-anchor="middle" font-family="Instrument Sans,system-ui,sans-serif" font-weight="700" font-size="13" fill="#b52b18">450 °C</text></svg></div>
+<p class="cm-quando">Noventa segundos</p>
+<h3>Forno a lenha a 450 °C</h3>
+<p>A pizza gira na pá perto da lenha. A borda estufa, ganha pintinhas e o queijo derrete sem secar.</p>
+</li>
+<li class="cm-painel">
+<div class="cm-arte" style="background:#2f6a35"><svg viewBox="0 0 240 180" aria-hidden="true"><g fill="none" stroke="#fffaf1" stroke-width="4" stroke-linecap="round" opacity=".85"><path d="M92 70c-9-10 9-17 0-30"/><path d="M120 64c-9-10 9-17 0-30"/><path d="M148 70c-9-10 9-17 0-30"/></g><ellipse cx="120" cy="124" rx="104" ry="40" fill="#fffaf1"/><ellipse cx="120" cy="120" rx="86" ry="31" fill="#e8b46b"/><ellipse cx="120" cy="118" rx="72" ry="24" fill="#c62e1b"/><g fill="#fffaee"><ellipse cx="94" cy="114" rx="12" ry="5"/><ellipse cx="132" cy="110" rx="13" ry="5"/><ellipse cx="150" cy="124" rx="11" ry="4.5"/><ellipse cx="110" cy="128" rx="12" ry="4.5"/></g><g fill="#2f7d32"><ellipse cx="118" cy="116" rx="7" ry="3" transform="rotate(-20 118 116)"/><ellipse cx="84" cy="124" rx="6" ry="2.6" transform="rotate(25 84 124)"/><ellipse cx="160" cy="112" rx="6" ry="2.6" transform="rotate(-30 160 112)"/></g><g fill="#3a1f14"><circle cx="44" cy="116" r="2"/><circle cx="196" cy="126" r="2.2"/><circle cx="150" cy="94" r="1.6"/></g></svg></div>
+<p class="cm-quando">Na sua mesa</p>
+<h3>Chega inteira, ainda chiando</h3>
+<p>Do jeito napolitano, a pizza vem sem cortar. Se preferir em pedaços, é só pedir à equipe.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<!-- ===== CARDÁPIO ===== -->
+<section class="cardapio" id="cardapio" aria-labelledby="t-cardapio">
+<div class="wrap">
+<div class="cab-sec" data-rv>
+<div><p class="rotulo">Cardápio</p><h2 id="t-cardapio" data-split>Doze pizzas, uma massa só</h2></div>
+<p class="cab-lead">Todas com a massa de 48 horas. Passe o mouse ou toque numa pizza para vê-la girar, e filtre pelo que você procura.</p>
+</div>
+<div class="filtros" role="group" aria-label="Filtrar o cardápio">
+<button type="button" class="chip" data-f="todas" aria-pressed="true">Todas</button>
+<button type="button" class="chip" data-f="classicas" aria-pressed="false">Clássicas</button>
+<button type="button" class="chip" data-f="casa" aria-pressed="false">Da casa</button>
+<button type="button" class="chip" data-f="veg" aria-pressed="false">Vegetarianas</button>
+<button type="button" class="chip" data-f="picantes" aria-pressed="false">Picantes</button>
+<button type="button" class="chip" data-f="semleite" aria-pressed="false">Sem leite</button>
+<button type="button" class="chip" data-f="doces" aria-pressed="false">Doce</button>
+</div>
+<p class="contagem" id="contagem" aria-live="polite">12 pizzas no cardápio</p>
+<aside class="aviso-alg" aria-labelledby="t-alg">
+<svg aria-hidden="true"><use href="#i-alerta"/></svg>
+<div><h3 id="t-alg">Aviso de alérgenos</h3><p>Todas as massas levam trigo (glúten). Na mesma cozinha e no mesmo forno usamos leite, castanhas e peixe, então pode haver traços. Tem alergia ou restrição? Avise a equipe antes de pedir.</p></div>
+<button type="button" class="btn sec" data-abre="dlgAlg">Quero ver a tabela de alérgenos</button>
+</aside>
+<div class="grade-pz curta" id="gradePz" data-rv></div>
+<button type="button" class="btn sec ver-todas" id="verTodas" aria-controls="gradePz">Quero ver as 12 pizzas</button>
+<p class="legenda">Valores ilustrativos. Pizzas de 30 cm; no montador você escolhe outros tamanhos.</p>
+</div>
+</section>
+
+<!-- ===== MONTE SUA PIZZA (ASSINATURA) ===== -->
+<section class="monte" id="monte" aria-labelledby="t-monte">
+<span class="monte-fundo" aria-hidden="true"></span>
+<div class="wrap">
+<div class="cab-sec" data-rv>
+<div><p class="rotulo">Monte a sua</p><h2 id="t-monte" data-split>Do seu jeito, até meio a meio</h2></div>
+<p class="cab-lead">Escolha tamanho, massa, molho, queijos e coberturas. A pizza ganha cada ingrediente na hora e o preço aparece antes de você pedir.</p>
+</div>
+<div class="mp" id="mp">
+<form class="mp-opcoes" id="fMonte" novalidate aria-label="Montador de pizza">
+<fieldset class="mp-bloco">
+<legend>Comece de uma clássica <span>(opcional)</span></legend>
+<div class="mp-presets" id="mpPresets"></div>
+</fieldset>
+<fieldset class="mp-bloco"><legend><b aria-hidden="true">1</b>Tamanho</legend><div class="mp-ops" id="mpTam"></div></fieldset>
+<fieldset class="mp-bloco"><legend><b aria-hidden="true">2</b>Massa</legend><div class="mp-ops" id="mpMassa"></div></fieldset>
+<fieldset class="mp-bloco"><legend><b aria-hidden="true">3</b>Molho</legend><div class="mp-ops" id="mpMolhos"></div></fieldset>
+<div class="mp-meio">
+<button type="button" class="sw" id="mpMeio" role="switch" aria-checked="false"><span class="sw-t" aria-hidden="true"></span>Meio a meio</button>
+<div class="lados" id="mpLados" role="group" aria-label="Qual metade você está montando" hidden><button type="button" data-lado="L" aria-pressed="true">Metade esquerda</button><button type="button" data-lado="R" aria-pressed="false">Metade direita</button></div>
+<p class="mp-aviso" id="mpAviso" aria-live="polite">Ligue para montar cada metade com sabores diferentes. Cada ingrediente de uma metade só custa metade do preço.</p>
+</div>
+<fieldset class="mp-bloco" id="fsQ"><legend><b aria-hidden="true">4</b>Queijos <span>(até 4)</span></legend><div class="mp-igs" id="mpQueijos"></div></fieldset>
+<p class="mp-limite" id="mpLimQ" aria-live="polite"></p>
+<fieldset class="mp-bloco" id="fsC"><legend><b aria-hidden="true">5</b>Coberturas <span>(até 6)</span></legend><div class="mp-igs" id="mpCob"></div></fieldset>
+<p class="mp-limite" id="mpLimC" aria-live="polite"></p>
+</form>
+<aside class="mp-palco" aria-labelledby="t-mp-res">
+<h3 id="t-mp-res" class="sr">Prévia e preço da sua pizza</h3>
+<div class="mp-tabua" id="mpTabua">
+<svg id="mpPizza" class="mp-svg" viewBox="-108 -108 216 216" role="img" aria-label="Prévia da pizza montada">
+<circle r="105" fill="url(#gTab)"/>
+<g fill="none" stroke="#9c6534" stroke-width="1.2" opacity=".35"><path d="M-96-30q50-14 100 4t92-6"/><path d="M-100 22q60-16 110 6t86-8"/><path d="M-80 66q40-10 84 4t70-6"/><path d="M-70-70q36-10 76 2t60-4"/></g>
+<g id="mpEsc" class="mp-esc" style="transform:scale(.92)">
+<g id="mpCrosta"><use href="#pz-crosta" data-v="classica" class="on"/><use href="#pz-crosta-int" data-v="integral"/><use href="#pz-crosta-mae" data-v="mae"/></g>
+<g id="mpMolho"><use href="#pz-molho-pomodoro" data-v="pomodoro" class="on"/><use href="#pz-molho-bianca" data-v="bianca"/><use href="#pz-molho-pesto" data-v="pesto"/><use href="#pz-molho-piccante" data-v="piccante"/></g>
+<g id="mpPecas"></g>
+<path id="mpVeuL" class="mp-veu" d="M0-97A97 97 0 0 0 0 97Z"/>
+<path id="mpVeuR" class="mp-veu" d="M0-97A97 97 0 0 1 0 97Z"/>
+<line class="mp-linha" x1="0" y1="-99" x2="0" y2="99"/>
+</g>
+</svg>
+</div>
+<p class="mp-rots" id="mpRots" hidden><span data-l="L">Metade esquerda</span><span data-l="R">Metade direita</span></p>
+<p class="mp-desc" id="mpDesc">Clássica 30 cm, massa clássica, molho pomodoro. Fior di latte, manjericão.</p>
+<p class="mp-alg" id="mpAlg">Contém: glúten, leite.</p>
+<div class="mp-preco"><span>Total</span><output id="mpPreco" aria-live="polite" aria-atomic="true">R$ 46,00</output><small>Valores ilustrativos.</small></div>
+<div class="mp-acoes"><button type="button" class="btn mag" id="mpFechar" aria-haspopup="dialog">Quero fechar meu pedido</button><button type="button" class="btn-txt" id="mpLimpar">Recomeçar</button></div>
+</aside>
+</div>
+</div>
+</section>
+
+<!-- ===== DEPOIMENTOS ===== -->
+<section class="depo" id="depoimentos" aria-labelledby="t-depo">
+<div class="wrap">
+<div class="cab-sec" data-rv>
+<div><p class="rotulo">Quem já provou</p><h2 id="t-depo" data-split>Borda limpa no prato</h2></div>
+<p class="aviso-ilustr"><svg aria-hidden="true"><use href="#i-alerta"/></svg>Depoimentos ilustrativos: pessoas fictícias.</p>
+</div>
+<!-- exemplo -->
+<div class="car" id="car" role="region" aria-roledescription="carrossel" aria-label="Depoimentos ilustrativos">
+<div class="car-vp" tabindex="0" aria-label="Use as setas do teclado para trocar de depoimento">
+<div class="car-tr">
+<div class="car-sl" role="group" aria-roledescription="slide" aria-label="1 de 5"><figure><blockquote>“Montei meio a meio, Margherita de um lado e Diavola do outro, e a pizza chegou exatamente igual ao desenho da tela.”</blockquote><figcaption><span class="av" style="background:#c8321e" aria-hidden="true">R</span><span class="quem"><b>Renata Couto</b><span>Belo Horizonte</span></span></figcaption></figure></div>
+<div class="car-sl" role="group" aria-roledescription="slide" aria-label="2 de 5"><figure><blockquote>“Meu filho tem alergia a castanha. Filtrei o cardápio, conferi a tabela de alérgenos e pedi em dois minutos, sem precisar ligar.”</blockquote><figcaption><span class="av" style="background:#2f6a35" aria-hidden="true">C</span><span class="quem"><b>Caio Brandão</b><span>Contagem</span></span></figcaption></figure></div>
+<div class="car-sl" role="group" aria-roledescription="slide" aria-label="3 de 5"><figure><blockquote>“Eu deixava a borda no prato desde criança. Na Lapilli comi a pizza inteira e saí leve, sem aquele peso de sempre.”</blockquote><figcaption><span class="av" style="background:#9a5a1c" aria-hidden="true">B</span><span class="quem"><b>Beatriz Lacerda</b><span>Nova Lima</span></span></figcaption></figure></div>
+<div class="car-sl" role="group" aria-roledescription="slide" aria-label="4 de 5"><figure><blockquote>“Reservei a mesa perto do forno para o aniversário da minha mãe em menos de um minuto, já com o horário escolhido.”</blockquote><figcaption><span class="av" style="background:#2b1a12" aria-hidden="true">L</span><span class="quem"><b>Lúcia Ferraz</b><span>Belo Horizonte</span></span></figcaption></figure></div>
+<div class="car-sl" role="group" aria-roledescription="slide" aria-label="5 de 5"><figure><blockquote>“Com o preço mudando enquanto eu montava, fechei duas pizzas dentro do orçamento e não tive susto na conta.”</blockquote><figcaption><span class="av" style="background:#b52b18" aria-hidden="true">O</span><span class="quem"><b>Otávio Rezende</b><span>Betim</span></span></figcaption></figure></div>
+</div>
+</div>
+<div class="car-ctrl"><button type="button" class="car-ant" aria-label="Depoimento anterior"><svg aria-hidden="true"><use href="#i-seta"/></svg></button><span class="car-pos" aria-live="polite">1 / 5</span><button type="button" class="car-prox" aria-label="Próximo depoimento"><svg aria-hidden="true"><use href="#i-seta"/></svg></button></div>
+</div>
+</div>
+</section>
+
+<!-- ===== RESERVAS ===== -->
+<section class="reservas" id="reservas" aria-labelledby="t-res">
+<div class="wrap res-grid">
+<div class="res-txt" data-rv>
+<p class="rotulo">Reservas</p>
+<h2 id="t-res" data-split>Uma mesa perto do fogo</h2>
+<p class="lead">Peça sua mesa em menos de um minuto. A casa confirma pelo WhatsApp e você chega com a lenha já acesa.</p>
+<svg viewBox="0 0 400 250" aria-hidden="true"><defs><pattern id="xadrez" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fffaf1"/><rect width="8" height="16" fill="#c8321e" opacity=".55"/><rect width="16" height="8" fill="#c8321e" opacity=".55"/></pattern></defs><path d="M200 0v40" stroke="#6b5446" stroke-width="2"/><path d="M152 80L112 128H288L248 80z" fill="#f2b65a" opacity=".22"/><path d="M162 74a38 32 0 0 1 76 0z" fill="#2f6a35"/><ellipse cx="200" cy="76" rx="15" ry="5" fill="#f2b65a"/><ellipse cx="200" cy="150" rx="150" ry="34" fill="url(#xadrez)"/><path d="M50 150v40q150 40 300 0v-40q-150 40-300 0z" fill="#c8321e" opacity=".88"/><rect x="190" y="186" width="20" height="50" fill="#6e4224"/><ellipse cx="200" cy="238" rx="52" ry="8" fill="#6e4224"/><ellipse cx="200" cy="142" rx="60" ry="17" fill="#fffaf1"/><ellipse cx="200" cy="138" rx="49" ry="13" fill="#e8b46b"/><ellipse cx="200" cy="137" rx="40" ry="10" fill="#c62e1b"/><g fill="#fffaee"><ellipse cx="185" cy="135" rx="8" ry="3"/><ellipse cx="214" cy="139" rx="8" ry="3"/><ellipse cx="200" cy="141" rx="6" ry="2.4"/></g><g fill="#2f7d32"><ellipse cx="199" cy="133" rx="5" ry="2"/><ellipse cx="220" cy="134" rx="4" ry="1.6"/></g><g fill="#d7ecf0" stroke="#6b5446" stroke-width="1.5"><path d="M108 108h20l-3 34h-14z"/><path d="M272 108h20l-3 34h-14z"/></g></svg>
+</div>
+<div class="res-card" data-rv>
+<form id="fRes" novalidate aria-labelledby="t-res">
+<div class="duas">
+<div class="campo"><label for="rNome">Seu nome</label><input id="rNome" name="nome" autocomplete="name" maxlength="60" aria-describedby="e-rNome"><svg class="ok-ic" aria-hidden="true"><use href="#i-ok"/></svg><p class="erro" id="e-rNome" hidden></p></div>
+<div class="campo"><label for="rTel">WhatsApp com DDD</label><input id="rTel" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(31) 99999-0000" maxlength="15" aria-describedby="e-rTel"><svg class="ok-ic" aria-hidden="true"><use href="#i-ok"/></svg><p class="erro" id="e-rTel" hidden></p></div>
+</div>
+<fieldset class="campo"><legend id="rPesRot">Quantas pessoas</legend><div class="qtd" role="group" aria-labelledby="rPesRot"><button type="button" id="rMenos" aria-label="Uma pessoa a menos">−</button><output id="rPes" aria-live="polite">2</output><button type="button" id="rMais" aria-label="Uma pessoa a mais">+</button></div></fieldset>
+<fieldset class="campo" id="fsDia" aria-describedby="e-fsDia"><legend>Dia</legend><div class="chips" id="rDias"></div><p class="erro" id="e-fsDia" hidden></p></fieldset>
+<fieldset class="campo" id="fsHora" aria-describedby="e-fsHora"><legend>Horário</legend><div class="chips" id="rHoras"></div><p class="erro" id="e-fsHora" hidden></p></fieldset>
+<fieldset class="campo"><legend>Onde prefere sentar</legend><div class="chips"><label class="op op-s"><input type="radio" name="rLugar" value="Perto do forno"><span class="op-c">Perto do forno</span></label><label class="op op-s"><input type="radio" name="rLugar" value="No salão"><span class="op-c">No salão</span></label><label class="op op-s"><input type="radio" name="rLugar" value="Tanto faz" checked><span class="op-c">Tanto faz</span></label></div></fieldset>
+<div class="campo"><label for="rObs">Observação <span>(opcional)</span></label><textarea id="rObs" rows="2" maxlength="160" placeholder="Ex.: é aniversário, vamos com um bebê"></textarea></div>
+<button type="submit" class="btn cheio mag" disabled>Quero reservar minha mesa</button>
+<p class="nota" style="margin-top:.8rem">Demonstração: nada é enviado. No site real, a reserva chegaria para a equipe confirmar.</p>
+</form>
+<div class="res-ok" id="resOk" hidden tabindex="-1">
+<div class="carimbo-pz"><span class="confete" aria-hidden="true"><i style="--x:-90px;--y:-70px;--r:-120deg"></i><i style="--x:80px;--y:-80px;--r:140deg"></i><i style="--x:-110px;--y:10px;--r:90deg"></i><i style="--x:105px;--y:20px;--r:-80deg"></i><i style="--x:-60px;--y:80px;--r:200deg"></i><i style="--x:70px;--y:75px;--r:-160deg"></i><i style="--x:0px;--y:-105px;--r:60deg"></i><i style="--x:-20px;--y:100px;--r:-60deg"></i></span><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#pz-crosta"/><use href="#pz-molho-pomodoro"/><circle r="44" fill="#fffaf1"/><path d="M-20 2l14 14 28-30" fill="none" stroke="#2f6a35" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h3 id="resOkT">Mesa pedida!</h3>
+<p class="resumo" id="resResumo"></p>
+<p>Demonstração: nada foi enviado. No site real, a equipe da Lapilli receberia este pedido e confirmaria a reserva pelo WhatsApp.</p>
+<button type="button" class="btn sec" id="resNova">Quero fazer outra reserva</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="duvidas" aria-labelledby="t-faq">
+<div class="wrap faq-grid">
+<div class="faq-cab" data-rv>
+<p class="rotulo">Dúvidas</p>
+<h2 id="t-faq" data-split>Perguntas de quem está com fome</h2>
+<p>Não achou a sua? A equipe responde pelo WhatsApp durante o horário de forno aceso.</p>
+<a class="btn sec mag" href="#" data-zap="Olá! Tenho uma dúvida sobre a Lapilli.">Quero tirar uma dúvida</a>
+</div>
+<div class="faq-lista" id="faqLista">
+<div class="faq-item"><h3><button type="button" id="fq1b" aria-expanded="false" aria-controls="fq1">Vocês têm pizza sem glúten?<i aria-hidden="true"></i></button></h3><div class="faq-p" id="fq1" role="region" aria-labelledby="fq1b" hidden><p>Não, e preferimos ser honestos: a massa é de trigo e o forno é um só. Por isso a Lapilli não é indicada para quem tem doença celíaca.</p></div></div>
+<div class="faq-item"><h3><button type="button" id="fq2b" aria-expanded="false" aria-controls="fq2">Por que a borda tem pintinhas escuras?<i aria-hidden="true"></i></button></h3><div class="faq-p" id="fq2" role="region" aria-labelledby="fq2b" hidden><p>São os lapilli que dão nome à casa: bolhas da massa que tostam no calor de 450 °C. Não é queimado, é o sinal de que a pizza passou pelo fogo certo.</p></div></div>
+<div class="faq-item"><h3><button type="button" id="fq3b" aria-expanded="false" aria-controls="fq3">A pizza vem cortada?<i aria-hidden="true"></i></button></h3><div class="faq-p" id="fq3" role="region" aria-labelledby="fq3b" hidden><p>Na tradição napolitana ela chega inteira, para comer com garfo e faca ou dobrada ao meio. Se preferir em pedaços, é só pedir.</p></div></div>
+<div class="faq-item"><h3><button type="button" id="fq4b" aria-expanded="false" aria-controls="fq4">Dá para pedir meio a meio?<i aria-hidden="true"></i></button></h3><div class="faq-p" id="fq4" role="region" aria-labelledby="fq4b" hidden><p>Dá, em qualquer tamanho. No montador, cada ingrediente que vai em só uma metade custa metade do preço.</p></div></div>
+<div class="faq-item"><h3><button type="button" id="fq5b" aria-expanded="false" aria-controls="fq5">Vocês entregam?<i aria-hidden="true"></i></button></h3><div class="faq-p" id="fq5" role="region" aria-labelledby="fq5b" hidden><p>Entregamos perto da casa, para a pizza chegar ainda macia. Pizza napolitana não gosta de viagem longa, então o raio de entrega é curto.</p></div></div>
+<div class="faq-item"><h3><button type="button" id="fq6b" aria-expanded="false" aria-controls="fq6">Tem opção vegana?<i aria-hidden="true"></i></button></h3><div class="faq-p" id="fq6" role="region" aria-labelledby="fq6b" hidden><p>Tem: a Marinara é vegana. No montador, você também pode tirar o queijo de qualquer pizza.</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="cta" id="fim" aria-labelledby="t-cta">
+<div class="cta-prato" data-rv>
+<p class="rotulo">Forno aceso</p>
+<h2 id="t-cta">A lenha já está acesa.</h2>
+<p>Monte a sua agora e chegue com o pedido pronto, ou guarde uma mesa perto do forno.</p>
+<div class="acoes"><a class="btn mag" href="#monte">Quero montar minha pizza</a><a class="btn sec mag" href="#reservas">Quero reservar uma mesa</a></div>
+</div>
+</section>
+</main>
+
+<!-- ===== RODAPÉ ===== -->
+<footer class="rodape" id="contato" aria-labelledby="t-rod">
+<div class="wrap">
+<h2 id="t-rod" class="sr">Informações da Lapilli</h2>
+<div class="rod-grid">
+<div>
+<a class="logo" href="#inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#e9b86f"/><circle cx="24" cy="24" r="17.5" fill="#c8321e"/><path d="M14 19q4-5 8 0t-1 6q-6 1-7-6z" fill="#fffaee"/><path d="M27 28q5-3 8 1t-2 7q-6 0-6-8z" fill="#fffaee"/><path d="M28 10c5 1.5 6 7 1 10.5-5-1.5-6-7-1-10.5z" fill="#2f7d32"/><g fill="#3a1f14"><circle cx="5.5" cy="22" r="1.7"/><circle cx="37" cy="8.5" r="1.5"/><circle cx="40.5" cy="35" r="1.8"/><circle cx="16" cy="43" r="1.4"/></g></svg><span><span class="logo-t">Lapilli</span> <span class="logo-sub">pizza napoletana · bh</span><span class="sr"> (voltar ao início)</span></span></a>
+<p>Pizza napolitana de forno a lenha em Belo Horizonte. Massa de 48 horas, borda com pintinhas e sotaque mineiro.</p>
+</div>
+<div>
+<h3>Horário</h3>
+<ul class="horario"><li><span>Terça a quinta</span><span>18h às 23h</span></li><li><span>Sexta e sábado</span><span>18h às 23h30</span></li><li><span>Domingo</span><span>18h às 22h30</span></li><li><span>Segunda</span><span>forno descansando</span></li></ul>
+<p class="status" title="Horário de exemplo"><i aria-hidden="true"></i><span>Forno aceso de terça a domingo</span></p>
+<p class="nota" style="margin-top:.3rem">Horários de exemplo.</p>
+</div>
+<div>
+<h3>Contato</h3>
+<ul class="rod-links">
+<li><a href="#" data-zap><svg aria-hidden="true"><use href="#i-zap"/></svg>WhatsApp</a></li>
+<li><a href="#" data-demo="Demonstração: no site real, abriria o e-mail da Lapilli."><svg aria-hidden="true"><use href="#i-mail"/></svg>E-mail</a></li>
+<li><a href="#" data-demo="Demonstração: no site real, abriria o Instagram da Lapilli."><svg aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a></li>
+</ul>
+<p style="margin-top:.8rem">Belo Horizonte, MG</p>
+</div>
+<div>
+<h3>Como chegar</h3>
+<div class="mapa"><svg viewBox="0 0 320 200" role="img" aria-label="Mapa ilustrativo da região da pizzaria, sem endereço real"><rect width="320" height="200" fill="#3a2519"/><g fill="#4a3123"><rect x="10" y="10" width="64" height="62" rx="6"/><rect x="92" y="10" width="96" height="62" rx="6"/><rect x="10" y="132" width="64" height="58" rx="6"/><rect x="92" y="136" width="96" height="54" rx="6"/><rect x="206" y="136" width="104" height="54" rx="6"/></g><circle cx="256" cy="52" r="38" fill="#2f5a30"/><path d="M0 104C80 86 170 128 320 98" stroke="#5c3d2b" stroke-width="18" fill="none"/><g stroke="#5c3d2b" stroke-width="10"><path d="M83 0v200M197 0v200"/></g><path d="M140 34c-10 0-17 7-17 17 0 12 17 29 17 29s17-17 17-29c0-10-7-17-17-17z" fill="#c8321e" stroke="#fffaf1" stroke-width="2"/><circle cx="140" cy="51" r="6" fill="#fffaf1"/><rect x="216" y="168" width="96" height="22" rx="11" fill="#120c0a"/><g font-family="Instrument Sans,sans-serif" font-size="11" fill="#dcc9ae" text-anchor="middle"><text x="256" y="106">praça</text><text x="58" y="124">avenida</text><text x="264" y="183" fill="#f7f0e1">mapa ilustrativo</text></g></svg></div>
+<p class="nota" style="margin-top:.6rem">Só a cidade é real: sem endereço nesta demonstração.</p>
+<ul class="rod-links"><li><a href="#" data-demo="Demonstração: no site real, abriria a Lapilli no Google Maps."><svg aria-hidden="true"><use href="#i-pino"/></svg>Abrir no Google Maps</a></li></ul>
+</div>
+</div>
+<div class="base"><span>© 2026 Lapilli · marca fictícia</span><span>Site de demonstração criado por Richards</span></div>
+</div>
+</footer>
+
+<a class="zap" href="#" data-zap aria-label="Pedir pelo WhatsApp (demonstração)"><svg aria-hidden="true"><use href="#i-zap"/></svg></a>
+
+<dialog class="dlg" id="dlgAlg" aria-labelledby="t-tab-alg" aria-modal="true">
+<div class="dlg-in" data-lenis-prevent>
+<button type="button" class="dlg-x" data-fecha aria-label="Fechar a tabela de alérgenos"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+<h2 id="t-tab-alg">Tabela de alérgenos</h2>
+<p class="nota">Todas as massas levam trigo. Na mesma cozinha e no mesmo forno usamos leite, castanhas e peixe: pode haver traços em qualquer pizza.</p>
+<div class="tab-wrap"><table class="tab-alg"><caption class="sr">Alérgenos de cada pizza do cardápio</caption><thead><tr><th scope="col">Pizza</th><th scope="col">Glúten</th><th scope="col">Leite</th><th scope="col">Castanhas</th><th scope="col">Peixe</th></tr></thead><tbody id="tabAlg"></tbody></table></div>
+<p class="nota">Tabela de exemplo. No site real, a casa revisa a tabela sempre que muda um fornecedor.</p>
+</div>
+</dialog>
+
+<dialog class="dlg" id="dlgPedido" aria-labelledby="t-ped" aria-modal="true">
+<div class="dlg-in" data-lenis-prevent>
+<button type="button" class="dlg-x" data-fecha aria-label="Fechar o resumo do pedido"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+<h2 id="t-ped">Seu pedido</h2>
+<ul class="ticket" id="pedTicket"></ul>
+<div class="ped-linha"><span id="pedQtdRot">Quantas pizzas iguais</span><div class="qtd" role="group" aria-labelledby="pedQtdRot"><button type="button" id="pedMenos" aria-label="Uma pizza a menos">−</button><output id="pedQ" aria-live="polite">1</output><button type="button" id="pedMais" aria-label="Uma pizza a mais">+</button></div></div>
+<div class="campo"><label for="pedObs">Observação <span>(opcional)</span></label><textarea id="pedObs" rows="2" maxlength="140" placeholder="Ex.: bem assada, sem cortar"></textarea></div>
+<p class="ped-total"><span>Total</span><output id="pedTotal" aria-live="polite">R$ 46,00</output><small>Valores ilustrativos.</small></p>
+<div class="ped-acoes"><button type="button" class="btn" id="pedZap"><svg aria-hidden="true"><use href="#i-zap"/></svg>Quero pedir pelo WhatsApp</button><button type="button" class="btn sec" data-fecha>Quero mudar algo</button></div>
+<div class="ped-ok" id="pedOk" hidden tabindex="-1">
+<span class="carimbo">Pedido pronto</span>
+<h3>Seu pedido está no jeito.</h3>
+<p>Demonstração: nada foi enviado. No site real, este botão abriria o WhatsApp da Lapilli com a mensagem abaixo, pronta para você confirmar.</p>
+<pre class="ped-msg" id="pedMsg"></pre>
+</div>
+</div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/vendor/gsap-3.12.5.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger-3.12.5.min.js" defer></script>
+<script src="../assets/vendor/lenis-1.1.13.min.js" defer></script>
+<script src="../assets/vendor/split-type-0.3.4.min.js" defer></script>
+<script>
+(function(){
+'use strict';
+/* ===== UTILIDADES ===== */
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var html=document.documentElement;
+var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var falhas=[];
+function seguro(nome,fn){try{fn()}catch(e){falhas.push(nome+': '+(e&&e.message||e))}}
+/* o pesado espera a 1ª pintura */
+var fila0=[],feito=false;
+function depois(nome,fn){if(feito)seguro(nome,fn);else fila0.push([nome,fn])}
+function rodar(tudo){var x;while((x=fila0.shift())){seguro(x[0],x[1]);if(tudo!==true&&fila0.length){setTimeout(rodar,0);return}}feito=true;concluir()}
+addEventListener('error',function(e){falhas.push('erro: '+(e.message||'?'));html.setAttribute('data-js','falhas: '+falhas.join(' | '))});
+if(window.self!==window.top||location.protocol==='blob:')document.querySelectorAll('.volta').forEach(a=>a.remove());
+var brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+var brl0=v=>'R$ '+v.toLocaleString('pt-BR');
+var esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+var NS='http://www.w3.org/2000/svg';
+var lenis=null;
+function irPara(el){if(!el)return;if(lenis){lenis.scrollTo(el,{offset:-78,duration:1.1,onComplete:()=>{if(Math.abs(el.getBoundingClientRect().top-78)>8)lenis.scrollTo(el,{offset:-78,duration:.5})}})}else{el.scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'})}}
+function realcar(el){if(!el)return;el.classList.remove('realce');void el.offsetWidth;el.classList.add('realce');setTimeout(()=>el.classList.remove('realce'),2600)}
+var refrescar=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){if(typeof ScrollTrigger!=='undefined'){try{ScrollTrigger.refresh()}catch(e){}}},650)}})();
+
+/* ===== TOAST E LINKS DE DEMONSTRAÇÃO ===== */
+var toast=$('#toast'),tt;
+function avisar(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),5600)}
+var MSG_ZAP='Olá! Vim pelo site da Lapilli e quero pedir uma pizza.';
+document.addEventListener('click',function(e){
+var z=e.target.closest('[data-zap]');if(z){e.preventDefault();avisar('Demonstração: no site real, abriria o WhatsApp da casa com a mensagem: “'+(z.getAttribute('data-zap')||MSG_ZAP)+'”');return}
+var a=e.target.closest('[data-demo]');if(a){e.preventDefault();avisar(a.getAttribute('data-demo'))}
+});
+
+/* ===== ÂNCORAS (COM LENIS) ===== */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-demo')||a.hasAttribute('data-zap'))return;var id=a.getAttribute('href');if(id.length<2)return;var alvo=document.getElementById(id.slice(1));if(!alvo)return;
+if(lenis){e.preventDefault();irPara(alvo);try{history.replaceState(null,'',id)}catch(_){}}
+setTimeout(function(){if(!alvo.hasAttribute('tabindex'))alvo.setAttribute('tabindex','-1');alvo.focus({preventScroll:true})},lenis?1100:500)});
+
+/* ===== MENU DO TOPO ===== */
+seguro('menu',function(){var mb=$('.menu-btn'),nav=$('#nav'),mqM=matchMedia('(max-width:959px)');
+function trava(){nav.inert=mqM.matches&&!nav.classList.contains('aberto')}
+function fechar(foco){nav.classList.remove('aberto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu');trava();if(foco)mb.focus()}
+mb.addEventListener('click',function(){var o=!nav.classList.contains('aberto');nav.classList.toggle('aberto',o);trava();mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+$$('a',nav).forEach(a=>a.addEventListener('click',()=>fechar(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('aberto'))fechar(true)});
+addEventListener('resize',()=>{if(innerWidth>=960&&nav.classList.contains('aberto'))fechar(false)});
+if(mqM.addEventListener)mqM.addEventListener('change',trava);trava()});
+
+/* ===== TEMA CLARO / ESCURO ===== */
+seguro('tema',function(){var b=$('.tema'),mq=matchMedia('(prefers-color-scheme: dark)');
+var atual=()=>html.getAttribute('data-theme')==='dark'?'dark':'light';
+function pintar(){b.setAttribute('aria-pressed',String(atual()==='dark'))}
+function aplicar(t,salvar){var f=function(){html.setAttribute('data-theme',t);pintar()};if(document.startViewTransition&&!reduz)document.startViewTransition(f);else f();if(salvar){try{localStorage.setItem('lapilli-tema',t)}catch(e){}}}
+b.addEventListener('click',()=>aplicar(atual()==='dark'?'light':'dark',true));
+var muda=function(e){var s=null;try{s=localStorage.getItem('lapilli-tema')}catch(_){}if(!s)aplicar(e.matches?'dark':'light',false)};
+if(mq.addEventListener)mq.addEventListener('change',muda);
+pintar()});
+
+/* ===== MARQUEE (CÓPIA PARA O LAÇO INFINITO) ===== */
+seguro('marquee',function(){if(reduz)return;var tr=$('.mq-trilho'),u=tr.firstElementChild.cloneNode(true);u.setAttribute('aria-hidden','true');tr.appendChild(u);$('.mq').classList.add('mq-on')});
+
+/* ===== FORNO ACESO (HORÁRIO DE EXEMPLO) ===== */
+var HORAS={0:[18,22.5],1:null,2:[18,23],3:[18,23],4:[18,23],5:[18,23.5],6:[18,23.5]};
+var DS=['dom','seg','ter','qua','qui','sex','sáb'],MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+var fmtH=h=>Math.floor(h)+'h'+(h%1?'30':'');
+function situacao(){var n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,hj=HORAS[d];
+if(hj&&h>=hj[0]&&h<hj[1])return{aberto:true,txt:'Forno aceso agora · até '+fmtH(hj[1])};
+for(var i=0;i<8;i++){var dd=(d+i)%7,x=HORAS[dd];if(!x)continue;if(i===0&&h>=x[0])continue;return{aberto:false,txt:'Forno apagado agora · acende '+(i===0?'hoje':i===1?'amanhã':DS[dd])+' às 18h'}}
+return{aberto:false,txt:'Forno apagado agora'}}
+seguro('status',function(){function p(){var s=situacao();$$('.status').forEach(el=>{el.classList.toggle('aberto',s.aberto);el.querySelector('span').textContent=s.txt})}p();setInterval(p,60000)});
+
+/* ===== DADOS DO CARDÁPIO E DO MONTADOR ===== */
+var ALG={gluten:'Glúten',leite:'Leite',castanhas:'Castanhas',peixe:'Peixe'};
+var PZ=[
+{id:'margherita',cat:'classica',nome:'Margherita',preco:46,desc:'Pomodoro San Marzano, fior di latte, manjericão e azeite. A régua de toda pizzaria napolitana.',alg:['gluten','leite'],veg:true,mp:{molho:'pomodoro',q:['fior'],c:['manjericao']}},
+{id:'marinara',cat:'classica',nome:'Marinara',preco:38,desc:'Pomodoro, alho laminado, orégano e azeite. Sem queijo, e é vegana.',alg:['gluten'],veg:true,vegana:true,mp:{molho:'pomodoro',q:[],c:['alho']},ext:['oregano']},
+{id:'diavola',cat:'classica',nome:'Diavola',preco:56,desc:'Pomodoro picante, fior di latte e calabresa artesanal fatiada fininha.',alg:['gluten','leite'],pic:true,mp:{molho:'piccante',q:['fior'],c:['calabresa']}},
+{id:'formaggi',cat:'classica',nome:'Quattro formaggi',preco:62,desc:'Base bianca com fior di latte, gorgonzola, parmesão e canastra, nosso sotaque mineiro.',alg:['gluten','leite'],veg:true,mp:{molho:'bianca',q:['fior','gorgonzola','parmesao','canastra'],c:[]}},
+{id:'capricciosa',cat:'classica',nome:'Capricciosa',preco:64,desc:'Pomodoro, fior di latte, presunto cru, cogumelos e azeitonas pretas.',alg:['gluten','leite'],mp:{molho:'pomodoro',q:['fior'],c:['presunto','cogumelo','azeitona']}},
+{id:'napoletana',cat:'classica',nome:'Napoletana',preco:52,desc:'Pomodoro, anchovas, azeitonas pretas, alho e orégano. Sem queijo, como em Nápoles.',alg:['gluten','peixe'],mp:{molho:'pomodoro',q:[],c:['anchova','azeitona','alho']},ext:['oregano']},
+{id:'lapilli',cat:'casa',nome:'Lapilli',preco:68,desc:'Pesto de manjericão, muçarela de búfala, tomate-cereja assado e raspas de limão. A que dá nome à casa.',alg:['gluten','leite','castanhas'],veg:true,fita:'a que dá nome à casa',mp:{molho:'pesto',q:['bufala'],c:['tomate']},ext:['limao']},
+{id:'mineira',cat:'casa',nome:'Mineira do forno',preco:66,desc:'Base bianca, canastra, linguiça mineira, cebola roxa e um fio de mel com pimenta.',alg:['gluten','leite'],pic:true,mp:{molho:'bianca',q:['canastra'],c:['linguica','cebola']},ext:['mel']},
+{id:'horta',cat:'casa',nome:'Horta de quintal',preco:58,desc:'Pomodoro, fior di latte, pimentão, cebola roxa, cogumelos, tomate-cereja e manjericão.',alg:['gluten','leite'],veg:true,mp:{molho:'pomodoro',q:['fior'],c:['pimentao','cebola','cogumelo','tomate','manjericao']}},
+{id:'cogumelos',cat:'casa',nome:'Cogumelo de domingo',preco:62,desc:'Base bianca, fior di latte, parmesão, cogumelos salteados e alho.',alg:['gluten','leite'],veg:true,mp:{molho:'bianca',q:['fior','parmesao'],c:['cogumelo','alho']}},
+{id:'fogo',cat:'casa',nome:'Fogo no morro',preco:60,desc:'Pomodoro picante, fior di latte, linguiça mineira, cebola roxa e rúcula fresca.',alg:['gluten','leite'],pic:true,mp:{molho:'piccante',q:['fior'],c:['linguica','cebola','rucula']}},
+{id:'romeu',cat:'doce',nome:'Romeu e Julieta',preco:44,desc:'Goiabada cascão derretida com queijo canastra. A sobremesa mais mineira que um forno a lenha já viu.',alg:['gluten','leite'],veg:true,fita:'sobremesa mineira',vis:{molho:'base',q:['canastra'],c:['goiabada']}}
+];
+var PZm={};PZ.forEach(p=>PZm[p.id]=p);
+var TAM=[{id:'p',nome:'Pequena',det:'25 cm',preco:30,esc:.8},{id:'c',nome:'Clássica',det:'30 cm',preco:36,esc:.92},{id:'g',nome:'Grande',det:'35 cm',preco:46,esc:1.03}];
+var MASSA=[{id:'classica',nome:'Clássica',det:'48 h de fermentação',preco:0},{id:'integral',nome:'Integral',det:'48 h, sabor tostado',preco:4},{id:'mae',nome:'Massa-mãe',det:'72 h, mais bolhas',preco:6}];
+var MOLHO=[{id:'pomodoro',nome:'Pomodoro',det:'tomate San Marzano',preco:0},{id:'bianca',nome:'Bianca',det:'azeite e alho, sem tomate',preco:0},{id:'pesto',nome:'Pesto',det:'manjericão e castanha-de-caju',preco:5},{id:'piccante',nome:'Pomodoro picante',det:'com pimenta calabresa',preco:2}];
+var QUEIJO=[{id:'fior',nome:'Fior di latte',preco:8,n:8},{id:'bufala',nome:'Búfala',preco:12,n:6},{id:'parmesao',nome:'Parmesão',preco:5,n:12},{id:'gorgonzola',nome:'Gorgonzola',preco:7,n:8},{id:'canastra',nome:'Canastra',preco:8,n:10}];
+var COB=[{id:'manjericao',nome:'Manjericão',preco:2,n:8},{id:'tomate',nome:'Tomate-cereja',preco:5,n:8},{id:'cogumelo',nome:'Cogumelos',preco:7,n:8},{id:'azeitona',nome:'Azeitona preta',preco:4,n:10},{id:'cebola',nome:'Cebola roxa',preco:3,n:10},{id:'pimentao',nome:'Pimentão',preco:4,n:8},{id:'alho',nome:'Alho laminado',preco:2,n:10},{id:'calabresa',nome:'Calabresa',preco:8,n:8},{id:'linguica',nome:'Linguiça mineira',preco:8,n:12},{id:'presunto',nome:'Presunto cru',preco:12,n:6},{id:'rucula',nome:'Rúcula',preco:4,n:8},{id:'anchova',nome:'Anchova',preco:9,n:6}];
+var NEXT={oregano:12,limao:10,goiabada:9};
+var PR={fior:11,bufala:14,parmesao:7,gorgonzola:8,canastra:6,manjericao:9,tomate:7,cogumelo:8,azeitona:4.5,cebola:7,pimentao:8,alho:4,calabresa:7.5,linguica:5,presunto:10,rucula:9,anchova:10,oregano:4,limao:4,goiabada:6};
+var mapa=l=>{var m={};l.forEach(x=>m[x.id]=x);return m};
+var TAMm=mapa(TAM),MASSAm=mapa(MASSA),MOLHOm=mapa(MOLHO),INGm=mapa(QUEIJO.concat(COB));
+
+/* ===== GERADOR DE PIZZA EM SVG ===== */
+function rnd(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function pecas(ing,n,semente){var r=rnd(hash(semente+ing)),pr=PR[ing]||7,max=72-pr*.6,lista=[];
+for(var i=0;i<n;i++){var lado=i%2?1:-1,ok=null;
+for(var k=0;k<40&&!ok;k++){var rho=max*Math.sqrt(r()),th=(r()-.5)*Math.PI,x=lado*Math.abs(Math.cos(th)*rho),y=Math.sin(th)*rho;
+if(Math.abs(x)<pr*.55+2)continue;
+if(lista.some(p=>Math.hypot(p.x-x,p.y-y)<pr*1.45))continue;ok={x:x,y:y}}
+if(!ok){var t2=(r()-.5)*Math.PI*.8,rh=max*.6;ok={x:lado*Math.max(pr*.55+2,Math.abs(Math.cos(t2)*rh)),y:Math.sin(t2)*rh}}
+lista.push({x:ok.x,y:ok.y,a:Math.round(r()*360),s:.85+r()*.3,lado:lado<0?'L':'R'})}
+return lista}
+var tr=p=>'translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+p.a+') scale('+p.s.toFixed(2)+')';
+function svgPizza(rec,semente){var rot=hash(semente)%360,s='<use href="#pz-crosta" transform="rotate('+rot+')"/>';
+if(rec.molho!=='base')s+='<use href="#pz-molho-'+rec.molho+'" transform="rotate('+((rot*3)%360)+')"/>';
+rec.q.concat(rec.c,rec.ext||[]).forEach(function(ing){if(ing==='mel'){s+='<use href="#ig-mel" transform="rotate('+rot+')"/>';return}
+var n=INGm[ing]?INGm[ing].n:NEXT[ing];pecas(ing,n,semente).forEach(p=>{s+='<use href="#ig-'+ing+'" transform="'+tr(p)+'"/>'})});
+return s}
+
+/* ===== CARDÁPIO: CARDS, FILTROS (FLIP) E ALÉRGENOS ===== */
+var FILTROS={todas:()=>true,classicas:p=>p.cat==='classica',casa:p=>p.cat==='casa',veg:p=>!!p.veg,picantes:p=>!!p.pic,semleite:p=>p.alg.indexOf('leite')<0,doces:p=>p.cat==='doce'};
+var filtroAtual='todas';
+depois('cardapio',function(){
+var tag=(c,ic,t)=>'<li class="tg '+c+'"><svg aria-hidden="true"><use href="#'+ic+'"/></svg>'+t+'</li>';
+$('#gradePz').innerHTML=PZ.map(function(p){var rec=p.vis||{molho:p.mp.molho,q:p.mp.q,c:p.mp.c,ext:p.ext};
+var tags=(p.vegana?tag('tg-veg','i-folha','Vegana'):p.veg?tag('tg-veg','i-folha','Vegetariana'):'')+(p.pic?tag('tg-pic','i-pimenta','Picante'):'');
+return '<article class="pz'+(p.fita?' pz-largo':'')+'" data-id="'+p.id+'"><div class="pz-arte"><div class="pz-disco"><svg viewBox="-100 -100 200 200" role="img" aria-label="Ilustração da pizza '+p.nome+'">'+svgPizza(rec,p.id)+'</svg></div><span class="pz-sombra" aria-hidden="true"></span>'+(p.fita?'<span class="pz-fita" aria-hidden="true">'+p.fita+'</span>':'')+'</div>'+
+'<div class="pz-corpo"><div class="pz-tit"><h3>'+p.nome+'</h3><p class="pz-preco">'+brl0(p.preco)+'</p></div><p class="pz-desc">'+p.desc+'</p>'+(tags?'<ul class="pz-tags">'+tags+'</ul>':'')+
+'<p class="pz-alg"><span>Alérgenos:</span> '+p.alg.map(a=>'<span class="alg">'+ALG[a]+'</span>').join(' ')+'</p>'+
+(p.mp?'<button type="button" class="pz-btn" data-montar="'+p.id+'">Quero esta do meu jeito<svg aria-hidden="true"><use href="#i-seta"/></svg></button>':'<p class="pz-nota">Doce da casa: sai do forno do nosso jeito.</p>')+'</div></article>'}).join('')+
+'<article class="pz pz-cta"><p class="rotulo">Monte a sua</p><h3>Nenhuma tem a sua cara?</h3><p>Escolha massa, molho, queijos e coberturas, até meio a meio, com o preço na tela antes de pedir.</p><a class="btn mag" href="#monte">Quero montar a minha<svg aria-hidden="true"><use href="#i-seta"/></svg></a><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="92" fill="none" stroke="#f2b65a" stroke-width="3" stroke-dasharray="9 9"/><circle r="74" fill="#fffaf1" opacity=".07"/><g fill="#f2b65a" opacity=".8"><circle cx="-30" cy="-24" r="9"/><circle cx="26" cy="30" r="8"/><circle cx="34" cy="-30" r="6"/><circle cx="-26" cy="34" r="6"/></g></svg></article>';
+$('#tabAlg').innerHTML=PZ.map(p=>'<tr><th scope="row">'+p.nome+'</th>'+['gluten','leite','castanhas','peixe'].map(a=>p.alg.indexOf(a)>=0?'<td><span class="si"><svg aria-hidden="true"><use href="#i-ok"/></svg></span><span class="sr">contém</span></td>':'<td><span class="nao" aria-hidden="true">–</span><span class="sr">não contém</span></td>').join('')+'</tr>').join('');
+$$('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>filtrar(b.getAttribute('data-f'))));
+var vt=$('#verTodas');if(vt)vt.addEventListener('click',function(){var g=$('#gradePz');g.classList.remove('curta');var c=$$('.pz:not(.pz-fantasma)',g)[6];if(c){var b=c.querySelector('button,a');if(b)b.focus({preventScroll:true})}refrescar()});
+});
+function filtrar(f){if(!FILTROS[f])return;filtroAtual=f;$('#gradePz').classList.remove('curta');
+$$('.chip[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-f')===f)));
+var grade=$('#gradePz'),cards=$$('.pz:not(.pz-fantasma)',grade),anima=!reduz&&!!Element.prototype.animate;
+var antes=new Map();cards.forEach(c=>{if(!c.hidden)antes.set(c,c.getBoundingClientRect())});
+var gr=grade.getBoundingClientRect(),n=0;
+cards.forEach(function(c){var id=c.getAttribute('data-id'),ok=!id||FILTROS[f](PZm[id]);if(ok&&id)n++;
+if(!ok&&!c.hidden&&anima){var r=antes.get(c),g=c.cloneNode(true);g.removeAttribute('data-id');g.classList.add('pz-fantasma');g.setAttribute('aria-hidden','true');g.inert=true;
+Object.assign(g.style,{position:'absolute',left:(r.left-gr.left)+'px',top:(r.top-gr.top)+'px',width:r.width+'px',height:r.height+'px',margin:'0',pointerEvents:'none'});
+grade.appendChild(g);g.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.82) rotate(-3deg)'}],{duration:340,easing:'ease-in',fill:'forwards'}).onfinish=()=>g.remove()}
+c.hidden=!ok});
+if(anima)cards.forEach(function(c){if(c.hidden)return;var r0=antes.get(c),r1=c.getBoundingClientRect();
+if(!r0){c.animate([{opacity:0,transform:'translateY(26px) scale(.9)'},{opacity:1,transform:'none'}],{duration:520,delay:140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});return}
+var dx=r0.left-r1.left,dy=r0.top-r1.top;if(dx||dy)c.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'})});
+$('#contagem').textContent=f==='todas'?n+' pizzas no cardápio':'Filtro “'+$('.chip[data-f="'+f+'"]').textContent+'”: '+n+' de '+PZ.length+' pizzas';
+refrescar()}
+
+/* ===== MODAIS (FOCO PRESO E DEVOLVIDO) ===== */
+var origemDlg=null;
+function abrirDlg(d,origem){if(!d)return;origemDlg=origem||document.activeElement;if(typeof d.showModal==='function'){if(!d.open)d.showModal()}else d.setAttribute('open','');if(lenis)lenis.stop()}
+depois('modais',function(){$$('dialog.dlg').forEach(function(d){
+d.addEventListener('close',function(){if(lenis)lenis.start();var o=origemDlg;origemDlg=null;if(o&&document.contains(o))o.focus({preventScroll:true})});
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+$$('[data-fecha]',d).forEach(b=>b.addEventListener('click',()=>d.close()));
+d.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=$$('button:not([disabled]),[href],input:not([disabled]),textarea,select,[tabindex]:not([tabindex="-1"])',d).filter(x=>x.offsetParent!==null);if(!f.length)return;var a=f[0],z=f[f.length-1];
+if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}})});
+document.addEventListener('click',e=>{var b=e.target.closest('[data-abre]');if(b)abrirDlg(document.getElementById(b.getAttribute('data-abre')),b)})});
+
+/* ===== MONTE SUA PIZZA (ASSINATURA) ===== */
+var st={tam:'c',massa:'classica',molho:'pomodoro',meio:false,lado:'L',L:{q:new Set(['fior']),c:new Set(['manjericao'])},R:{q:new Set(['fior']),c:new Set(['manjericao'])}};
+var pcs=[];
+function temNo(l,id){return st[l].q.has(id)||st[l].c.has(id)}
+function preco(){var v=TAMm[st.tam].preco+MASSAm[st.massa].preco+MOLHOm[st.molho].preco;
+var todos=new Set([].concat(Array.from(st.L.q),Array.from(st.R.q),Array.from(st.L.c),Array.from(st.R.c)));
+todos.forEach(id=>{var l=temNo('L',id),r=temNo('R',id);v+=INGm[id].preco*(l&&r?1:.5)});return v}
+function nomes(l){var n=Array.from(st[l].q).concat(Array.from(st[l].c)).map(id=>INGm[id].nome);return n.length?n.join(', '):'sem queijo e sem cobertura'}
+function descricao(){var t=TAMm[st.tam],d=t.nome+' '+t.det+', massa '+MASSAm[st.massa].nome.toLowerCase()+', molho '+MOLHOm[st.molho].nome.toLowerCase()+'. ';
+return d+(st.meio?'Metade esquerda: '+nomes('L')+'. Metade direita: '+nomes('R')+'.':nomes('L').replace(/^./,c=>c.toUpperCase())+'.')}
+function alergenos(){var a=['glúten'];if(st.L.q.size||st.R.q.size)a.push('leite');if(st.molho==='pesto')a.push('castanhas');if(temNo('L','anchova')||temNo('R','anchova'))a.push('peixe');return a}
+depois('montador',function(){
+var op=(nome,o,chk)=>'<label class="op"><input type="radio" name="'+nome+'" value="'+o.id+'"'+(chk?' checked':'')+'><span class="op-c"><b>'+o.nome+'</b><small>'+o.det+'</small><em>'+(nome==='tam'?brl0(o.preco):o.preco?'+ '+brl0(o.preco):'incluso')+'</em></span></label>';
+$('#mpTam').innerHTML=TAM.map(o=>op('tam',o,o.id===st.tam)).join('');
+$('#mpMassa').innerHTML=MASSA.map(o=>op('massa',o,o.id===st.massa)).join('');
+$('#mpMolhos').innerHTML=MOLHO.map(o=>op('molho',o,o.id===st.molho)).join('');
+var ig=(g,o)=>'<label class="ig"><input type="checkbox" name="'+g+'" value="'+o.id+'"><span class="ig-c"><svg class="ig-ic" viewBox="-15 -15 30 30" aria-hidden="true"><use href="#ig-'+o.id+'"/></svg><b>'+o.nome+'</b><small>+ '+brl0(o.preco)+'</small></span></label>';
+$('#mpQueijos').innerHTML=QUEIJO.map(o=>ig('q',o)).join('');
+$('#mpCob').innerHTML=COB.map(o=>ig('c',o)).join('');
+$('#mpPresets').innerHTML=['margherita','diavola','formaggi','horta'].map(id=>'<button type="button" data-preset="'+id+'">'+PZm[id].nome+'</button>').join('');
+var gP=$('#mpPecas');
+QUEIJO.concat(COB).forEach(function(o){pecas(o.id,o.n,'monte').forEach(function(p){var g=document.createElementNS(NS,'g');g.setAttribute('transform',tr(p));var u=document.createElementNS(NS,'use');u.setAttribute('href','#ig-'+o.id);u.setAttribute('class','pc');g.appendChild(u);g.style.display='none';gP.appendChild(g);pcs.push({g:g,u:u,ing:o.id,lado:p.lado,vis:false,anim:null})})});
+sincronizar();atualizar(false);
+$('#fMonte').addEventListener('change',function(e){var i=e.target;
+if(i.name==='tam'||i.name==='massa'||i.name==='molho'){st[i.name]=i.value;atualizar(true);return}
+if(i.name!=='q'&&i.name!=='c')return;
+var g=i.name,max=g==='q'?4:6,lados=st.meio?[st.lado]:['L','R'];
+if(i.checked){if(st[lados[0]][g].size>=max){i.checked=false;limite(g,max);return}lados.forEach(l=>st[l][g].add(i.value))}else lados.forEach(l=>st[l][g].delete(i.value));
+$('#mpLim'+(g==='q'?'Q':'C')).textContent='';atualizar(true)});
+$('#mpMeio').addEventListener('click',function(){st.meio=!st.meio;this.setAttribute('aria-checked',String(st.meio));$('#mpLados').hidden=!st.meio;
+st.R={q:new Set(st.L.q),c:new Set(st.L.c)};st.lado='L';
+$('#mpAviso').textContent=st.meio?'Meio a meio ligado. Agora você está montando a metade esquerda.':'Meio a meio desligado: a pizza inteira ficou com os sabores da metade esquerda.';
+pintarLados();sincronizar();atualizar(true)});
+$$('#mpLados button').forEach(b=>b.addEventListener('click',function(){st.lado=b.getAttribute('data-lado');pintarLados();sincronizar();$('#mpAviso').textContent='Montando a '+(st.lado==='L'?'metade esquerda':'metade direita')+'.'}));
+$('#mpPresets').addEventListener('click',function(e){var b=e.target.closest('[data-preset]');if(b)receita(b.getAttribute('data-preset'))});
+$('#mpLimpar').addEventListener('click',function(){st.tam='c';st.massa='classica';st.molho='pomodoro';st.meio=false;st.lado='L';st.L={q:new Set(),c:new Set()};st.R={q:new Set(),c:new Set()};
+$('#mpMeio').setAttribute('aria-checked','false');$('#mpLados').hidden=true;$('#mpAviso').textContent='Pizza zerada: comece pelo tamanho ou escolha uma clássica.';pintarLados();marcarRadios();sincronizar();atualizar(true)});
+$('#mpFechar').addEventListener('click',function(){abrirPedido(this)});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-montar]');if(!b)return;receita(b.getAttribute('data-montar'));irPara($('#monte'));avisar(PZm[b.getAttribute('data-montar')].nome+' no montador'+(st.meio?' (na '+(st.lado==='L'?'metade esquerda':'metade direita')+')':'')+'. Agora é do seu jeito.')});
+});
+function limite(g,max){var t=g==='q'?'Até 4 queijos por '+(st.meio?'metade':'pizza')+': tire um para trocar.':'Até 6 coberturas por '+(st.meio?'metade':'pizza')+': assim a massa continua leve e assa em 90 segundos.';
+var p=$('#mpLim'+(g==='q'?'Q':'C'));p.textContent=t;var fs=$(g==='q'?'#fsQ':'#fsC');fs.classList.remove('treme');void fs.offsetWidth;if(!reduz)fs.classList.add('treme')}
+function receita(id){var p=PZm[id];if(!p||!p.mp)return;var m=p.mp;
+if(st.meio){st[st.lado]={q:new Set(m.q),c:new Set(m.c)};$('#mpAviso').textContent=p.nome+' na '+(st.lado==='L'?'metade esquerda':'metade direita')+'.'}
+else{st.molho=m.molho;st.L={q:new Set(m.q),c:new Set(m.c)};st.R={q:new Set(m.q),c:new Set(m.c)};marcarRadios()}
+sincronizar();atualizar(true)}
+function marcarRadios(){['tam','massa','molho'].forEach(n=>$$('#fMonte input[name="'+n+'"]').forEach(i=>i.checked=i.value===st[n]))}
+function sincronizar(){var l=st.meio?st.lado:'L';$$('#mpQueijos input').forEach(i=>i.checked=st[l].q.has(i.value));$$('#mpCob input').forEach(i=>i.checked=st[l].c.has(i.value))}
+function pintarLados(){$$('#mpLados button').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-lado')===st.lado)));$('#mpTabua').classList.toggle('meio',st.meio);
+$('#mpVeuL').classList.toggle('on',st.meio&&st.lado==='R');$('#mpVeuR').classList.toggle('on',st.meio&&st.lado==='L');
+$('#mpRots').hidden=!st.meio;$$('#mpRots span').forEach(s=>s.classList.toggle('on',s.getAttribute('data-l')===st.lado))}
+function pintarPecas(animar){var cont={},anima=animar&&!reduz&&!!Element.prototype.animate;
+pcs.forEach(function(p){var deve=temNo(p.lado,p.ing);if(deve===p.vis)return;p.vis=deve;var k=p.ing+p.lado;cont[k]=(cont[k]||0)+1;var o=cont[k];
+if(p.anim){p.anim.cancel();p.anim=null}
+if(deve){p.g.style.display='';if(anima)p.anim=p.u.animate([{transform:'translateY(-30px) scale(1.7) rotate(-30deg)',opacity:0},{transform:'translateY(2px) scale(.94)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:560,delay:o*45,easing:'cubic-bezier(.3,1.2,.5,1)',fill:'backwards'})}
+else if(anima){p.anim=p.u.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.3) rotate(40deg)'}],{duration:260,delay:o*18,easing:'ease-in',fill:'forwards'});p.anim.onfinish=function(){if(!p.vis)p.g.style.display='none';if(p.anim){p.anim.cancel();p.anim=null}}}
+else p.g.style.display='none'})}
+function atualizar(animar){
+$$('#mpCrosta use').forEach(u=>u.classList.toggle('on',u.getAttribute('data-v')===st.massa));
+$$('#mpMolho use').forEach(u=>u.classList.toggle('on',u.getAttribute('data-v')===st.molho));
+$('#mpEsc').style.transform='scale('+TAMm[st.tam].esc+')';
+pintarPecas(animar);
+var out=$('#mpPreco'),txt=brl(preco());if(out.textContent!==txt){out.textContent=txt;if(animar&&!reduz&&out.animate)out.animate([{transform:'scale(1.2) rotate(-4deg)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.5,.5,1)'})}
+var d=descricao();$('#mpDesc').textContent=d;$('#mpPizza').setAttribute('aria-label','Prévia da pizza: '+d);
+$('#mpAlg').textContent='Contém: '+alergenos().join(', ')+'.'}
+
+/* resumo do pedido */
+var qtd=1;
+function msgPedido(){var t=TAMm[st.tam],obs=$('#pedObs').value.trim(),l=[];
+l.push('Olá! Quero pedir '+qtd+(qtd>1?' pizzas':' pizza')+' '+t.nome+' de '+t.det+(st.meio?', meio a meio':'')+'.');
+l.push('Massa '+MASSAm[st.massa].nome.toLowerCase()+' · molho '+MOLHOm[st.molho].nome.toLowerCase());
+if(st.meio){l.push('Metade esquerda: '+nomes('L'));l.push('Metade direita: '+nomes('R'))}else l.push('Com: '+nomes('L'));
+if(obs)l.push('Obs.: '+obs);
+l.push('Total: '+brl(preco()*qtd)+' (valores ilustrativos)');return l.join('\n')}
+function pintarPedido(){var t=TAMm[st.tam],linhas=[['Pizza',t.nome+' · '+t.det],['Massa',MASSAm[st.massa].nome],['Molho',MOLHOm[st.molho].nome]];
+if(st.meio){linhas.push(['Metade esquerda',nomes('L')]);linhas.push(['Metade direita',nomes('R')])}else linhas.push(['Ingredientes',nomes('L')]);
+linhas.push(['Alérgenos',alergenos().join(', ')]);linhas.push(['Cada pizza',brl(preco())]);
+$('#pedTicket').innerHTML=linhas.map(x=>'<li><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></li>').join('');
+$('#pedQ').textContent=qtd;$('#pedMenos').disabled=qtd<=1;$('#pedMais').disabled=qtd>=10;$('#pedTotal').textContent=brl(preco()*qtd)}
+function abrirPedido(origem){$('#pedOk').hidden=true;pintarPedido();abrirDlg($('#dlgPedido'),origem)}
+depois('pedido',function(){
+$('#pedMenos').addEventListener('click',()=>{if(qtd>1){qtd--;pintarPedido()}});
+$('#pedMais').addEventListener('click',()=>{if(qtd<10){qtd++;pintarPedido()}});
+$('#pedObs').addEventListener('input',()=>{if(!$('#pedOk').hidden)$('#pedMsg').textContent=msgPedido()});
+$('#pedZap').addEventListener('click',function(){var m=msgPedido(),ok=$('#pedOk');$('#pedMsg').textContent=m;ok.hidden=false;ok.classList.remove('entra');void ok.offsetWidth;if(!reduz)ok.classList.add('entra');ok.focus({preventScroll:true});ok.scrollIntoView({block:'nearest',behavior:reduz?'auto':'smooth'})})});
+
+/* ===== RESERVA: MÁSCARA E VALIDAÇÃO EM TEMPO REAL ===== */
+var fmtTel=function(d){if(!d)return'';if(d.length<3)return'('+d;var a=d.slice(0,2),r=d.slice(2);if(r.length<=4)return'('+a+') '+r;var k=r.length>8?5:4;return'('+a+') '+r.slice(0,k)+'-'+r.slice(k)};
+depois('reserva',function(){var f=$('#fRes'),pessoas=2,tentou=false;f.querySelector('[type=submit]').disabled=false;
+var dias=[];(function(){var d=new Date();d.setHours(12,0,0,0);while(dias.length<6){d=new Date(d.getTime()+864e5);if(HORAS[d.getDay()])dias.push(new Date(d))}})();
+var amanha=new Date();amanha.setDate(amanha.getDate()+1);
+$('#rDias').innerHTML=dias.map((d,i)=>'<label class="op op-dia"><input type="radio" name="rDia" value="'+i+'"><span class="op-c"><small>'+(d.toDateString()===amanha.toDateString()?'amanhã':DS[d.getDay()])+'</small><b>'+d.getDate()+'</b><small>'+MS[d.getMonth()]+'</small></span></label>').join('');
+$('#rHoras').innerHTML=['18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30'].map(h=>'<label class="op op-h"><input type="radio" name="rHora" value="'+h+'"><span class="op-c">'+h+'</span></label>').join('');
+var tel=$('#rTel'),nome=$('#rNome');
+tel.addEventListener('input',function(){var d=tel.value.replace(/\D/g,'').slice(0,11);tel.value=fmtTel(d);checar(tel)});
+nome.addEventListener('input',()=>checar(nome));
+[nome,tel].forEach(i=>i.addEventListener('blur',function(){if(i.value.trim())i.dataset.tocado='1';checar(i)}));
+function msg(i){if(i===nome)return nome.value.trim().length<2?'Escreva seu nome para a reserva.':'';var n=tel.value.replace(/\D/g,'').length;return n<10?'Confira o WhatsApp com DDD: são 10 ou 11 números.':''}
+function erro(el,m){var e=$('#e-'+el.id);if(m){e.textContent=m;e.hidden=false;el.setAttribute('aria-invalid','true')}else{e.hidden=true;el.removeAttribute('aria-invalid')}}
+function checar(i){var m=msg(i);i.classList.toggle('valido',!m);if(tentou||i.dataset.tocado)erro(i,m);else if(!m)erro(i,'');return!m}
+function pintarPessoas(){$('#rPes').textContent=pessoas;$('#rMenos').disabled=pessoas<=1;$('#rMais').disabled=pessoas>=12}
+$('#rMenos').addEventListener('click',()=>{if(pessoas>1){pessoas--;pintarPessoas()}});
+$('#rMais').addEventListener('click',()=>{if(pessoas<12){pessoas++;pintarPessoas()}});pintarPessoas();
+f.addEventListener('change',function(e){if(e.target.name==='rDia')erro($('#fsDia'),'');if(e.target.name==='rHora')erro($('#fsHora'),'')});
+f.addEventListener('submit',function(e){e.preventDefault();tentou=true;var pri=null;
+if(!checar(nome))pri=pri||nome;if(!checar(tel))pri=pri||tel;
+var di=f.elements.rDia.value,ho=f.elements.rHora.value;
+if(di===''){erro($('#fsDia'),'Escolha o dia da reserva.');pri=pri||$('#rDias input')}
+if(!ho){erro($('#fsHora'),'Escolha um horário.');pri=pri||$('#rHoras input')}
+if(pri){pri.focus();return}
+var d=dias[+di],prim=nome.value.trim().split(/\s+/)[0];
+$('#resOkT').textContent='Mesa pedida, '+prim+'!';
+$('#resResumo').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+', às '+ho+' · '+pessoas+(pessoas>1?' pessoas':' pessoa')+' · '+f.elements.rLugar.value.toLowerCase();
+var ok=$('#resOk');f.hidden=true;ok.hidden=false;ok.classList.remove('entra');void ok.offsetWidth;if(!reduz)ok.classList.add('entra');ok.focus({preventScroll:true});refrescar()});
+$('#resNova').addEventListener('click',function(){f.reset();tentou=false;pessoas=2;pintarPessoas();[nome,tel].forEach(i=>{i.classList.remove('valido');delete i.dataset.tocado;erro(i,'')});$('#resOk').hidden=true;f.hidden=false;nome.focus()});
+f._preparar=function(){if(f.hidden)$('#resNova').click();
+if(!nome.value.trim()){nome.value='Ana';nome.dataset.tocado='1';checar(nome)}
+if(tel.value.replace(/\D/g,'').length<10){tel.value=fmtTel('31999990000');tel.dataset.tocado='1';checar(tel)}
+var r=$('#rDias input');if(r&&f.elements.rDia.value===''){r.checked=true;erro($('#fsDia'),'')}
+var h=$('#rHoras input[value="20:00"]');if(h&&!f.elements.rHora.value){h.checked=true;erro($('#fsHora'),'')}
+var l=f.querySelector('input[name=rLugar]');if(l&&!f.elements.rLugar.value)l.checked=true;
+if(pessoas===2){pessoas=4;pintarPessoas()}};
+});
+
+/* ===== FAQ (ACCORDION) ===== */
+depois('faq',function(){$$('#faqLista button[aria-controls]').forEach(function(b){b.addEventListener('click',function(){var p=document.getElementById(b.getAttribute('aria-controls')),o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));p.hidden=!o;if(o&&!reduz&&p.animate)p.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});refrescar()})})});
+
+/* ===== CARROSSEL ARRASTÁVEL ===== */
+depois('carrossel',function(){var car=$('#car'),vp=$('.car-vp',car),trl=$('.car-tr',car),sl=$$('.car-sl',car),ant=$('.car-ant',car),prox=$('.car-prox',car),pos=$('.car-pos',car),i=0;
+car.classList.add('car-js');
+function maxDesl(){return Math.max(0,trl.scrollWidth-vp.clientWidth)}
+function desl(k){return Math.min(sl[k].offsetLeft,maxDesl())}
+function ultimo(){for(var k=0;k<sl.length;k++){if(sl[k].offsetLeft>=maxDesl()-2)return k}return sl.length-1}
+function ir(k){i=Math.max(0,Math.min(k,ultimo()));trl.style.transform='translateX('+(-desl(i))+'px)';pos.textContent=(i+1)+' / '+sl.length;ant.disabled=i===0;prox.disabled=i>=ultimo()}
+ant.addEventListener('click',()=>ir(i-1));prox.addEventListener('click',()=>ir(i+1));
+vp.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ir(i+1)}else if(e.key==='ArrowLeft'){e.preventDefault();ir(i-1)}});
+var x0=0,dx=0,arr=false,base=0,mov=false;
+vp.addEventListener('pointerdown',function(e){if(e.button!==0)return;arr=true;mov=false;x0=e.clientX;dx=0;base=-desl(i);trl.classList.add('arrastando');vp.classList.add('agarrado')});
+vp.addEventListener('pointermove',function(e){if(!arr)return;dx=e.clientX-x0;if(Math.abs(dx)>6&&!mov){mov=true;try{vp.setPointerCapture(e.pointerId)}catch(_){}}var v=base+dx;if(v>0)v*=.35;if(v<-maxDesl())v=-maxDesl()+(v+maxDesl())*.35;trl.style.transform='translateX('+v+'px)'});
+function solta(){if(!arr)return;arr=false;trl.classList.remove('arrastando');vp.classList.remove('agarrado');if(dx<-60)ir(i+1);else if(dx>60)ir(i-1);else ir(i)}
+vp.addEventListener('pointerup',solta);vp.addEventListener('pointercancel',solta);vp.addEventListener('lostpointercapture',solta);
+vp.addEventListener('click',e=>{if(mov){e.preventDefault();e.stopPropagation()}},true);
+addEventListener('resize',()=>ir(i));pos.textContent='1 / '+sl.length;ant.disabled=true});
+
+/* ===== CONTADORES ===== */
+depois('contadores',function(){var els=$$('[data-conta]');if(reduz||!('IntersectionObserver' in window))return;
+els.forEach(el=>el.textContent='0');
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);var el=x.target,fim=+el.getAttribute('data-conta'),t0=performance.now(),dur=1500;
+(function passo(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(fim*e);if(k<1)requestAnimationFrame(passo)})(t0)})},{threshold:.5});
+els.forEach(el=>io.observe(el))});
+
+/* ===== BARRA DE PROGRESSO DE LEITURA ===== */
+seguro('progresso',function(){var b=$('.progresso i'),tk=0;function upd(){tk=0;var h=document.documentElement.scrollHeight-innerHeight;b.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()});
+
+/* ===== PRELOADER (SÓ NA PRIMEIRA VISITA) ===== */
+seguro('preloader',function(){if(!html.classList.contains('pre-on'))return;var sai=()=>html.classList.add('pre-fim');if(document.readyState==='complete')setTimeout(sai,300);else addEventListener('load',()=>setTimeout(sai,200),{once:true});setTimeout(sai,1200)});
+
+/* ===== CURSOR, MAGNÉTICOS E TILT (SÓ PONTEIRO FINO) ===== */
+depois('magneticos',function(){if(!fino||reduz)return;$$('.mag').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22)+'px,'+((e.clientY-r.top-r.height/2)*.32)+'px)'});b.addEventListener('pointerleave',()=>{b.style.transform=''})})});
+depois('tilt',function(){if(!fino||reduz)return;$$('.tilt').forEach(function(c){var br=$('.brilho',c),raf=0;
+c.addEventListener('pointerenter',function(){c.style.transition='transform .15s ease-out'});
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){c.style.transform='perspective(900px) rotateX('+((.5-py)*8).toFixed(2)+'deg) rotateY('+((px-.5)*10).toFixed(2)+'deg)';if(br)br.style.transform='translate('+((px-.5)*r.width*.9).toFixed(0)+'px,'+((py-.5)*r.height*.9).toFixed(0)+'px)';c.classList.add('tilt-on')})});
+c.addEventListener('pointerleave',function(){cancelAnimationFrame(raf);c.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';c.style.transform='';c.classList.remove('tilt-on');setTimeout(function(){if(!c.classList.contains('tilt-on'))c.style.transition=''},650)})})});
+
+/* ===== PARALLAX DO HERO NO MOUSE ===== */
+depois('parallax-mouse',function(){if(!fino||reduz)return;var hero=$('.hero'),cam=$$('[data-prof]',hero);hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;cam.forEach(el=>{var p=+el.getAttribute('data-prof');el.style.translate=(dx*p*-36).toFixed(1)+'px '+(dy*p*-36).toFixed(1)+'px'})});hero.addEventListener('pointerleave',()=>cam.forEach(el=>el.style.translate=''));cam.forEach(el=>el.style.transition='translate .7s cubic-bezier(.2,.8,.2,1)')});
+
+/* ===== TOUR GUIADO (VISUALIZADOR DO PORTFÓLIO) ===== */
+function prepTour(){$$('dialog.dlg[open]').forEach(d=>d.close());var nv=$('#nav');if(nv&&nv.classList.contains('aberto'))$('.menu-btn').click()}
+const TOUR={
+monte:function(){irPara($('#monte'));setTimeout(function(){if(!st.meio)$('#mpMeio').click();st.lado='L';pintarLados();receita('margherita');setTimeout(function(){st.lado='R';pintarLados();receita('diavola');sincronizar();realcar($('.mp-palco'))},700)},800)},
+cardapio:function(){irPara($('#cardapio'));setTimeout(function(){filtrar('veg');realcar($('.filtros'))},800)},
+alergenos:function(){irPara($('#cardapio'));setTimeout(function(){filtrar('semleite');realcar($('.aviso-alg'));setTimeout(()=>abrirDlg($('#dlgAlg'),$('.aviso-alg .btn')),900)},800)},
+reserva:function(){irPara($('#fRes'));setTimeout(function(){var f=$('#fRes');if(f._preparar)f._preparar();realcar($('.res-card'));avisar('Exemplo preenchido: confira os dados e toque em “Quero reservar minha mesa”. Nada é enviado.')},800)}
+};
+Object.keys(TOUR).forEach(k=>{var f=TOUR[k];TOUR[k]=function(){rodar(true);prepTour();f()}});
+addEventListener('message',e=>{const d=e.data;if(d&&d.tipo==='tour'&&TOUR[d.id])TOUR[d.id]()});
+const h=location.hash.match(/^#tour=([\w-]+)/);if(h&&TOUR[h[1]])setTimeout(()=>TOUR[h[1]](),400);
+
+/* ===== ANIMAÇÕES COM AS BIBLIOTECAS (DEPOIS DO DEFER) ===== */
+function iniciarAnim(){
+var temG=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+seguro('lenis',function(){if(reduz||typeof Lenis==='undefined')return;lenis=new Lenis({lerp:.12,smoothWheel:true});
+if(temG){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{var raf=function(t){lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}});
+if(!temG||reduz)return;
+gsap.registerPlugin(ScrollTrigger);
+/* fila de revelação: dispara ao entrar na tela e nunca deixa nada preso invisível */
+var fila=[],lote=0,zerar=0;
+function disparar(x){if(x.ok)return;x.ok=true;var d=lote++*.09;if(!zerar)zerar=requestAnimationFrame(()=>{lote=0;zerar=0});x.fn(Math.min(d,.45))}
+function garantir(){fila.forEach(x=>{if(!x.ok&&x.el.getBoundingClientRect().top<innerHeight*.94)disparar(x)})}
+function aoVer(el,fn){fila.push({el:el,fn:fn,ok:false})}
+seguro('titulos',function(){if(typeof SplitType==='undefined')return;
+$$('.h1-a,.h1-b').forEach(el=>new SplitType(el,{types:'words',tagName:'span'}));
+gsap.fromTo($$('.h1 .word'),{y:0,rotate:0},{y:'-0.16em',rotate:-2,duration:.32,ease:'power2.out',stagger:.045,yoyo:true,repeat:1,delay:.25});
+/* H2 divididos só ao aparecer */
+$$('[data-split]').forEach(function(el){gsap.set(el,{opacity:0});aoVer(el,function(){try{var txt=el.textContent.trim().replace(/\s+/g,' '),s=new SplitType(el,{types:'words',tagName:'span'});el.setAttribute('aria-label',txt);s.words.forEach(w=>w.setAttribute('aria-hidden','true'));gsap.set(el,{opacity:1});gsap.from(s.words,{yPercent:60,rotate:4,opacity:0,duration:.7,ease:'back.out(1.6)',stagger:.06})}catch(e){gsap.set(el,{opacity:1})}})})});
+seguro('revelar',function(){var els=$$('[data-rv]');gsap.set(els,{y:30});
+els.forEach(el=>aoVer(el,d=>gsap.to(el,{y:0,duration:.8,delay:d,ease:'power3.out'})))});
+seguro('observar',function(){if(!('IntersectionObserver' in window)){fila.forEach(disparar);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;fila.forEach(x=>{if(x.el===e.target)disparar(x)});io.unobserve(e.target)})},{rootMargin:'0px 0px -7% 0px'});
+fila.forEach(x=>io.observe(x.el));var tg;
+addEventListener('load',()=>setTimeout(garantir,300));setTimeout(garantir,2500);
+addEventListener('scroll',()=>{clearTimeout(tg);tg=setTimeout(garantir,220)},{passive:true})});
+seguro('parallax-scroll',function(){gsap.to('.ha-giro svg',{rotate:110,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}});
+$$('.hero .flut').forEach((el,k)=>gsap.to(el,{yPercent:-(60+k*35),ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}}));
+gsap.to('.selo',{yPercent:40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}})});
+seguro('fixado',function(){var mm=gsap.matchMedia();mm.add('(min-width: 900px)',function(){var sec=$('#caminho'),trl=$('.cm-trilho'),jan=$('.cm-janela');sec.classList.add('cm-pin');jan.removeAttribute('tabindex');
+var dist=()=>Math.max(0,trl.scrollWidth-jan.clientWidth+parseFloat(getComputedStyle(jan).paddingLeft)*2);
+var tw=gsap.to(trl,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:()=>'+='+dist(),pin:true,scrub:.8,invalidateOnRefresh:true,anticipatePin:1}});
+return function(){sec.classList.remove('cm-pin');jan.setAttribute('tabindex','0');gsap.set(trl,{clearProps:'transform'})}})});
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',refrescar);
+}
+function concluir(){html.setAttribute('data-js',falhas.length?'falhas: '+falhas.join(' | '):'ok')}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){depois('anim',iniciarAnim);concluir()});else depois('anim',iniciarAnim);
+(window.aposPintura||setTimeout)(rodar);
+concluir();
+})();
+</script>
+</body>
+</html>

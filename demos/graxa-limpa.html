@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graxa Limpa · oficina mecânica · projeto conceito de Richards</title>
+<meta name="description" content="Demonstração de site para oficina mecânica: carro clicável com sintomas, revisão por quilometragem, acompanhamento da OS por código e pedido de orçamento por escrito. Marca fictícia, projeto conceito de Richards.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121417">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Graxa Limpa (projeto conceito)">
+<meta property="og:description" content="Toque no carro, marque o sintoma e peça o orçamento por escrito. Demonstração de Richards.">
+<meta property="og:image" content="https://siterichards.com.br/demos/og/graxa-limpa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23121417'/%3E%3Cpath d='M20 7c5 7 9 11.5 9 16.5a9 9 0 0 1-18 0C11 18.5 15 14 20 7z' fill='%23ffcc1a'/%3E%3Cpath d='M29.5 6.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/gl-hero-sm.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/gl-hero.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#f2f1ec;--bg2:#e7e5dd;--card:#fff;--ink:#121417;--ink2:#1b1f23;--ink3:#2a3036;--mute:#555c63;--line:#d6d3c8;--am:#ffcc1a;--am2:#f0b700;--ok:#1d7a48;--err:#b3261e;--dk-tx:#eceff1;--dk-mu:#aab2ba;--dk-ln:#323940;--f1:'Archivo',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--f1);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit}
+svg{flex:none}
+:focus-visible{outline:3px solid #1f5fd6;outline-offset:3px;border-radius:6px}
+.escuro :focus-visible{outline-color:var(--am)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.mono{font-family:var(--fm)}
+h1,h2,h3,h4{font-family:var(--f1);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+h2 mark,h1 mark{background:linear-gradient(transparent 58%,var(--am) 58% 92%,transparent 92%);color:inherit;padding:0 .08em}
+.escuro h2 mark{background:none;color:var(--am)}
+.rot{display:inline-flex;align-items:center;gap:.55rem;font:700 .76rem/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.rot::before{content:"";width:12px;height:12px;background:var(--am);border:2px solid var(--ink)}
+.escuro .rot{color:var(--dk-tx)}
+.escuro .rot::before{border-color:var(--am)}
+.sec-cab{max-width:700px;margin-bottom:36px}
+.sec-cab h2{margin:.8rem 0 .8rem}
+.sec-cab p{margin:0;color:var(--mute);font-size:1.06rem}
+.escuro .sec-cab p{color:var(--dk-mu)}
+.listra{height:12px;background:repeating-linear-gradient(-45deg,var(--am) 0 14px,var(--ink) 14px 28px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:0 1.35rem;border-radius:10px;border:2px solid var(--ink);background:var(--am);color:var(--ink);font:800 1rem/1 var(--f1);text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn svg{width:20px;height:20px}
+.btn.esc{background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--am)}
+.btn.esc:hover{box-shadow:6px 6px 0 var(--am)}
+.btn.lin{background:transparent;box-shadow:none}
+.btn.lin:hover{background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.escuro .btn{border-color:var(--am);box-shadow:4px 4px 0 #000}
+.escuro .btn.lin{color:#fff;border-color:#5a636c;box-shadow:none}
+.escuro .btn.lin:hover{background:#ffffff12;border-color:var(--am)}
+
+.conceito{background:var(--am);color:var(--ink);font-size:.84rem;line-height:1.45;text-align:center;padding:.45rem 1rem;display:flex;gap:.2rem 1rem;justify-content:center;align-items:center;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+.conceito a{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+
+/* topo */
+.top{position:sticky;top:0;z-index:40;background:#f2f1ecee;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:1.2rem;min-height:70px}
+.logo{display:flex;align-items:center;gap:.6rem;min-height:48px;text-decoration:none;color:inherit}
+.logo svg{width:40px;height:40px}
+.logo b{display:block;font:900 1.25rem/1 var(--f1);letter-spacing:-.03em;text-transform:uppercase}
+.logo small{display:block;font:500 .68rem/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+#nav{margin-left:auto;display:flex;gap:1.4rem}
+#nav a{text-decoration:none;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(var(--am),var(--am)) 0 85%/0 3px no-repeat;transition:background-size .25s}
+#nav a:hover{background-size:100% 3px}
+.top .btn{min-height:44px;padding:0 1rem;font-size:.92rem;box-shadow:3px 3px 0 var(--ink)}
+.menu-btn{display:none;width:46px;height:46px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .25s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:2px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;align-items:center;padding:52px 0 64px}
+.status{display:inline-flex;align-items:center;gap:.5rem;font:700 .8rem/1.2 var(--fm);padding:.45rem .75rem;border:2px solid var(--ink);border-radius:999px;background:#fff}
+.status i{width:9px;height:9px;border-radius:50%;background:#9aa1a7}
+.status.aberto i{background:#1fa35c;box-shadow:0 0 0 4px #1fa35c33}
+.hero h1{font-size:clamp(2.5rem,4.8vw,4.3rem);margin:1.1rem 0 1rem;font-weight:900}
+.hero .lead{font-size:1.12rem;color:#383e44;max-width:44ch;margin:0}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:1.6rem}
+.garantias{list-style:none;padding:0;margin:1.8rem 0 0;display:grid;gap:.55rem}
+.garantias li{display:flex;gap:.6rem;align-items:flex-start;font-weight:600}
+.garantias svg{width:22px;height:22px;padding:3px;border-radius:5px;background:var(--ink);color:var(--am);margin-top:1px}
+.garantias small{font-family:var(--fm);font-size:.74rem;color:var(--mute);font-weight:500;margin-left:.25rem}
+.hero-foto{position:relative}
+.hero-foto .moldura{position:relative;border:2px solid var(--ink);border-radius:14px;overflow:hidden;aspect-ratio:11/10;box-shadow:10px 10px 0 var(--ink);max-height:calc(100vh - 170px);margin-left:auto}
+.hero-foto img{width:100%;height:100%;object-fit:cover}
+.tag-foto{position:absolute;right:10px;top:10px;background:#121417f5;color:#fff;font:500 .7rem/1.3 var(--fm);padding:.28rem .55rem;border-radius:6px}
+.os-mini{position:absolute;left:-26px;bottom:28px;display:grid;gap:4px;min-width:250px;padding:14px 16px;background:var(--ink);color:#fff;border-radius:12px;text-decoration:none;border:2px solid var(--am);box-shadow:6px 6px 0 var(--am);transition:transform .2s}
+.os-mini:hover{transform:translateY(-3px)}
+.os-mini .mono{font-size:.74rem;color:var(--am);letter-spacing:.06em}
+.os-mini b{font-size:1.02rem}
+.os-mini small{color:var(--dk-mu);font-size:.78rem}
+.trilho{display:block;height:8px;border-radius:8px;background:#2f363d;overflow:hidden;margin:4px 0 2px}
+.trilho i{display:block;height:100%;width:64%;background:repeating-linear-gradient(-45deg,var(--am) 0 8px,#ffdc5c 8px 16px);border-radius:8px;animation:corre 1.2s linear infinite;background-size:22.6px 22.6px}
+@keyframes corre{to{background-position:22.6px 0}}
+
+/* carro (sintomas) */
+.escuro{background:var(--ink);color:var(--dk-tx)}
+.sintomas{padding:80px 0 88px;scroll-margin-top:70px}
+.car-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:36px;align-items:start}
+.palco{position:relative;background:radial-gradient(60% 70% at 50% 45%,#262c32 0%,#16191c 70%);border:1px solid var(--dk-ln);border-radius:18px;padding:34px 22px 18px}
+.palco-in{position:relative}
+.carro{display:block;width:100%;height:auto}
+.carro .lataria{fill:#2a3036;stroke:#59626b;stroke-width:2}
+.carro .vidro{fill:url(#gVidro);stroke:#59626b;stroke-width:1.5}
+.carro .linha{fill:none;stroke:#454d55;stroke-width:2;stroke-linecap:round}
+.carro .pneu{fill:#0a0c0d;stroke:#2c3237;stroke-width:3}
+.carro .aro{fill:#353c43;stroke:#6a737c;stroke-width:2}
+.parte{cursor:pointer}
+.parte .hit{fill:transparent}
+.parte .xr{fill:none;stroke:#7b858f;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s,opacity .3s}
+.parte .xr .ch{fill:#7b858f;stroke:none;transition:fill .3s}
+.parte:hover .xr{stroke:#cfd5db}
+.carro.tem .parte:not(.on) .xr{opacity:.3}
+.parte.on .xr{stroke:var(--am);filter:url(#brilho)}
+.parte.on .xr .ch{fill:var(--am)}
+.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid var(--am);background:#121417cc;cursor:pointer;display:grid;place-items:center;padding:0}
+.hs::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--am)}
+.hs::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--am);animation:pulso 2s ease-out infinite}
+.hs.on{background:var(--am)}
+.hs.on::before{background:var(--ink)}
+.hs .dica{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);white-space:nowrap;background:#fff;color:var(--ink);font:700 .78rem/1 var(--f1);padding:.4rem .55rem;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.hs:hover .dica{opacity:1;transform:translateX(-50%)}
+@keyframes pulso{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.partes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pt{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;border-radius:999px;border:1.5px solid #4a535b;background:transparent;color:var(--dk-tx);font:700 .9rem var(--f1);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.pt svg{width:18px;height:18px}
+.pt:hover{border-color:var(--am)}
+.pt[aria-pressed="true"]{background:var(--am);border-color:var(--am);color:var(--ink)}
+.palco-nota{margin:.8rem 0 0;font-size:.82rem;color:var(--dk-mu)}
+.painel{background:#1b1f23;border:1px solid var(--dk-ln);border-radius:18px;padding:24px;min-height:100%}
+.painel.troca{animation:troca .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes troca{from{opacity:0;transform:translateY(10px)}}
+.vazio{display:grid;gap:14px;align-content:center;min-height:380px;text-align:left}
+.vazio svg.seta{width:54px;height:54px;color:var(--am)}
+.vazio h3{font-size:1.6rem}
+.vazio p{margin:0;color:var(--dk-mu)}
+.vazio button{justify-self:start}
+.pn-cab{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.pn-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--am);color:var(--ink)}
+.pn-ic svg{width:28px;height:28px}
+.pn-k{margin:0 0 4px;font-size:.74rem;color:var(--dk-mu);letter-spacing:.06em;text-transform:uppercase}
+.painel h3{font-size:1.7rem;outline:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:800;margin-bottom:.6rem}
+legend span{font-weight:500;color:var(--dk-mu);font-size:.88rem}
+.cks{display:grid;gap:8px}
+.ck{display:flex;gap:.7rem;align-items:center;min-height:48px;padding:8px 12px;border:1.5px solid #3a424a;border-radius:10px;cursor:pointer;transition:border-color .2s,background .2s}
+.ck:hover{border-color:#6b747d}
+.ck input{width:22px;height:22px;margin:0;accent-color:var(--am);flex:none}
+.ck:has(input:checked){border-color:var(--am);background:#ffcc1a14}
+.alerta{display:flex;gap:.6rem;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#3a1f1c;color:#ffd5cf;font-size:.9rem;line-height:1.45}
+.alerta svg{width:20px;height:20px;color:#ff8a7a;margin-top:1px}
+.faz{margin:16px 0 0;color:#cfd5db;font-size:.95rem}
+.faz b{color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 18px}
+.meta div{border:1px dashed #4a535b;border-radius:10px;padding:10px 12px}
+.meta dt{font:500 .72rem var(--fm);text-transform:uppercase;letter-spacing:.06em;color:var(--dk-mu)}
+.meta dd{margin:.2rem 0 0;font-weight:800}
+.painel .btn{width:100%}
+.painel .obs{margin:.8rem 0 0;font-size:.8rem;color:var(--dk-mu)}
+
+/* como funciona */
+.como{padding:84px 0}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;margin:0;padding:0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff}
+.passos li{padding:24px 22px;border-right:2px solid var(--ink);position:relative}
+.passos li:last-child{border-right:0}
+.passos .n{font:700 2.4rem/1 var(--fm);color:var(--ink);display:block;margin-bottom:14px;-webkit-text-stroke:0}
+.passos li:nth-child(2){background:var(--am)}
+.passos h3{font-size:1.2rem;margin-bottom:.45rem;letter-spacing:-.015em}
+.passos p{margin:0;color:#3c4248;font-size:.95rem}
+.lei{display:flex;gap:.7rem;align-items:flex-start;margin:20px 0 0;font-size:.9rem;color:var(--mute);max-width:820px}
+.lei svg{width:22px;height:22px;color:var(--ink);margin-top:1px}
+
+/* revisão */
+.revisao{padding:84px 0;background:var(--bg2);border-block:2px solid var(--ink);scroll-margin-top:70px}
+.rv-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:start}
+.rv-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:24px;box-shadow:8px 8px 0 var(--ink)}
+.odo{display:flex;gap:4px;justify-content:center;background:var(--ink);border-radius:12px;padding:14px;margin-bottom:18px}
+.odo span{display:grid;place-items:center;width:44px;height:60px;border-radius:6px;background:linear-gradient(#22272c,#0d0f11 50%,#22272c);color:#fff;font:700 2rem var(--fm)}
+.odo span.vira{animation:vira .35s ease}
+.odo span:last-child{color:var(--am)}
+.odo em{align-self:flex-end;color:var(--dk-mu);font:500 .8rem var(--fm);font-style:normal;margin-left:6px}
+@keyframes vira{0%{transform:rotateX(70deg);opacity:.2}100%{transform:none}}
+.rv-card label{display:block;font-weight:800;margin-bottom:.5rem}
+input[type=range]{width:100%;height:44px;background:transparent;-webkit-appearance:none;appearance:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--ink) var(--p,22%),#d9d6cc var(--p,22%));border:2px solid var(--ink)}
+input[type=range]::-moz-range-track{height:6px;border-radius:10px;background:#d9d6cc;border:2px solid var(--ink)}
+input[type=range]::-moz-range-progress{height:6px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--am);border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--am);border:3px solid var(--ink)}
+.escala{display:flex;justify-content:space-between;font:500 .74rem var(--fm);color:var(--mute);margin-top:2px}
+.km-linha{display:flex;gap:10px;align-items:end;margin-top:16px}
+.km-linha .campo{flex:1;margin:0}
+.rv-res{background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.rv-topo{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;padding:18px 22px;background:var(--am);border-bottom:2px solid var(--ink)}
+.rv-topo b{font-size:1.4rem;font-weight:900;letter-spacing:-.02em}
+.rv-topo span{font:700 .82rem var(--fm)}
+.rv-corpo{padding:18px 22px 22px}
+.itens{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.itens li{display:flex;gap:.7rem;align-items:center;padding:10px 12px;border-radius:10px;background:var(--bg);font-weight:600;animation:entra .35s both}
+.itens li svg{width:20px;height:20px;color:var(--ok)}
+.itens li small{margin-left:auto;font:500 .76rem var(--fm);color:var(--mute);white-space:nowrap}
+.itens li.forte{background:#fff4c7;border:1.5px solid var(--am2)}
+@keyframes entra{from{opacity:0;transform:translateX(-8px)}}
+.tambem{margin:14px 0 0;font-size:.9rem;color:var(--mute)}
+.rv-corpo .btn{margin-top:16px;width:100%}
+.rv-corpo .alerta{background:#fff1ee;color:#6b1b15}
+.rv-corpo .alerta svg{color:var(--err)}
+
+/* serviços */
+.servicos{padding:84px 0}
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sv{background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.sv:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.sv .ph{aspect-ratio:4/3;overflow:hidden;border-bottom:2px solid var(--ink);position:relative}
+.sv .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sv:hover .ph img{transform:scale(1.05)}
+.sv .ph.ic{display:grid;place-items:center;background:var(--ink);color:var(--am)}
+.sv .ph.ic svg{width:96px;height:96px}
+.sv .tx{padding:18px;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.sv h3{font-size:1.25rem;letter-spacing:-.015em}
+.sv p{margin:0;color:var(--mute);font-size:.94rem;flex:1}
+.sv .px{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-top:.5rem;padding-top:.7rem;border-top:1.5px dashed var(--line);font:500 .8rem var(--fm);color:var(--mute)}
+.sv .px b{font:800 1.05rem var(--f1);color:var(--ink)}
+.sv button{min-height:46px;margin-top:.6rem;border-radius:10px;border:2px solid var(--ink);background:#fff;font-weight:800;cursor:pointer;transition:background .2s}
+.sv button:hover{background:var(--am)}
+.nota{font-size:.82rem;color:var(--mute);margin:16px 0 0}
+.escuro .nota{color:var(--dk-mu)}
+
+/* acompanhar */
+.acomp{padding:84px 0;scroll-margin-top:70px}
+.ac-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.ac-form{background:#1b1f23;border:1px solid var(--dk-ln);border-radius:16px;padding:22px}
+.ac-form label{display:block;font-weight:800;margin-bottom:.5rem}
+.ac-linha{display:flex;gap:10px}
+.ac-linha input{flex:1;min-width:0;text-transform:uppercase;font-family:var(--fm);letter-spacing:.06em}
+.escuro input[type=text]{background:#0f1113;border-color:#4a535b;color:#fff}
+.escuro input[type=text]:focus{border-color:var(--am);box-shadow:0 0 0 3px #ffcc1a40}
+.escuro .erro{color:#ff9e93}
+.escuro .erro::before{background:#ff9e93;color:var(--ink)}
+.dica-cod{margin:.7rem 0 0;font-size:.86rem;color:var(--dk-mu)}
+.dica-cod button{border:0;background:none;color:var(--am);font:700 .86rem var(--fm);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 .2rem}
+.os{background:#1b1f23;border:1px solid var(--dk-ln);border-radius:16px;padding:22px;outline:0}
+.os.troca{animation:troca .4s cubic-bezier(.2,.8,.2,1)}
+.os-cab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--dk-ln)}
+.os-cab .mono{color:var(--am);font-size:.8rem;letter-spacing:.06em}
+.os-cab h3{font-size:1.45rem;margin:.25rem 0}
+.os-cab p{margin:0;color:var(--dk-mu);font-size:.9rem}
+.prev{text-align:right}
+.prev small{display:block;color:var(--dk-mu);font:500 .74rem var(--fm);text-transform:uppercase}
+.prev b{font-size:1.05rem}
+.linha-t{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.linha-t li{position:relative;display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:0 0 18px}
+.linha-t li::before{content:"";position:absolute;left:16px;top:30px;bottom:0;width:2px;background:#3a424a}
+.linha-t li:last-child::before{display:none}
+.linha-t li.feito::before{background:var(--am)}
+.linha-t .b{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #4a535b;background:#121417;color:var(--dk-mu);font:700 .78rem var(--fm)}
+.linha-t .b svg{width:18px;height:18px}
+.linha-t li.feito .b{background:var(--am);border-color:var(--am);color:var(--ink)}
+.linha-t li.agora .b{border-color:var(--am);color:var(--am)}
+.linha-t li.agora .b::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--am);animation:pulso 1.8s ease-out infinite}
+.linha-t b{display:block;font-size:1rem}
+.linha-t li:not(.feito):not(.agora) b{color:var(--dk-mu)}
+.linha-t p{margin:.15rem 0 0;color:var(--dk-mu);font-size:.88rem;line-height:1.45}
+.linha-t time,.linha-t .hora{font:500 .78rem var(--fm);color:var(--dk-mu);white-space:nowrap;padding-top:6px}
+.linha-t li.agora .hora{color:var(--am)}
+.orc{margin-top:6px;border:1px dashed #4a535b;border-radius:12px}
+.orc summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:0 14px;cursor:pointer;font-weight:800;list-style:none}
+.orc summary::-webkit-details-marker{display:none}
+.orc summary::after{content:"+";font:700 1.3rem var(--fm);color:var(--am)}
+.orc[open] summary::after{content:"–"}
+.orc table{width:100%;border-collapse:collapse;font-size:.92rem}
+.orc td{padding:8px 14px;border-top:1px solid var(--dk-ln)}
+.orc td:last-child{text-align:right;font-family:var(--fm);white-space:nowrap}
+.orc tr.tot td{font-weight:800;color:#fff}
+.orc p{margin:0;padding:8px 14px 12px;font-size:.8rem;color:var(--dk-mu)}
+.os-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.os-vazio{display:grid;place-items:center;text-align:center;gap:10px;min-height:300px;color:var(--dk-mu);border:1.5px dashed #3a424a;border-radius:16px;padding:24px}
+.os-vazio svg{width:58px;height:58px;color:#4a535b}
+
+/* oficina */
+.oficina{padding:84px 0}
+.of-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.of-grid figure{margin:0;position:relative;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.of-grid figure img{width:100%;height:100%;object-fit:cover}
+.of-grid figcaption{position:absolute;left:12px;bottom:12px;right:12px;background:#121417f7;color:#fff;font-size:.84rem;line-height:1.4;padding:.55rem .75rem;border-radius:8px}
+.of-grid figcaption b{color:var(--am)}
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.pilar{display:flex;gap:12px;align-items:flex-start}
+.pilar i{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--ink);color:var(--am);flex:none}
+.pilar i svg{width:22px;height:22px}
+.pilar b{display:block;font-size:1.02rem}
+.pilar span{color:var(--mute);font-size:.92rem}
+
+/* orçamento */
+.orcamento{padding:84px 0;background:var(--bg2);border-top:2px solid var(--ink);scroll-margin-top:70px}
+.or-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.or-lado h2{margin:.8rem 0 .8rem}
+.or-lado p{color:var(--mute);margin:0 0 1rem}
+.or-lado .rv-card{box-shadow:6px 6px 0 var(--ink);padding:18px 20px}
+.or-lado ol{margin:0;padding-left:1.2rem;display:grid;gap:.4rem;font-weight:600}
+.form-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:26px;box-shadow:8px 8px 0 var(--ink);min-width:0}
+.campo{margin-top:14px}
+.campo>label,.rotulo{display:block;font-weight:800;font-size:.95rem;margin-bottom:.4rem}
+.campo>label span,.rotulo span{font-weight:500;color:var(--mute)}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:52px;background:#fff;border:2px solid #bdb8ab;border-radius:10px;color:var(--ink);font:500 1rem var(--f1);padding:.7rem .9rem;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:104px;resize:vertical;line-height:1.5}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:2.4rem}
+::placeholder{color:#767c82}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px #ffcc1a99}
+[aria-invalid="true"]{border-color:var(--err)!important}
+.erro{color:var(--err);font-size:.86rem;font-weight:700;margin:.4rem 0 0;display:flex;gap:.35rem;align-items:flex-start}
+.erro::before{content:"!";display:inline-grid;place-items:center;flex:none;width:17px;height:17px;border-radius:50%;background:var(--err);color:#fff;font-size:.72rem;font-weight:800;margin-top:2px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.tres{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:0 14px}
+.placa{font-family:var(--fm)!important;letter-spacing:.12em;text-transform:uppercase}
+.sint-sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:.5rem}
+.sint-sel:empty{display:none}
+.sint-sel span{display:inline-flex;align-items:center;gap:.2rem;padding-left:.75rem;border-radius:999px;background:var(--am);border:1.5px solid var(--ink);font-weight:700;font-size:.86rem}
+.sint-sel button{display:grid;place-items:center;width:44px;height:36px;border:0;background:none;cursor:pointer;font:700 1rem var(--f1);border-radius:999px}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.rd{position:relative}
+.rd input{position:absolute;opacity:0;width:1px;height:1px}
+.rd span{display:inline-flex;flex-direction:column;justify-content:center;min-height:50px;padding:.35rem 1rem;border:2px solid #bdb8ab;border-radius:10px;font-weight:700;cursor:pointer;background:#fff;line-height:1.2;transition:border-color .2s,background .2s}
+.rd small{font:500 .72rem var(--fm);color:var(--mute)}
+.rd input:checked+span{border-color:var(--ink);background:var(--am)}
+.rd input:checked+span small{color:var(--ink)}
+.rd input:focus-visible+span{outline:3px solid #1f5fd6;outline-offset:2px}
+.rd input:disabled+span{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.form-card .btn.envia{width:100%;margin-top:22px}
+.lgpd{font-size:.8rem;color:var(--mute);margin:.8rem 0 0}
+.ok-sel{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;background:var(--am);border:2px solid var(--ink);color:var(--ink)}
+.ok-sel svg{width:30px;height:30px}
+.conf{outline:0}
+.conf h3{font-size:1.8rem;margin:.8rem 0 .3rem}
+.conf>p{margin:0 0 1rem;color:var(--mute)}
+.zap-rot{font-size:.82rem;font-weight:800;margin:0 0 .45rem}
+.zap{background:#efeae2;border-radius:14px;padding:14px;border:1px solid #ddd5ca}
+.zap-top{display:flex;align-items:center;gap:.5rem;color:#4a5961;font-size:.78rem;margin-bottom:10px}
+.zap-top i{width:26px;height:26px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--am);font:900 .8rem var(--f1);font-style:normal}
+.bolha{background:#d9fdd3;color:#111b21;border-radius:12px 12px 4px 12px;padding:10px 12px 6px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .88rem/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;margin-left:auto;max-width:96%;box-shadow:0 1px 1px #0000001a}
+.bolha small{display:block;text-align:right;font-size:.7rem;color:#4a5961;margin-top:4px}
+.garante{display:flex;gap:.6rem;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:.9rem;font-weight:600}
+.garante svg{width:22px;height:22px;margin-top:1px}
+.btns-ok{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* dúvidas */
+.duvidas{padding:84px 0}
+.faq{max-width:840px;display:grid;gap:10px}
+.faq details{background:#fff;border:2px solid var(--ink);border-radius:12px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:58px;padding:.7rem 1.1rem;font-weight:800}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 1.4rem var(--fm);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open]{box-shadow:4px 4px 0 var(--am)}
+.faq details p{margin:0;padding:0 1.1rem 1.1rem;color:#3c4248}
+
+/* rodapé */
+.rodape{background:var(--ink);color:var(--dk-tx);padding:56px 0 28px;font-size:.93rem}
+.rodape .logo small{color:var(--dk-mu)}
+.rod-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:36px}
+.rodape h3{font:700 .76rem var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--am);margin-bottom:.9rem}
+.rodape p{margin:.7rem 0;color:var(--dk-mu)}
+.horario{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+.horario li{display:flex;justify-content:space-between;gap:1rem}
+.horario li span:last-child{color:var(--dk-mu);text-align:right;font-family:var(--fm);font-size:.86rem}
+.horario a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:#fff}
+.lei-rod{margin-top:1rem;padding:12px 14px;border-radius:10px;border:1.5px dashed #4a535b;font-size:.86rem;line-height:1.5;color:var(--dk-tx)}
+.redes{display:flex;gap:.5rem;margin-top:1rem}
+.redes a{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;border:1.5px solid #4a535b;color:#fff}
+.redes a:hover{border-color:var(--am);color:var(--am)}
+.redes svg{width:20px;height:20px}
+.mapa{border-radius:12px;overflow:hidden;border:1.5px solid #3a424a}
+.mapa svg{display:block;width:100%;height:auto}
+.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--dk-ln);color:var(--dk-mu);font-size:.84rem}
+
+/* barra e aviso */
+.barra{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;display:none;gap:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.barra .btn{min-height:56px;flex:1;box-shadow:3px 3px 0 var(--ink)}
+.barra .btn.esc{flex:0 0 auto;padding:0 1rem;box-shadow:3px 3px 0 var(--am)}
+.barra.some{transform:translateY(160%)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border:2px solid var(--am);font-weight:600;font-size:.92rem;padding:.8rem 1.1rem;border-radius:12px;box-shadow:0 18px 40px -12px #0008;max-width:min(92vw,540px);text-align:center;transition:opacity .3s,transform .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.realce{animation:realce 2.4s ease}
+@keyframes realce{0%,100%{box-shadow:0 0 0 0 #ffcc1a00}25%,60%{box-shadow:0 0 0 7px #ffcc1acc}}
+/* revelação: as fotos sobem como a porta de uma oficina; o texto já nasce visível */
+.js [data-rv] img{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js [data-rv].in img{clip-path:inset(0)}
+.realce-fixo{box-shadow:0 0 0 5px #ffcc1a!important}
+.carro.quica{animation:quica .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes quica{35%{transform:translateY(-7px)}70%{transform:translateY(2px)}}
+.btn.bate{animation:bate .35s ease}
+@keyframes bate{40%{transform:translate(-2px,-2px) scale(1.03)}}
+.btn.mag{transition:transform .15s,box-shadow .15s,background .2s,translate .25s cubic-bezier(.2,.7,.2,1)}
+
+@media (max-width:1060px){
+  .car-grid,.rv-grid,.ac-grid,.or-grid{grid-template-columns:minmax(0,1fr)}
+  .vazio{min-height:0}
+  .sv-grid{grid-template-columns:1fr 1fr}
+  .passos{grid-template-columns:1fr 1fr}
+  .passos li:nth-child(2){border-right:0}
+  .passos li:nth-child(-n+2){border-bottom:2px solid var(--ink)}
+  .rod-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero-foto{max-width:560px}
+  .os-mini{left:12px}
+  .of-grid,.pilares{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  #nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#f2f1ecfa;border-bottom:2px solid var(--ink);padding:.4rem 20px 1rem;display:none}
+  #nav.aberto{display:flex}
+  #nav a{min-height:52px;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .top .btn{margin-left:auto}
+}
+@media (max-width:760px){
+  body{padding-bottom:84px}
+  .barra{display:flex}
+  .toast{bottom:88px}
+  .top .btn{display:none}
+  .menu-btn{margin-left:auto}
+  .logo small{display:none}
+  .hero .wrap{padding:18px 0 46px;gap:22px}
+  .hero-foto{order:-1;max-width:none}
+  .hero-foto .moldura{box-shadow:6px 6px 0 var(--ink)}
+  .os-mini{position:relative;left:auto;bottom:auto;margin:-30px 14px 0;min-width:0}
+  .hero h1{font-size:2.25rem;margin:.8rem 0 .8rem}
+  .status{font-size:.74rem;padding:.35rem .65rem}
+  .hero .lead{font-size:1.02rem}
+  .acoes .btn{flex:1 1 100%}
+  .palco{padding:18px 8px 12px}
+  .partes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .pt{padding:.3rem .7rem;font-size:.86rem;border-radius:12px;justify-content:flex-start;text-align:left;line-height:1.2}
+  .hero-foto .moldura{aspect-ratio:16/10}
+  .os-mini{padding:10px 12px;margin-top:-26px}
+  .os-mini small{display:none}
+  .hs{display:none}
+  .painel{padding:18px}
+  .sv-grid,.passos{grid-template-columns:1fr}
+  .passos li{border-right:0;border-bottom:2px solid var(--ink)}
+  .passos li:last-child{border-bottom:0}
+  .duas,.tres{grid-template-columns:1fr}
+  .form-card{padding:18px;box-shadow:5px 5px 0 var(--ink)}
+  .rv-card{box-shadow:5px 5px 0 var(--ink)}
+  .odo span{width:38px;height:54px;font-size:1.7rem}
+  .meta{grid-template-columns:1fr}
+  .rod-grid{grid-template-columns:1fr}
+  .os-cab .prev{text-align:left}
+  .conceito{font-size:.8rem}
+}
+@media (max-width:760px){
+  /* serviços em lista no celular: foto pequena ao lado do texto */
+  .sv-grid{gap:12px}
+  .sv{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:start}
+  .sv .ph{aspect-ratio:auto;height:100%;min-height:150px;border-bottom:0;border-right:2px solid var(--ink)}
+  .sv .ph.ic svg{width:48px;height:48px}
+  .sv .ph .tag-foto{font-size:.56rem;padding:.12rem .3rem;right:4px;top:4px}
+  .sv .tx{padding:12px 14px;gap:.25rem}
+  .sv h3{font-size:1.08rem}
+  .sv p{font-size:.88rem;line-height:1.45}
+  .sv .px{margin-top:.3rem;padding-top:.45rem}
+  .sv button{min-height:44px;margin-top:.45rem}
+  .of-grid figure:last-child{aspect-ratio:16/10}
+  .of-grid figure:last-child img{object-position:50% 25%}
+  .hero-foto .moldura{aspect-ratio:2/1}
+  .hero .wrap{gap:16px}
+  .hero h1{font-size:2.1rem;margin:.7rem 0 .7rem}
+  .hero .lead{font-size:.98rem}
+  .acoes{margin-top:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-rv] img{clip-path:none}}
+.conceito .volta-quero{padding:0 1rem;border:1.5px solid currentColor;border-radius:999px;text-decoration:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#121417"/><path d="M20 7c5 7 9 11.5 9 16.5a9 9 0 0 1-18 0C11 18.5 15 14 20 7z" fill="#ffcc1a"/><path d="M29.5 6.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#fff"/><path d="M15.8 24.5a4.3 4.3 0 0 0 4.2 4.1" stroke="#121417" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-motor" viewBox="0 0 24 24"><path d="M5 9h3V7h6l2 2h2v3h2V9h1v8h-1v-3h-2v3h-3l-2 2H8v-3H5zM2 11v4M2 13h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-freio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 7.5A8 8 0 0 1 12 4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-mola" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 6l8 2-8 2 8 2-8 2 8 2-8 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pneu" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-bateria" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7V5h3v2M14 7V5h3v2M7 13.5h3M15.5 12v3M14 13.5h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-neve" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-escape" viewBox="0 0 24 24"><path d="M2 14h5M17 14h3l2-2v4l-2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="10.5" width="10" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19 9c1-1 1-2 0-3M21.5 8.5c1.2-1.6 1.2-3.4 0-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21M7.5 10.5h2l1-2 1.5 4 1-2h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-oleo" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.6a6 6 0 0 1-12 0C6 9.4 12 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.6 2.6 0 0 0 2.5 2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 19h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-chave" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-1.4 1.4-1.6-1.6-7.2 7.2a2 2 0 0 1-2.8-2.8l7.2-7.2-1.6-1.6L15 7zM14.7 6.3L17 4l3 3-2.3 2.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cima" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.2c-.4 0-.9.5-.9 1.4 0 2.6 3.1 5.8 6 5.8.9 0 1.4-.6 1.4-1l-.1-.6-1.7-.8-.9.9c-1.2-.5-2.4-1.7-2.9-2.9l.9-.9-.8-1.8z" fill="currentColor"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12l2.2 2.2 4.3-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M3.5 8L12 4l8.5 4v8L12 20l-8.5-4zM3.5 8L12 12l8.5-4M12 12v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 6l1.5-2.5h4L15.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cod" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9v6M10 9v6M13 9v6M16.5 9v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="conceito" role="note"><span><b>Projeto conceito de Richards.</b> Graxa Limpa é uma marca fictícia: este site não está publicado e nada do que você fizer aqui é enviado.</span><a class="volta" href="../index.html#trabalhos">Voltar ao portfólio</a><a class="volta volta-quero" href="../index.html?demo=graxa-limpa#contato">Quero um site assim</a></div>
+
+<header class="top" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Graxa Limpa: início"><svg aria-hidden="true"><use href="#i-logo"/></svg><span><b>Graxa Limpa</b><small>oficina mecânica</small></span></a>
+    <nav id="nav" aria-label="Seções">
+      <a href="#sintomas">O que o carro tem</a>
+      <a href="#revisao">Revisão por km</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#acompanhar">Acompanhar OS</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn" href="#orcamento"><svg aria-hidden="true"><use href="#i-doc"/></svg>Pedir orçamento</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <div>
+      <span class="status" id="status"><i aria-hidden="true"></i><span>Horário de exemplo</span></span>
+      <h1 id="t-hero">Seu carro consertado <mark>sem surpresa</mark> no preço.</h1>
+      <p class="lead">Você recebe o orçamento por escrito no WhatsApp e nada é feito sem a sua aprovação. Depois, acompanha cada etapa pelo código da OS.</p>
+      <div class="acoes">
+        <a class="btn" href="#orcamento"><svg aria-hidden="true"><use href="#i-doc"/></svg>Pedir orçamento</a>
+        <a class="btn lin" href="#sintomas">O que o carro tem?</a>
+      </div>
+      <ul class="garantias">
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Orçamento por escrito antes de qualquer serviço <small>CDC, art. 40</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Peças trocadas devolvidas para você ver</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Garantia legal de 90 dias no serviço <small>CDC, art. 26</small></span></li>
+      </ul>
+    </div>
+    <div class="hero-foto">
+      <div class="moldura">
+        <picture>
+          <source media="(max-width:760px)" srcset="img/gl-hero-sm.webp" width="720" height="504">
+          <img src="img/gl-hero.webp" width="820" height="745" alt="Mecânico de uniforme preto examina o motor de um carro com o capô aberto, numa oficina clara e organizada" fetchpriority="high">
+        </picture>
+        <span class="tag-foto">foto ilustrativa</span>
+      </div>
+      <a class="os-mini" href="#acompanhar" id="osMini"><span class="mono">OS GL-2481 · exemplo</span><b>Em serviço: freios dianteiros</b><span class="trilho" aria-hidden="true"><i></i></span><small>Toque para ver o acompanhamento</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="sintomas escuro" id="sintomas" aria-labelledby="t-sin">
+  <div class="wrap">
+    <div class="sec-cab" data-rv>
+      <span class="rot">Antes de vir</span>
+      <h2 id="t-sin">O que o carro <mark>está fazendo?</mark></h2>
+      <p>Toque na parte do carro e marque o que você percebe. O pedido de orçamento já chega com isso escrito, do seu jeito.</p>
+    </div>
+    <div class="car-grid">
+      <div>
+        <div class="palco">
+          <div class="palco-in" id="palco">
+            <svg class="carro" id="carro" viewBox="10 76 790 250" aria-hidden="true">
+              <defs>
+                <linearGradient id="gVidro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55616d"/><stop offset="1" stop-color="#2b3238"/></linearGradient>
+                <filter id="brilho" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <ellipse cx="405" cy="312" rx="365" ry="10" fill="#000" opacity=".5"/>
+              <path class="lataria" d="M56 232C54 206 62 188 90 182L160 168C200 162 236 158 262 154C292 122 328 98 372 92L520 90C566 92 604 118 640 150L712 160C740 164 752 182 754 206L756 240C756 252 748 258 738 258L694 258A56 56 0 0 0 582 258L256 258A56 56 0 0 0 144 258L74 258C62 258 56 248 56 232Z"/>
+              <path class="vidro" d="M272 156C300 126 332 104 376 100L398 100L398 156Z"/>
+              <path class="vidro" d="M412 100L518 98C554 100 588 122 616 150L412 156Z"/>
+              <path class="linha" d="M405 100V250M262 160L640 154M340 178h24M474 176h24M58 222h34"/>
+              <path d="M300 158l-18-5-3 11 20 3z" fill="#2a3036" stroke="#59626b" stroke-width="1.5"/>
+              <path d="M64 196L108 188L112 200L68 208Z" fill="#dfe3e7"/>
+              <path d="M740 172L754 182L755 200L738 196Z" fill="#c2412d"/>
+              <g class="parte" data-p="escape">
+                <rect class="hit" x="300" y="258" width="282" height="28"/><rect class="hit" x="694" y="256" width="100" height="32"/>
+                <g class="xr"><path d="M300 270H470M550 270H600M694 270H770"/><rect x="470" y="262" width="80" height="16" rx="8"/><path d="M770 264v12"/></g>
+              </g>
+              <g><circle class="pneu" cx="200" cy="258" r="46"/><circle class="aro" cx="200" cy="258" r="28"/><circle cx="200" cy="258" r="6" fill="#8a939c"/>
+                 <circle class="pneu" cx="638" cy="258" r="46"/><circle class="aro" cx="638" cy="258" r="28"/><circle cx="638" cy="258" r="6" fill="#8a939c"/>
+                 <path d="M200 232v-2M222 245l2-1M214 278l1 2M186 278l-1 2M178 245l-2-1M638 232v-2M660 245l2-1M652 278l1 2M624 278l-1 2M616 245l-2-1" stroke="#6a737c" stroke-width="5" stroke-linecap="round"/></g>
+              <g class="parte" data-p="eletrica">
+                <rect class="hit" x="20" y="160" width="128" height="72"/>
+                <g class="xr"><rect x="114" y="172" width="28" height="20" rx="3"/><path d="M119 172v-4M137 172v-4M124 182h-6M136 179v6M133 182h6"/><path d="M52 190l-20-7M50 201H28M52 212l-20 7"/></g>
+              </g>
+              <g class="parte" data-p="motor">
+                <rect class="hit" x="148" y="150" width="114" height="52"/>
+                <g class="xr"><rect x="152" y="172" width="92" height="27" rx="4"/><path d="M160 172v-5h18v5M184 172v-5h18v5M208 172v-5h18v5M160 186h76"/><circle cx="246" cy="190" r="5"/></g>
+              </g>
+              <g class="parte" data-p="freios">
+                <circle class="hit" cx="200" cy="258" r="48"/>
+                <g class="xr"><circle cx="200" cy="258" r="22"/><circle class="ch" cx="200" cy="246" r="2.4"/><circle class="ch" cx="211" cy="262" r="2.4"/><circle class="ch" cx="189" cy="262" r="2.4"/><path d="M181 241a27 27 0 0 1 22-10" stroke-width="7"/></g>
+              </g>
+              <g class="parte" data-p="arcond">
+                <rect class="hit" x="264" y="96" width="136" height="100"/>
+                <g class="xr"><path d="M330 154v36M314 163l32 18M314 181l32-18M324 156l6 4 6-4M324 188l6-4 6 4"/></g>
+              </g>
+              <g class="parte" data-p="suspensao">
+                <rect class="hit" x="590" y="148" width="100" height="56"/>
+                <g class="xr"><path d="M624 164l26 6-26 6 26 6-26 6 26 6-26 6"/><path d="M666 158v46M661 172h10"/></g>
+              </g>
+              <g class="parte" data-p="pneus">
+                <circle class="hit" cx="638" cy="258" r="48"/>
+                <g class="xr"><circle cx="638" cy="258" r="43" stroke-width="5" stroke-dasharray="7 6"/></g>
+              </g>
+            </svg>
+            <span class="hs" data-p="eletrica" style="left:14.56%;top:41.6%" aria-hidden="true"><span class="dica">Bateria e elétrica</span></span>
+            <span class="hs" data-p="motor" style="left:23.8%;top:44%" aria-hidden="true"><span class="dica">Motor</span></span>
+            <span class="hs" data-p="freios" style="left:24.05%;top:72.8%" aria-hidden="true"><span class="dica">Freios</span></span>
+            <span class="hs" data-p="arcond" style="left:40.5%;top:38.4%" aria-hidden="true"><span class="dica">Ar-condicionado</span></span>
+            <span class="hs" data-p="suspensao" style="left:79.5%;top:42.4%" aria-hidden="true"><span class="dica">Suspensão</span></span>
+            <span class="hs" data-p="pneus" style="left:79.5%;top:72.8%" aria-hidden="true"><span class="dica">Pneus e alinhamento</span></span>
+            <span class="hs" data-p="escape" style="left:91.77%;top:78.4%" aria-hidden="true"><span class="dica">Escapamento</span></span>
+          </div>
+          <div class="partes" role="group" aria-label="Partes do carro" id="partes"></div>
+        </div>
+        <p class="palco-nota">Desenho ilustrativo. Serve para você contar o que percebe; quem fecha o diagnóstico é o mecânico, com o carro na oficina.</p>
+      </div>
+      <div class="painel" id="painel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="como" aria-labelledby="t-como">
+  <div class="wrap">
+    <div class="sec-cab" data-rv>
+      <span class="rot">Como funciona</span>
+      <h2 id="t-como">Você sabe o preço <mark>antes</mark> da gente abrir o capô</h2>
+    </div>
+    <ol class="passos" data-rv>
+      <li><span class="n">01</span><h3>Você conta</h3><p>Pelo site ou pelo WhatsApp: o que o carro faz, desde quando e em que situação.</p></li>
+      <li><span class="n">02</span><h3>Orçamento por escrito</h3><p>Peças, mão de obra, prazo e validade, item por item. Vale por 10 dias.</p></li>
+      <li><span class="n">03</span><h3>Você aprova</h3><p>Só depois do seu “pode fazer”. Se surgir algo novo, a gente para e pergunta.</p></li>
+      <li><span class="n">04</span><h3>Retira e confere</h3><p>Com as peças antigas separadas e a garantia legal de 90 dias no serviço.</p></li>
+    </ol>
+    <p class="lei"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span>É o que o Código de Defesa do Consumidor pede: orçamento prévio e discriminado, com validade de 10 dias (art. 40), e nenhum serviço sem autorização expressa do cliente (art. 39, VI).</span></p>
+  </div>
+</section>
+
+<section class="revisao" id="revisao" aria-labelledby="t-rev">
+  <div class="wrap">
+    <div class="sec-cab" data-rv>
+      <span class="rot">Revisão por quilometragem</span>
+      <h2 id="t-rev">Quanto o carro <mark>já rodou?</mark></h2>
+      <p>Arraste ou digite a quilometragem e veja o que costuma entrar na próxima revisão.</p>
+    </div>
+    <div class="rv-grid">
+      <div class="rv-card">
+        <div class="odo" aria-hidden="true" id="odo"></div>
+        <label for="kmRange">Quilometragem atual</label>
+        <input type="range" id="kmRange" min="0" max="200000" step="1000" value="57000" aria-valuetext="57 mil quilômetros">
+        <div class="escala" aria-hidden="true"><span>0</span><span>50 mil</span><span>100 mil</span><span>150 mil</span><span>200 mil</span></div>
+        <div class="km-linha">
+          <div class="campo">
+            <label for="kmTxt">Ou digite <span>(em km)</span></label>
+            <input type="text" id="kmTxt" inputmode="numeric" autocomplete="off" value="57.000" aria-describedby="e-kmTxt">
+            <p class="erro" id="e-kmTxt" hidden></p>
+          </div>
+        </div>
+        <p class="nota">Intervalos de referência para carros de passeio. O que vale é o manual do seu carro, e a gente confere por ele.</p>
+      </div>
+      <div class="rv-res" aria-live="polite">
+        <div class="rv-topo"><b id="rvProx">Revisão dos 60.000 km</b><span id="rvFalta">faltam 3.000 km</span></div>
+        <div class="rv-corpo">
+          <ul class="itens" id="rvItens"></ul>
+          <div id="rvAlerta"></div>
+          <p class="tambem" id="rvTempo"></p>
+          <p class="tambem">Em toda revisão também conferimos luzes, palhetas, nível dos fluidos e a pressão dos pneus.</p>
+          <button type="button" class="btn" id="rvBtn"><svg aria-hidden="true"><use href="#i-doc"/></svg>Pedir orçamento desta revisão</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos" aria-labelledby="t-sv">
+  <div class="wrap">
+    <div class="sec-cab" data-rv>
+      <span class="rot">Serviços</span>
+      <h2 id="t-sv">Do barulho estranho <mark>à revisão completa</mark></h2>
+    </div>
+    <div class="sv-grid" id="svGrid"></div>
+    <p class="nota">Valores de exemplo para carros de passeio. O valor do seu carro vem no orçamento por escrito, antes de qualquer serviço.</p>
+  </div>
+</section>
+
+<section class="acomp escuro" id="acompanhar" aria-labelledby="t-ac">
+  <div class="listra" aria-hidden="true"></div>
+  <div class="wrap" style="padding-top:72px">
+    <div class="sec-cab" data-rv>
+      <span class="rot">Acompanhar</span>
+      <h2 id="t-ac">Onde está <mark>meu carro?</mark></h2>
+      <p>Digite o código da OS que está no recibo de entrada e veja em que etapa o serviço está, sem precisar ligar.</p>
+    </div>
+    <div class="ac-grid">
+      <form class="ac-form" id="fOs" novalidate>
+        <label for="osCod">Código da OS</label>
+        <div class="ac-linha">
+          <input type="text" id="osCod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GL-0000" maxlength="8" enterkeyhint="search" aria-describedby="e-osCod">
+          <button class="btn" type="submit">Ver</button>
+        </div>
+        <p class="erro" id="e-osCod" hidden></p>
+        <p class="dica-cod">Para testar, use a OS de exemplo <button type="button" id="usarCod">GL-2481</button></p>
+      </form>
+      <div id="osRes">
+        <div class="os-vazio"><svg aria-hidden="true"><use href="#i-cod"/></svg><p>O andamento aparece aqui: recebido, diagnóstico, orçamento, aprovação, serviço, teste e pronto para retirar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="oficina" id="oficina" aria-labelledby="t-of">
+  <div class="wrap">
+    <div class="sec-cab" data-rv>
+      <span class="rot">A oficina</span>
+      <h2 id="t-of">Graxa no motor, <mark>não no seu banco</mark></h2>
+      <p>Capa no banco e no volante, carro conferido na entrada e na saída, e explicação sem palavrão técnico.</p>
+    </div>
+    <div class="of-grid" data-rv>
+      <figure><img src="img/gl-oficina.webp" width="1000" height="583" loading="lazy" decoding="async" alt="Oficina ampla e iluminada, com elevadores azuis e um carro vermelho em manutenção"><figcaption><b>Foto ilustrativa.</b> Elevadores, scanner e ferramentas organizadas por baia.</figcaption></figure>
+      <figure><img src="img/gl-equipe.webp" width="600" height="750" loading="lazy" decoding="async" alt="Mecânica sorridente segurando uma chave de fenda dentro da oficina"><figcaption><b>Carla, mecânica responsável.</b> Pessoa fictícia, foto ilustrativa.</figcaption></figure>
+    </div>
+    <div class="pilares">
+      <div class="pilar"><i><svg aria-hidden="true"><use href="#i-caixa"/></svg></i><div><b>Peças antigas com você</b><span>Separadas num saco com o nome da peça, para você ver o que saiu.</span></div></div>
+      <div class="pilar"><i><svg aria-hidden="true"><use href="#i-foto"/></svg></i><div><b>Fotos no orçamento</b><span>Quando dá, mandamos a foto da peça gasta junto do orçamento.</span></div></div>
+      <div class="pilar"><i><svg aria-hidden="true"><use href="#i-escudo"/></svg></i><div><b>Garantia por escrito</b><span>A nota do serviço traz o que foi feito e a garantia legal de 90 dias.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="orcamento" id="orcamento" aria-labelledby="t-or">
+  <div class="wrap or-grid">
+    <div class="or-lado" data-rv>
+      <span class="rot">Orçamento</span>
+      <h2 id="t-or">Peça o orçamento <mark>em 1 minuto</mark></h2>
+      <p>Mandamos o orçamento por escrito no WhatsApp. Você decide com calma: ele vale por 10 dias.</p>
+      <div class="rv-card">
+        <ol><li>Você envia o pedido</li><li>A oficina confirma o dia</li><li>Diagnóstico e orçamento por escrito</li><li>Só com o seu “pode fazer”</li></ol>
+      </div>
+    </div>
+    <div class="form-card" id="formCard">
+      <form id="fOr" novalidate>
+        <div class="duas">
+          <div class="campo"><label for="oNome">Seu nome</label><input id="oNome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="e-oNome"><p class="erro" id="e-oNome" hidden></p></div>
+          <div class="campo"><label for="oTel">WhatsApp</label><input id="oTel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(41) 99999-0000" enterkeyhint="next" aria-describedby="e-oTel"><p class="erro" id="e-oTel" hidden></p></div>
+        </div>
+        <div class="tres">
+          <div class="campo"><label for="oPlaca">Placa</label><input id="oPlaca" class="placa" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABC1D23" enterkeyhint="next" aria-describedby="e-oPlaca"><p class="erro" id="e-oPlaca" hidden></p></div>
+          <div class="campo"><label for="oCarro">Carro e ano</label><input id="oCarro" type="text" autocomplete="off" placeholder="Ex.: hatch 1.0, 2019" enterkeyhint="next" aria-describedby="e-oCarro"><p class="erro" id="e-oCarro" hidden></p></div>
+          <div class="campo"><label for="oKm">Km <span>(se souber)</span></label><input id="oKm" type="text" inputmode="numeric" autocomplete="off" placeholder="57.000" enterkeyhint="next"></div>
+        </div>
+        <div class="campo">
+          <label for="oSis">O que precisa?</label>
+          <select id="oSis"></select>
+        </div>
+        <div class="campo">
+          <label for="oTxt">Conte com suas palavras <span id="oTxtOpc"></span></label>
+          <div class="sint-sel" id="oSint"></div>
+          <textarea id="oTxt" maxlength="400" placeholder="Ex.: chia quando freio de manhã, começou semana passada" aria-describedby="e-oTxt"></textarea>
+          <p class="erro" id="e-oTxt" hidden></p>
+        </div>
+        <fieldset class="campo">
+          <legend class="rotulo">Como o carro chega?</legend>
+          <div class="radios">
+            <label class="rd"><input type="radio" name="leva" value="Levo até a oficina" checked><span>Eu levo</span></label>
+            <label class="rd"><input type="radio" name="leva" value="Quero busca e entrega"><span>Busca e entrega<small>sob consulta</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="campo">
+          <legend class="rotulo">Quando você pode trazer?</legend>
+          <div class="radios" id="oDias"></div>
+          <p class="erro" id="e-oDias" hidden></p>
+        </fieldset>
+        <fieldset class="campo">
+          <legend class="rotulo">Período</legend>
+          <div class="radios">
+            <label class="rd"><input type="radio" name="per" value="manhã" checked><span>Manhã<small>8h às 12h</small></span></label>
+            <label class="rd"><input type="radio" name="per" value="tarde" id="perTarde"><span>Tarde<small>13h às 18h</small></span></label>
+          </div>
+        </fieldset>
+        <button class="btn envia" type="submit"><svg aria-hidden="true"><use href="#i-doc"/></svg>Pedir orçamento por escrito</button>
+        <p class="lgpd">Usamos estes dados só para responder este pedido (LGPD).</p>
+      </form>
+      <div class="conf" id="oConf" tabindex="-1" hidden>
+        <span class="ok-sel"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>
+        <h3 id="oConfT">Pedido pronto!</h3>
+        <p id="oConfSub"></p>
+        <p class="zap-rot">Na versão real, esta mensagem chega assim:</p>
+        <div class="zap"><div class="zap-top"><i aria-hidden="true">G</i>Graxa Limpa · WhatsApp</div><div class="bolha"><span id="oMsg"></span><small>agora ✓✓</small></div></div>
+        <p class="garante"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span>Nenhum serviço é feito sem você aprovar o orçamento por escrito.</span></p>
+        <div class="btns-ok">
+          <button type="button" class="btn" data-demo="Demonstração: nada foi enviado. No site real, este botão abre o WhatsApp da oficina com a mensagem pronta."><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar pelo WhatsApp</button>
+          <button type="button" class="btn lin" id="oEditar">Editar pedido</button>
+          <button type="button" class="btn lin" id="oNovo">Novo pedido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="duvidas" id="duvidas" aria-labelledby="t-duv">
+  <div class="wrap">
+    <div class="sec-cab"><span class="rot">Dúvidas</span><h2 id="t-duv">Antes de <mark>trazer o carro</mark></h2></div>
+    <div class="faq">
+      <details><summary>O orçamento é cobrado?</summary><p>A avaliação na entrada não é cobrada. Quando precisa de diagnóstico com scanner ou desmontagem, o valor é informado antes, por escrito, e você decide se quer fazer. (Política de exemplo.)</p></details>
+      <details><summary>Quanto tempo vale o orçamento?</summary><p>10 dias a partir de quando você recebe, como manda o Código de Defesa do Consumidor (art. 40).</p></details>
+      <details><summary>E se aparecer outro problema no meio do serviço?</summary><p>A gente para, manda foto e um orçamento novo só daquele item. Sem a sua aprovação, ele não é feito nem cobrado.</p></details>
+      <details><summary>Posso levar as peças que eu comprei?</summary><p>Pode. Nesse caso a garantia da peça é de quem vendeu, e a gente garante a mão de obra.</p></details>
+      <details><summary>Qual é a garantia do serviço?</summary><p>A garantia legal é de 90 dias para serviços em bens duráveis, como o carro (CDC, art. 26). Ela vem escrita na nota do serviço.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rod-grid">
+      <div>
+        <a class="logo" href="#topo" aria-label="Graxa Limpa: voltar ao início"><svg aria-hidden="true"><use href="#i-logo"/></svg><span><b>Graxa Limpa</b><small>oficina mecânica</small></span></a>
+        <p class="lei-rod">Orçamento por escrito antes de qualquer serviço (CDC, art. 40). Garantia legal de 90 dias (CDC, art. 26).</p>
+        <div class="redes">
+          <a href="#" data-demo="Demonstração: no site real, abriria o Instagram da oficina." aria-label="Instagram (exemplo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a>
+          <a href="#" data-demo="Demonstração: no site real, abriria a oficina no Google Maps." aria-label="Google Maps (exemplo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></a>
+          <a href="#" data-demo="Demonstração: no site real, abriria o WhatsApp da oficina." aria-label="WhatsApp (exemplo)"><svg aria-hidden="true"><use href="#i-zap"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>Horário</h3>
+        <ul class="horario">
+          <li><span>Seg a sex</span><span>8h–18h</span></li>
+          <li><span>Sábado</span><span>8h–12h</span></li>
+          <li><span>Domingo</span><span>fechado</span></li>
+        </ul>
+        <p>Horários de exemplo.</p>
+      </div>
+      <div>
+        <h3>Navegue</h3>
+        <ul class="horario">
+          <li><a href="#orcamento">Pedir orçamento</a></li>
+          <li><a href="#revisao">Revisão por km</a></li>
+          <li><a href="#acompanhar">Acompanhar OS</a></li>
+          <li><a href="#" data-demo="Demonstração: no site real, abriria a política de privacidade da oficina.">Privacidade (LGPD)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Como chegar</h3>
+        <div class="mapa">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Mapa ilustrativo da quadra da oficina, sem endereço real">
+            <rect width="320" height="190" fill="#1b1f23"/>
+            <g fill="#23282d"><rect x="12" y="12" width="96" height="66" rx="4"/><rect x="126" y="12" width="84" height="66" rx="4"/><rect x="228" y="12" width="80" height="66" rx="4"/><rect x="12" y="102" width="96" height="76" rx="4"/><rect x="126" y="102" width="84" height="76" rx="4"/><rect x="228" y="102" width="80" height="76" rx="4"/></g>
+            <g stroke="#2f363d" stroke-width="10"><path d="M0 90h320M117 0v190M219 0v190"/></g>
+            <path d="M0 90h320" stroke="#ffcc1a" stroke-width="1.5" stroke-dasharray="8 8"/>
+            <rect x="236" y="110" width="64" height="40" rx="3" fill="#ffcc1a"/><text x="268" y="134" fill="#121417" font-family="Archivo,sans-serif" font-size="11" font-weight="800" text-anchor="middle">OFICINA</text>
+            <rect x="8" y="160" width="86" height="22" rx="11" fill="#121417"/><text x="51" y="175" fill="#fff" font-family="Archivo,sans-serif" font-size="10" text-anchor="middle">mapa ilustrativo</text>
+          </svg>
+        </div>
+        <p>Rua Exemplo, 000. Endereço fictício para a demonstração.</p>
+      </div>
+    </div>
+    <div class="base"><span>© Graxa Limpa · marca fictícia · CNPJ 00.000.000/0001-00 (exemplo)</span><span>Site de demonstração criado por Richards</span></div>
+  </div>
+</footer>
+
+<div class="barra"><a class="btn" href="#orcamento"><svg aria-hidden="true"><use href="#i-doc"/></svg>Pedir orçamento</a><a class="btn esc" href="#acompanhar" aria-label="Acompanhar minha OS"><svg aria-hidden="true"><use href="#i-cod"/></svg>OS</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.self!==window.top||location.protocol==='blob:')$$('.volta').forEach(a=>a.remove());
+const toast=$('#toast');let tt;
+function avisar(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4600)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-demo]');if(!a)return;e.preventDefault();avisar(a.dataset.demo)});
+function irPara(el){if(el)el.scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'})}
+function realcar(el){if(!el)return;const c=reduz?'realce-fixo':'realce';el.classList.remove(c);void el.offsetWidth;el.classList.add(c);clearTimeout(el._rt);el._rt=setTimeout(()=>el.classList.remove(c),2600)}
+const p2=n=>String(n).padStart(2,'0'),fmt=n=>n.toLocaleString('pt-BR'),brl=n=>'R$ '+n.toLocaleString('pt-BR');
+const mb=$('.menu-btn'),nav=$('#nav');
+function fecharNav(){nav.classList.remove('aberto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu')}
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('aberto');mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+$$('#nav a').forEach(a=>a.addEventListener('click',fecharNav));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('aberto')){fecharNav();mb.focus()}});
+
+/* horário de exemplo */
+const HORAS={0:[],1:[[8,18]],2:[[8,18]],3:[[8,18]],4:[[8,18]],5:[[8,18]],6:[[8,12]]};
+const DL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+(function(){const a=new Date(),h=a.getHours()+a.getMinutes()/60,f=HORAS[a.getDay()].find(([i,j])=>h>=i&&h<j);const s=$('#status');
+  if(f){s.classList.add('aberto');s.lastElementChild.textContent='Aberta agora · até '+f[1]+'h (exemplo)'}
+  else{let t='';for(let i=0;i<8&&!t;i++){const d=new Date(a.getTime()+i*864e5),fx=HORAS[d.getDay()].find(([x])=>i>0||x>h);if(fx)t=(i===0?'hoje':i===1?'amanhã':DL[d.getDay()])+' às '+fx[0]+'h'}s.lastElementChild.textContent='Fechada agora · abre '+t+' (exemplo)'}})();
+
+/* ===== partes do carro ===== */
+const P={
+ motor:{nome:'Motor',ic:'i-motor',faz:'Leitura dos códigos de falha com scanner e teste de velas, bobinas e injeção. Você recebe o laudo junto do orçamento.',tempo:'diagnóstico em até 2 h',valor:'diagnóstico a partir de R$ 120',sint:['Luz da injeção acesa no painel','Motor falhando ou trepidando','Perdeu força na subida','Fumaça saindo do escapamento','Está gastando mais combustível']},
+ freios:{nome:'Freios',ic:'i-freio',faz:'Medição de pastilhas e discos, conferência do fluido e teste do pedal. Peça gasta você vê na foto.',tempo:'pastilhas: cerca de 1 h 30',valor:'pastilhas a partir de R$ 220',sint:['Chia ou range ao frear','Pedal baixo ou mole','Puxa para um lado ao frear','Volante treme na frenagem','Luz do freio acesa'],alerta:'Pedal afundando ou carro sem frear direito: não rode com ele. Chame um guincho.'},
+ suspensao:{nome:'Suspensão',ic:'i-mola',faz:'Inspeção no elevador de amortecedores, molas, buchas, pivôs e terminais de direção.',tempo:'inspeção em 30 min',valor:'inspeção sem custo',sint:['Barulho em buraco ou lombada','Carro balança demais','Pneu gastando de um lado só','Volante torto com o carro reto']},
+ pneus:{nome:'Pneus e alinhamento',ic:'i-pneu',faz:'Alinhamento, balanceamento, rodízio e conferência do desgaste e da validade dos pneus.',tempo:'cerca de 1 h',valor:'alinhamento + balanceamento a partir de R$ 140',sint:['Carro puxa para um lado','Vibra acima de 80 km/h','Pneu careca ou com bolha','Pneu perde calibragem']},
+ eletrica:{nome:'Bateria e elétrica',ic:'i-bateria',faz:'Teste de bateria, alternador e motor de partida, e revisão de lâmpadas e fusíveis.',tempo:'cerca de 40 min',valor:'teste de bateria sem custo',sint:['Demora para dar partida','Bateria descarrega parada','Farol ou lanterna queimados','Vidro ou trava elétrica falhando']},
+ arcond:{nome:'Ar-condicionado',ic:'i-neve',faz:'Higienização, troca do filtro de cabine e teste de pressão do gás e do compressor.',tempo:'cerca de 1 h',valor:'higienização + filtro a partir de R$ 160',sint:['Não gela como antes','Cheiro ruim ao ligar','Barulho quando liga o ar','Pinga água dentro do carro']},
+ escape:{nome:'Escapamento',ic:'i-escape',faz:'Inspeção do silencioso, do catalisador, das abraçadeiras e dos coxins do escapamento.',tempo:'inspeção em 30 min',valor:'inspeção sem custo',sint:['Ronco alto ou estalos','Cheiro de fumaça dentro do carro','Algo raspando embaixo do carro','Fumaça escura']}
+};
+const ORDEM=['motor','freios','suspensao','pneus','eletrica','arcond','escape'];
+const marcados={};ORDEM.forEach(k=>marcados[k]=new Set());
+let parte=null;
+const carro=$('#carro'),painel=$('#painel');
+$('#partes').innerHTML=ORDEM.map(k=>`<button type="button" class="pt" data-p="${k}" aria-pressed="false"><svg aria-hidden="true"><use href="#${P[k].ic}"/></svg>${P[k].nome}</button>`).join('');
+function vazio(){painel.innerHTML=`<div class="vazio"><svg class="seta" aria-hidden="true"><use href="#i-chave"/></svg><h3>Toque numa parte do carro</h3><p>Ou escolha nos botões abaixo do desenho. Você marca o que percebe e leva isso direto para o pedido de orçamento.</p><button type="button" class="btn lin" id="nSei">Não sei dizer: quero um diagnóstico</button></div>`;$('#nSei').addEventListener('click',()=>levarParaForm('diagnostico',[]))}
+function selecionar(k,foco){if(parte!==k&&!reduz){carro.classList.remove('quica');void carro.getBBox;requestAnimationFrame(()=>carro.classList.add('quica'))}parte=k;carro.classList.add('tem');
+  $$('.parte',carro).forEach(g=>g.classList.toggle('on',g.dataset.p===k));
+  $$('.hs').forEach(h=>h.classList.toggle('on',h.dataset.p===k));
+  $$('#partes .pt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===k)));
+  const d=P[k],i=ORDEM.indexOf(k);
+  painel.innerHTML=`<div class="pn-cab"><span class="pn-ic"><svg aria-hidden="true"><use href="#${d.ic}"/></svg></span><div><p class="pn-k mono">Parte ${i+1} de ${ORDEM.length}</p><h3 id="pnT" tabindex="-1">${d.nome}</h3></div></div>
+  <fieldset><legend>O que você percebe? <span>marque quantos quiser</span></legend><div class="cks">${d.sint.map((s,j)=>`<label class="ck"><input type="checkbox" value="${j}"${marcados[k].has(j)?' checked':''}><span>${s}</span></label>`).join('')}</div></fieldset>
+  ${d.alerta?`<p class="alerta"><svg aria-hidden="true"><use href="#i-alerta"/></svg><span>${d.alerta}</span></p>`:''}
+  <p class="faz"><b>O que a gente faz:</b> ${d.faz}</p>
+  <dl class="meta"><div><dt>Tempo médio</dt><dd>${d.tempo}</dd></div><div><dt>Valor de exemplo</dt><dd>${d.valor}</dd></div></dl>
+  <button type="button" class="btn" id="pnBtn"><svg aria-hidden="true"><use href="#i-doc"/></svg><span></span></button>
+  <p class="obs">O valor certo vem no orçamento por escrito, depois de ver o carro.</p>`;
+  if(!reduz){painel.classList.remove('troca');void painel.offsetWidth;painel.classList.add('troca')}
+  txtBtn();
+  $$('.ck input',painel).forEach(c=>c.addEventListener('change',()=>{c.checked?marcados[k].add(+c.value):marcados[k].delete(+c.value);txtBtn()}));
+  $('#pnBtn').addEventListener('click',()=>levarParaForm(k,[...marcados[k]].sort().map(j=>P[k].sint[j])));
+  if(foco==='painel'){$('#pnT').focus({preventScroll:true});if(innerWidth<1060){const r=painel.getBoundingClientRect();if(r.top>innerHeight*.6)painel.scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'})}}}
+function txtBtn(){const n=marcados[parte].size,b=$('#pnBtn');if(!reduz&&b.dataset.n!==undefined&&+b.dataset.n!==n){b.classList.remove('bate');void b.offsetWidth;b.classList.add('bate')}b.dataset.n=n;$('#pnBtn span').textContent=n?`Pedir orçamento com ${n} sintoma${n>1?'s':''}`:'Pedir orçamento de '+P[parte].nome.toLowerCase()}
+carro.addEventListener('click',e=>{const g=e.target.closest('.parte');if(g)selecionar(g.dataset.p,'painel')});
+$$('.hs').forEach(h=>h.addEventListener('click',()=>selecionar(h.dataset.p,'painel')));
+$('#partes').addEventListener('click',e=>{const b=e.target.closest('.pt');if(b)selecionar(b.dataset.p,innerWidth<1060?'painel':null)});
+vazio();
+
+/* ===== revisão por km ===== */
+const REV=[
+ {n:'Troca de óleo e do filtro de óleo',a:10000,m:40},
+ {n:'Inspeção de freios, suspensão e pneus',a:10000,m:30},
+ {n:'Rodízio dos pneus',a:10000,m:20},
+ {n:'Filtro de ar do motor',a:20000,m:10},
+ {n:'Filtro de cabine (ar-condicionado)',a:20000,m:15},
+ {n:'Filtro de combustível',a:30000,m:20},
+ {n:'Velas de ignição',a:40000,m:40},
+ {n:'Fluido de freio',a:40000,m:40,o:'ou a cada 2 anos'},
+ {n:'Líquido de arrefecimento',a:60000,m:40},
+ {n:'Correia dentada e tensor',a:60000,m:180,forte:true}
+];
+const kmR=$('#kmRange'),kmT=$('#kmTxt'),odo=$('#odo');let kmAtual=57000,proxAtual=60000,itensAtuais=[];
+odo.innerHTML='<span>0</span>'.repeat(6)+'<em>km</em>';
+function pintarKm(km,origem){kmAtual=km;const ds=String(Math.min(km,999999)).padStart(6,'0');$$('span',odo).forEach((s,i)=>{if(s.textContent!==ds[i]){s.textContent=ds[i];if(!reduz){s.classList.remove('vira');void s.offsetWidth;s.classList.add('vira')}}});
+  const pr=Math.max(10000,Math.ceil(km/10000)*10000);proxAtual=pr;
+  if(origem!=='range'){kmR.value=Math.min(km,200000)}
+  kmR.style.setProperty('--p',(Math.min(km,200000)/2000)+'%');kmR.setAttribute('aria-valuetext',fmt(Math.round(km/1000))+' mil quilômetros');
+  if(origem!=='txt')kmT.value=fmt(km);
+  const it=REV.filter(r=>pr%r.a===0);itensAtuais=it;
+  $('#rvProx').textContent='Revisão dos '+fmt(pr)+' km';const f=pr-km;$('#rvFalta').textContent=f>0?'faltam '+fmt(f)+' km':'é agora';
+  $('#rvItens').innerHTML=it.map((r,i)=>`<li${r.forte?' class="forte"':''} style="animation-delay:${reduz?0:i*40}ms"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>${r.n}${r.o?' <small style="margin:0;display:inline">('+r.o+')</small>':''}</span><small>~${r.m} min</small></li>`).join('');
+  $('#rvAlerta').innerHTML=it.some(r=>r.forte)?`<p class="alerta"><svg aria-hidden="true"><use href="#i-alerta"/></svg><span>A correia dentada tem prazo no manual. Se ela rompe com o motor ligado, o conserto fica muito mais caro que a troca.</span></p>`:'';
+  const min=it.reduce((s,r)=>s+r.m,0),h=Math.floor(min/60),m=min%60;
+  $('#rvTempo').innerHTML=`<b>Tempo estimado: ${h?h+' h ':''}${m?m+' min':''}.</b> ${min>240?'Combine o dia: o carro pode ficar até o fim da tarde.':'O carro costuma sair no mesmo período.'}`}
+kmR.addEventListener('input',()=>pintarKm(+kmR.value,'range'));
+kmT.addEventListener('input',()=>{const d=kmT.value.replace(/\D/g,'').slice(0,6);kmT.value=d?fmt(+d):'';const e=$('#e-kmTxt');if(!d){e.hidden=true;kmT.removeAttribute('aria-invalid');return}if(+d>500000){e.textContent='Confira o número: parece alto demais para um carro de passeio.';e.hidden=false;kmT.setAttribute('aria-invalid','true')}else{e.hidden=true;kmT.removeAttribute('aria-invalid')}pintarKm(+d,'txt')});
+$('#rvBtn').addEventListener('click',()=>levarParaForm('revisao',[],{km:kmAtual,txt:'Revisão dos '+fmt(proxAtual)+' km. Itens que costumam entrar: '+itensAtuais.map(r=>r.n.toLowerCase()).join('; ')+'.'}));
+pintarKm(57000);
+
+/* ===== serviços ===== */
+const SV=[
+ {t:'Diagnóstico com scanner',img:'gl-diag',alt:'Mecânico examinando o motor de um carro com o capô aberto',d:'Luz acesa no painel ou falha que vai e volta: lemos os códigos e explicamos o que significam.',px:'a partir de R$ 120',tm:'até 2 h',s:'motor'},
+ {t:'Troca de óleo e filtros',img:'gl-oleo',alt:'Óleo novo sendo colocado no motor com um funil',d:'Óleo na especificação do manual, filtro novo e a etiqueta da próxima troca no para-brisa.',px:'a partir de R$ 189',tm:'40 min',s:'revisao'},
+ {t:'Freios',img:'gl-freio',alt:'Disco e pinça de freio de uma roda, em detalhe',d:'Pastilhas, discos, fluido e regulagem do freio de mão, com a peça velha separada para você.',px:'a partir de R$ 220',tm:'1 h 30',s:'freios'},
+ {t:'Pneus e alinhamento',img:'gl-pneu',alt:'Mãos de luva segurando um pneu durante a montagem',d:'Alinhamento, balanceamento e rodízio. Conferimos a validade e o desgaste de cada pneu.',px:'a partir de R$ 140',tm:'1 h',s:'pneus'},
+ {t:'Bateria e elétrica',img:'gl-eletrica',alt:'Caixa de fusíveis aberta sob o capô, com um mecânico testando os circuitos',d:'Teste de bateria e alternador sem custo. Lâmpadas, fusíveis, vidros e travas.',px:'teste sem custo',tm:'40 min',s:'eletrica'},
+ {t:'Ar-condicionado',img:null,d:'Higienização, filtro de cabine e teste de gás. O ar volta a gelar sem cheiro ruim.',px:'a partir de R$ 160',tm:'1 h',s:'arcond'}
+];
+$('#svGrid').innerHTML=SV.map(s=>`<article class="sv" data-rv>${s.img?`<div class="ph"><img src="img/${s.img}.webp" width="600" height="450" loading="lazy" decoding="async" alt="${s.alt}"><span class="tag-foto">foto ilustrativa</span></div>`:`<div class="ph ic"><svg aria-hidden="true"><use href="#i-neve"/></svg></div>`}<div class="tx"><h3>${s.t}</h3><p>${s.d}</p><div class="px"><span>${s.tm}</span><b>${s.px}</b></div><button type="button" data-sv="${s.s}" aria-label="Pedir orçamento: ${s.t}">Pedir orçamento</button></div></article>`).join('');
+$('#svGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b)levarParaForm(b.dataset.sv,[])});
+
+/* ===== acompanhar OS ===== */
+const OS={'GL-2481':{carro:'Hatch prata · placa ABC1D23 (exemplo)',serv:'Freios dianteiros',prev:'hoje, 16h',
+  etapas:[['Carro recebido','08:12','Checklist de entrada com fotos do painel e da lataria.'],['Diagnóstico','09:05','Pastilhas no fim e discos abaixo da espessura mínima.'],['Orçamento enviado','09:40','3 itens, por escrito, válido por 10 dias.'],['Aprovado por você','10:02','Aprovação registrada pelo WhatsApp.'],['Em serviço','10:30','Troca de pastilhas, discos dianteiros e fluido de freio.'],['Teste de rodagem','','Teste de frenagem na rua e conferência final.'],['Pronto para retirar','','Peças trocadas separadas para você ver.']],
+  atual:4,itens:[['Pastilhas dianteiras',220],['Discos dianteiros (par)',380],['Fluido de freio DOT 4',80]]}};
+let osAberta=null,osPasso=0,osHoras=[];
+function normCod(v){const d=v.toUpperCase().replace(/[^A-Z0-9]/g,'');const m=d.match(/^GL(\d{4})$/);return m?'GL-'+m[1]:null}
+function erroCampo(inp,msg){const e=$('#e-'+inp.id);if(msg){e.textContent=msg;e.hidden=false;inp.setAttribute('aria-invalid','true')}else{e.hidden=true;inp.removeAttribute('aria-invalid')}return!msg}
+$('#osCod').addEventListener('input',()=>{const i=$('#osCod');let d=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(d.length>2)d=d.slice(0,2)+'-'+d.slice(2);i.value=d;if(i.getAttribute('aria-invalid'))erroCampo(i,'')});
+$('#usarCod').addEventListener('click',()=>{$('#osCod').value='GL-2481';$('#fOs').requestSubmit()});
+$('#fOs').addEventListener('submit',e=>{e.preventDefault();const i=$('#osCod');const v=i.value.trim();
+  if(!v){erroCampo(i,'Digite o código da OS. Ele está no recibo de entrada.');i.focus();return}
+  const c=normCod(v);if(!c){erroCampo(i,'O código tem o formato GL-0000, com quatro números.');i.focus();return}
+  if(!OS[c]){erroCampo(i,`Não achamos a OS ${c}. Confira o código no recibo. Para testar, use GL-2481.`);i.focus();return}
+  erroCampo(i,'');osAberta=c;osPasso=OS[c].atual;osHoras=OS[c].etapas.map(x=>x[1]);pintarOs(true)});
+function pintarOs(foco){const o=OS[osAberta],fim=osPasso>=o.etapas.length-1,tot=o.itens.reduce((s,x)=>s+x[1],0);
+  const r=$('#osRes');r.innerHTML=`<div class="os" id="osBox" tabindex="-1" aria-labelledby="osT">
+   <div class="os-cab"><div><span class="mono">OS ${osAberta} · exemplo</span><h3 id="osT">${fim?'Pronto para retirar':o.etapas[osPasso][0]}</h3><p>${o.carro} · ${o.serv}</p></div><div class="prev"><small>${fim?'Retire até':'Previsão'}</small><b>${fim?'hoje, 18h':o.prev}</b></div></div>
+   <ol class="linha-t">${o.etapas.map((x,i)=>{const est=i<osPasso||(fim&&i===osPasso)?'feito':i===osPasso?'agora':'';return`<li class="${est}"${i===osPasso?' aria-current="step"':''}><span class="b">${est==='feito'?'<svg aria-hidden="true"><use href="#i-ok"/></svg>':p2(i+1)}</span><div><b>${x[0]}</b><p>${x[2]}</p></div><span class="hora">${osHoras[i]||(i>osPasso?'previsto':'')}</span></li>`}).join('')}</ol>
+   <details class="orc"><summary>Orçamento aprovado · ${brl(tot)}</summary><table><tbody>${o.itens.map(x=>`<tr><td>${x[0]}</td><td>${brl(x[1])}</td></tr>`).join('')}<tr class="tot"><td>Total (peças e mão de obra)</td><td>${brl(tot)}</td></tr></tbody></table><p>Valores de exemplo. Na versão real, o orçamento assinado fica aqui em PDF.</p></details>
+   <div class="os-acoes">${fim?`<button type="button" class="btn" data-demo="Demonstração: no site real, abriria o WhatsApp da oficina para combinar a retirada."><svg aria-hidden="true"><use href="#i-zap"/></svg>Combinar retirada</button><button type="button" class="btn lin" id="osRe">Ver de novo do começo</button>`:`<button type="button" class="btn" id="osProx"><svg aria-hidden="true"><use href="#i-seta"/></svg>Ver a próxima etapa</button>`}</div>
+   <p class="nota">Demonstração com uma OS de exemplo. No site real, o andamento vem do sistema da oficina e cada etapa também chega no seu WhatsApp.</p></div>`;
+  const b=$('#osBox');if(!reduz){b.classList.add('troca')}
+  if(foco)b.focus({preventScroll:true});
+  const px=$('#osProx');if(px)px.addEventListener('click',()=>{const a=new Date();osPasso++;osHoras[osPasso]=p2(a.getHours())+':'+p2(a.getMinutes());pintarOs(false);const n=$('#osProx')||$('#osRe');n&&n.focus({preventScroll:true});avisar(osPasso>=o.etapas.length-1?'Na versão real, você recebe: “Seu carro está pronto para retirar”.':'Etapa atualizada: '+o.etapas[osPasso][0]+'.')});
+  const re=$('#osRe');if(re)re.addEventListener('click',()=>{osPasso=o.atual;osHoras=o.etapas.map(x=>x[1]);pintarOs(false);$('#osProx').focus({preventScroll:true})});
+  if(foco){const rr=b.getBoundingClientRect();if(rr.top<70||rr.top>innerHeight*.7)irPara(b)}}
+$('#osMini').addEventListener('click',e=>{e.preventDefault();TOUR.rastreio()});
+
+/* ===== orçamento ===== */
+const SIS=[['diagnostico','Não sei, quero um diagnóstico'],['revisao','Revisão'],['motor','Motor'],['freios','Freios'],['suspensao','Suspensão'],['pneus','Pneus e alinhamento'],['eletrica','Bateria e elétrica'],['arcond','Ar-condicionado'],['escape','Escapamento']];
+$('#oSis').innerHTML=SIS.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+let sintForm=[],txtAuto='';
+function pintarSint(){$('#oSint').innerHTML=sintForm.map((s,i)=>`<span>${s}<button type="button" data-rm="${i}" aria-label="Remover sintoma: ${s}">×</button></span>`).join('');$('#oTxtOpc').textContent=sintForm.length?'(opcional)':''}
+$('#oSint').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;sintForm.splice(+b.dataset.rm,1);pintarSint();const n=$('#oSint button')||$('#oTxt');n.focus()});
+const hoje=new Date();hoje.setHours(0,0,0,0);const DIAS=[];for(let i=1;DIAS.length<6;i++){const d=new Date(hoje.getTime()+i*864e5);if(d.getDay()!==0)DIAS.push(d)}
+const DS=['dom','seg','ter','qua','qui','sex','sáb'];
+$('#oDias').innerHTML=DIAS.map((d,i)=>`<label class="rd"><input type="radio" name="dia" value="${i}"><span>${i===0?'Amanhã':DS[d.getDay()][0].toUpperCase()+DS[d.getDay()].slice(1)}<small>${p2(d.getDate())}/${p2(d.getMonth()+1)}</small></span></label>`).join('');
+$('#oDias').addEventListener('change',()=>{const d=DIAS[+$('input[name=dia]:checked').value];const sab=d.getDay()===6;$('#perTarde').disabled=sab;if(sab)$('input[name=per][value="manhã"]').checked=true;erroCampo($('#oDias'),'')});
+$('#oKm').addEventListener('input',()=>{const i=$('#oKm'),d=i.value.replace(/\D/g,'').slice(0,6);i.value=d?fmt(+d):''});
+$('#oPlaca').addEventListener('input',()=>{const i=$('#oPlaca');i.value=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,7);if(i.getAttribute('aria-invalid'))erroCampo(i,'')});
+$('#oTel').addEventListener('input',()=>{const i=$('#oTel'),d=i.value.replace(/\D/g,'').slice(0,11);let v=d;if(d.length>2)v='('+d.slice(0,2)+') '+d.slice(2);if(d.length>6)v='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);i.value=v;if(i.getAttribute('aria-invalid'))erroCampo(i,'')});
+['oNome','oCarro','oTxt'].forEach(id=>$('#'+id).addEventListener('input',()=>{const i=$('#'+id);if(i.getAttribute('aria-invalid'))erroCampo(i,'')}));
+function levarParaForm(sis,sints,extra={}){if(!$('#oConf').hidden)voltarForm();$('#oSis').value=sis;sintForm=sints.slice();pintarSint();
+  if(extra.km)$('#oKm').value=fmt(extra.km);const ta=$('#oTxt');if(extra.txt){ta.value=extra.txt;txtAuto=extra.txt}else if(txtAuto&&ta.value===txtAuto){ta.value='';txtAuto=''}
+  irPara($('#orcamento'));setTimeout(()=>{realcar($('#formCard'));const alvo=[$('#oNome'),$('#oTel'),$('#oPlaca'),$('#oCarro')].find(x=>!x.value.trim())||$('#oTxt');alvo.focus({preventScroll:true})},reduz?0:650);
+  avisar(sints.length?`${sints.length} sintoma${sints.length>1?'s':''} levado${sints.length>1?'s':''} para o pedido de orçamento.`:'Pedido de orçamento: '+SIS.find(x=>x[0]===sis)[1]+'.')}
+$('#fOr').addEventListener('submit',e=>{e.preventDefault();let pri=null;const m=(c,msg)=>{if(!erroCampo(c,msg)&&!pri)pri=c};
+  const nome=$('#oNome').value.trim();m($('#oNome'),nome.length<2?'Escreva seu nome para a gente te chamar certo.':'');
+  m($('#oTel'),$('#oTel').value.replace(/\D/g,'').length<10?'Confira o WhatsApp com DDD, por exemplo (41) 99999-0000.':'');
+  const pl=$('#oPlaca').value;m($('#oPlaca'),!/^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(pl)?'A placa tem 3 letras e 4 caracteres, como ABC1D23 ou ABC1234.':'');
+  m($('#oCarro'),$('#oCarro').value.trim().length<3?'Diga o modelo e o ano, mesmo que aproximado.':'');
+  m($('#oTxt'),!sintForm.length&&$('#oTxt').value.trim().length<8?'Conte em poucas palavras o que o carro está fazendo ou o que você quer fazer.':'');
+  const dia=$('input[name=dia]:checked');const eD=$('#e-oDias');if(!dia){eD.textContent='Escolha um dia para trazer o carro.';eD.hidden=false;if(!pri)pri=$('#oDias input')}else eD.hidden=true;
+  if(pri){pri.focus();return}
+  confirmarOr()});
+function msgOr(){const d=DIAS[+$('input[name=dia]:checked').value];const s=SIS.find(x=>x[0]===$('#oSis').value)[1];const txt=$('#oTxt').value.trim();
+  return`*Pedido de orçamento · Graxa Limpa*\n\nNome: ${$('#oNome').value.trim()}\nWhatsApp: ${$('#oTel').value}\nCarro: ${$('#oCarro').value.trim()} · placa ${$('#oPlaca').value}${$('#oKm').value?'\nKm: '+$('#oKm').value:''}\n\nPreciso de: ${s}${sintForm.length?'\nO que percebo:\n'+sintForm.map(x=>'• '+x).join('\n'):''}${txt?'\nDetalhes: '+txt:''}\n\nChegada: ${$('input[name=leva]:checked').value}\nQuando: ${DL[d.getDay()]}, ${p2(d.getDate())}/${p2(d.getMonth()+1)}, de ${$('input[name=per]:checked').value}`}
+function confirmarOr(){$('#oConfT').textContent='Pedido pronto, '+$('#oNome').value.trim().split(/\s+/)[0]+'!';const d=DIAS[+$('input[name=dia]:checked').value];
+  $('#oConfSub').textContent=`A oficina confirma o horário de ${DL[d.getDay()]}, ${p2(d.getDate())}/${p2(d.getMonth()+1)}, e manda o orçamento por escrito depois de ver o carro.`;
+  $('#oMsg').textContent=msgOr();$('#fOr').hidden=true;const c=$('#oConf');c.hidden=false;if(!reduz){c.style.animation='none';void c.offsetWidth;c.style.animation='troca .4s cubic-bezier(.2,.8,.2,1)'}c.focus({preventScroll:true});const r=$('#formCard').getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)irPara($('#formCard'))}
+function voltarForm(){$('#oConf').hidden=true;$('#fOr').hidden=false}
+$('#oEditar').addEventListener('click',()=>{voltarForm();$('#oNome').focus()});
+$('#oNovo').addEventListener('click',()=>{voltarForm();$('#fOr').reset();sintForm=[];pintarSint();$('#perTarde').disabled=false;$$('#fOr [aria-invalid]').forEach(x=>erroCampo(x,''));$('#oNome').focus()});
+
+/* barra do celular */
+const barra=$('.barra');if('IntersectionObserver' in window){const vis=new Set();const ob=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));const h=vis.size>0;barra.classList.toggle('some',h);barra.inert=h},{rootMargin:'-80px 0px -84px 0px'});ob.observe($('#formCard'));ob.observe($('.hero .acoes'));ob.observe($('#fOs'))}
+
+/* revelação */
+if('IntersectionObserver' in window&&!reduz){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});$$('[data-rv]').forEach(el=>io.observe(el))}else $$('[data-rv]').forEach(el=>el.classList.add('in'));
+
+/* ===== botões magnéticos (só com mouse) ===== */
+if(matchMedia('(pointer:fine)').matches&&!reduz)$$('.hero .btn,.top .btn,.btn.envia').forEach(b=>{b.classList.add('mag');b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.14).toFixed(1)+'px '+((e.clientY-r.top-r.height/2)*.24).toFixed(1)+'px'});b.addEventListener('pointerleave',()=>{b.style.translate=''})});
+
+/* ===== tour guiado (chamado pelo visualizador do portfólio) =====
+   cada passo fecha o que o anterior abriu, rola até o alvo e realça, mesmo se ele já estiver na tela */
+function prepTour(){fecharNav()}
+function rodarKm(alvo){const a0=kmAtual;if(reduz){pintarKm(alvo);return}const t0=performance.now();const f=t=>{const u=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-u,3);pintarKm(Math.round((a0+(alvo-a0)*e)/1000)*1000);if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const TOUR={
+  carro(){prepTour();selecionar('freios');if(!marcados.freios.size){marcados.freios.add(0);marcados.freios.add(3);selecionar('freios')}irPara($('#sintomas'));setTimeout(()=>realcar($('#painel')),reduz?0:700)},
+  km(){prepTour();irPara($('#revisao'));setTimeout(()=>{rodarKm(kmAtual===60000?40000:60000);realcar($('.rv-res'))},reduz?0:600)},
+  rastreio(){prepTour();$('#osCod').value='GL-2481';erroCampo($('#osCod'),'');osAberta='GL-2481';osPasso=OS[osAberta].atual;osHoras=OS[osAberta].etapas.map(x=>x[1]);pintarOs(false);irPara($('#acompanhar'));setTimeout(()=>{const b=$('#osProx');if(b)b.click();realcar($('#osBox'))},reduz?0:900)},
+  orcamento(){prepTour();levarParaForm('freios',['Chia ou range ao frear']);setTimeout(()=>realcar($('#formCard')),reduz?0:700)}
+};
+addEventListener('message',e=>{const d=e.data;if(d&&d.tipo==='tour'&&TOUR[d.id])TOUR[d.id]()});
+const hs=location.hash.match(/^#tour=([\w-]+)/);if(hs&&TOUR[hs[1]])setTimeout(()=>TOUR[hs[1]](),400);
+</script>
+</body>
+</html>

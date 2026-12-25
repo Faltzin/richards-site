@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arranco · academia e lutas em Goiânia · conceito Richards</title>
+<meta name="description" content="Academia em Goiânia com musculação, funcional, spinning e lutas: grade de aulas, planos e calculadora de IMC. Demonstração de Richards, marca fictícia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Richards">
+<meta property="og:title" content="Arranco · academia e lutas em Goiânia (projeto conceito)">
+<meta property="og:description" content="Musculação, funcional, spinning e lutas com grade de aulas, planos e calculadora de IMC com meta. Demonstração de Richards com marca fictícia.">
+<meta property="og:image" content="https://siterichards.com.br/demos/og/arranco.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pictograma de atleta erguendo uma barra sobre uma grande anilha laranja, com o nome Arranco">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arranco · academia e lutas em Goiânia (projeto conceito)">
+<meta name="twitter:description" content="Grade de aulas, planos com valores ilustrativos e calculadora de IMC com meta. Demonstração de Richards com marca fictícia.">
+<meta name="twitter:image" content="https://siterichards.com.br/demos/og/arranco.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23FF5B14'/%3E%3Cpath d='M13.5 42 24 12l10.5 30' fill='none' stroke='%2316181B' stroke-width='6.5'/%3E%3Cpath d='M6 29h36' stroke='%2316181B' stroke-width='3.5'/%3E%3Crect x='3.5' y='22' width='5' height='14' rx='1.5' fill='%2316181B'/%3E%3Crect x='39.5' y='22' width='5' height='14' rx='1.5' fill='%2316181B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;600;700&display=swap"></noscript>
+<script>
+/* classe js, tema salvo ou do sistema e preloader só na primeira visita da sessão */
+(function(){var h=document.documentElement;h.classList.add('js');var t=null;try{t=localStorage.getItem('arranco-tema')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';h.setAttribute('data-theme',t);
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('arranco-pre')){h.classList.add('pre-on');sessionStorage.setItem('arranco-pre','1')}}catch(e){}})();
+</script>
+<style>
+/* ===== FONTES DE RESERVA (menos salto enquanto a fonte carrega) ===== */
+@font-face{font-family:'BSD-fb';src:local('Impact'),local('Haettenschweiler');size-adjust:82%}
+@font-face{font-family:'Barlow-fb';src:local('Arial'),local('Helvetica'),local('Roboto');size-adjust:93%}
+
+/* ===== VARIÁVEIS E TEMAS ===== */
+:root{--or:#FF5B14;--or2:#FF7433;--graf:#16181B;--papel:#F3F0E8;
+--bg:#F3F0E8;--bg2:#E9E4D8;--card:#FBFAF6;--ink:#16181B;--mute:#55585E;--line:rgba(22,24,27,.14);--line-f:rgba(22,24,27,.38);--ac-t:#AC3409;--foco:#16181B;--ok:#23704A;--err:#B3261E;
+--i-bg:#16181B;--i-ink:#F3F0E8;--i-mute:#B5B8BE;--i-card:#212429;--i-line:rgba(243,240,232,.16);--i-line-f:rgba(243,240,232,.42);--i-ac:#FF7A3D;--i-foco:#FF7A3D;--i-ok:#5CC48C;--i-err:#FF8A80;
+--f1:'Big Shoulders Display','BSD-fb','Arial Narrow',sans-serif;--f2:'Barlow','Barlow-fb',system-ui,-apple-system,'Segoe UI',sans-serif;--topo:74px;--ez:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+[data-theme=dark]{--bg:#131417;--bg2:#1A1C20;--card:#1D2024;--ink:#F3F0E8;--mute:#A9ACB3;--line:rgba(243,240,232,.14);--line-f:rgba(243,240,232,.4);--ac-t:#FF7A3D;--foco:#FF7A3D;--ok:#5CC48C;--err:#FF8A80;
+--i-bg:#F3F0E8;--i-ink:#16181B;--i-mute:#4F5258;--i-card:#FFFFFF;--i-line:rgba(22,24,27,.14);--i-line-f:rgba(22,24,27,.4);--i-ac:#AC3409;--i-foco:#16181B;--i-ok:#23704A;--i-err:#B3261E;color-scheme:dark}
+.inv{--bg:var(--i-bg);--ink:var(--i-ink);--mute:var(--i-mute);--card:var(--i-card);--line:var(--i-line);--line-f:var(--i-line-f);--ac-t:var(--i-ac);--foco:var(--i-foco);--ok:var(--i-ok);--err:var(--i-err);background:var(--bg);color:var(--ink)}
+
+/* ===== BASE ===== */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--topo)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+html.menu-aberto{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f2);overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg{flex:none;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--f1);font-weight:800;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:.004em}
+h2{font-size:clamp(2.7rem,2rem + 4.6vw,5.6rem);font-weight:900;line-height:1.02;text-wrap:balance}
+h3{font-size:1.7rem}
+p{margin:0 0 1rem}
+.sec{position:relative;padding:clamp(84px,11vw,150px) 0}
+.tag{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1.2rem;font:700 .8rem/1 var(--f2);letter-spacing:.16em;text-transform:uppercase;color:var(--ac-t)}
+.tag svg{width:20px;height:20px}
+.lead{font-size:clamp(1.08rem,1.35vw,1.24rem);line-height:1.55;max-width:46ch;color:var(--mute)}
+.pular{position:absolute;left:12px;top:-90px;z-index:120;background:var(--ink);color:var(--bg);padding:.8rem 1rem;font-weight:700}
+.pular:focus{top:12px}
+
+/* ===== BOTÕES ===== */
+.btn{--b:var(--or);--c:var(--graf);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:56px;padding:0 1.5rem;border:2px solid var(--b);border-radius:2px;background:var(--b);color:var(--c);font:700 .92rem/1.15 var(--f2);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;text-align:center;transition:transform .25s var(--ez),background-color .25s,color .25s,border-color .25s,translate .45s var(--ez)}
+.btn svg{width:20px;height:20px;transition:transform .3s var(--ez)}
+.btn:hover{background:var(--or2);border-color:var(--or2)}
+.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:scale(.97)}
+.btn-borda{--b:var(--ink);--c:var(--ink);background:transparent}
+.btn-borda:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn-escuro{--b:var(--graf);--c:var(--papel)}
+.btn-escuro:hover{background:#2A2D33;border-color:#2A2D33}
+.btn-sm{min-height:44px;padding:0 1rem;font-size:.78rem}
+.btn-cheio{width:100%}
+.lnk{background:none;border:0;padding:0;min-height:44px;font:700 .9rem/1 var(--f2);letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.ic-btn{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);transition:background-color .25s,color .25s}
+.ic-btn:hover{background:var(--ink);color:var(--bg)}
+.ic-btn svg{width:20px;height:20px}
+
+/* ===== FAIXA DE PROJETO CONCEITO ===== */
+.conceito{--foco:#FF9D6E;position:relative;z-index:60;background:#0E0F11;color:#E9E5DB;font-size:.84rem;line-height:1.45;text-align:center;padding:.4rem 1rem;display:flex;gap:.2rem 1rem;justify-content:center;align-items:center;flex-wrap:wrap}
+.conceito b{color:#fff}
+.conceito a{display:inline-flex;align-items:center;min-height:44px;color:#FF9D6E;font-weight:700}
+.conceito .volta-quero{padding:0 1rem;border:1.5px solid currentColor;border-radius:999px;text-decoration:none}
+
+/* ===== BARRA DE PROGRESSO E PRELOADER ===== */
+.progresso{position:fixed;inset:0 0 auto;height:4px;z-index:90;pointer-events:none}
+.progresso i{display:block;height:100%;background:var(--or);transform:scaleX(0);transform-origin:0 50%}
+.pre{display:none}
+.pre-on .pre{position:fixed;left:50%;bottom:22px;z-index:95;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;background:var(--graf);color:var(--papel);border-radius:999px;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);pointer-events:none;animation:preEntra .35s var(--ez) both,preSai .3s .9s var(--ez) forwards}
+.pre svg{width:38px;height:38px;animation:preGira .8s var(--ez) both}
+.pre b{font:900 1.25rem/1 var(--f1);letter-spacing:.08em}
+.pre i{display:block;width:64px;height:4px;background:rgba(243,240,232,.2);overflow:hidden}
+.pre i::after{content:"";display:block;height:100%;background:var(--or);transform:scaleX(0);transform-origin:0 50%;animation:preBarra .8s .1s var(--ez) forwards}
+@keyframes preEntra{from{transform:translate(-50%,160%)}to{transform:translate(-50%,0)}}
+@keyframes preSai{to{transform:translate(-50%,160%);opacity:0;visibility:hidden}}
+@keyframes preBarra{to{transform:scaleX(1)}}
+@keyframes preGira{from{transform:rotate(-120deg) scale(.6)}}
+
+/* ===== TOPO ===== */
+.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--ink)}
+@supports (backdrop-filter:blur(8px)){.top{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
+.top .wrap{display:flex;align-items:center;gap:1.4rem;min-height:var(--topo)}
+.logo{display:flex;align-items:center;gap:.7rem;min-height:48px;text-decoration:none;color:var(--ink)}
+.logo svg{width:44px;height:44px}
+.logo b{display:block;font:900 1.75rem/.86 var(--f1);letter-spacing:.05em}
+.logo small{display:block;margin-top:4px;font:700 .6rem/1 var(--f2);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+#nav{margin-left:auto}
+#nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+#nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:700 .84rem/1 var(--f2);letter-spacing:.1em;text-transform:uppercase}
+#nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:3px;background:var(--or);transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s var(--ez)}
+#nav a:hover::after{transform:scaleX(1);transform-origin:0 50%}
+.nav-cta{display:none}
+.top-acoes{display:flex;align-items:center;gap:.6rem}
+.tema .sol{display:none}
+[data-theme=dark] .tema .sol{display:block}
+[data-theme=dark] .tema .lua{display:none}
+.menu-btn{display:none}
+.menu-btn span{display:block;width:20px;height:2.5px;margin:2.5px auto;background:currentColor;transition:transform .3s var(--ez),opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;padding:clamp(34px,5vw,70px) 0 clamp(40px,5vw,64px)}
+.hero-quadra{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;color:var(--line)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero-txt{min-width:0}
+.status{display:inline-flex;align-items:center;gap:.6rem;min-height:36px;margin:0 0 1.3rem;padding:.3rem .9rem .3rem .75rem;border:2px solid var(--ink);font:700 .78rem/1.2 var(--f2);letter-spacing:.08em;text-transform:uppercase}
+.status i{position:relative;width:10px;height:10px;border-radius:50%;background:#9AA0A6;flex:none}
+.status.aberto i{background:var(--or)}
+.status.aberto i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--or);animation:pulso 2s infinite}
+@keyframes pulso{from{transform:scale(1);opacity:.7}to{transform:scale(2.8);opacity:0}}
+.h1{margin:0 0 1.3rem;font-weight:900;line-height:.84}
+.h1 .a,.h1 .b{display:block;font-size:clamp(3.6rem,9.6vw,8.7rem);line-height:1.01;white-space:nowrap}
+.h1 .b{color:transparent;-webkit-text-stroke:max(2px,.022em) var(--ink)}
+.h1 .c{display:inline;font-size:clamp(1.45rem,2.9vw,2.5rem);font-weight:800;line-height:1.25;background:var(--or);color:var(--graf);padding:.12em .3em .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.h1 .char,.h1 .word{display:inline-block}
+.h1-vis{display:block}
+.hero-lead{margin:1.4rem 0 0;color:var(--ink);opacity:.86}
+.acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.8rem 0 0}
+.fatos{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;list-style:none;margin:1.7rem 0 0;padding:0}
+.fatos li{display:flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem}
+.fatos svg{width:22px;height:22px;color:var(--ac-t)}
+.hero-art{position:relative;width:100%;max-width:590px;justify-self:end;min-width:0}
+.art-box{position:relative;aspect-ratio:640/660}
+.anel-w,.art-box .arte{position:absolute;inset:0;width:100%;height:100%}
+.anel{display:block;width:100%;height:100%;color:var(--ink);animation:gira 70s linear infinite}
+.anel text{font:700 15.5px var(--f2);letter-spacing:5.4px;fill:currentColor}
+@keyframes gira{to{transform:rotate(1turn)}}
+.d-or{fill:var(--or)}
+.d-tras{fill:#2A2D33}
+.d-aro{fill:none;stroke:rgba(22,24,27,.3);stroke-width:5}
+.d-sombra{fill:rgba(22,24,27,.16)}
+[data-theme=dark] .d-sombra{fill:rgba(0,0,0,.5)}
+.d-anel{fill:none;stroke:rgba(22,24,27,.24);stroke-width:2}
+.d-txt{font:900 30px var(--f1);letter-spacing:9px;fill:rgba(22,24,27,.42)}
+.d-atleta{color:var(--graf)}
+.prox{position:absolute;left:-2%;bottom:7%;z-index:3;display:flex;align-items:center;gap:.85rem;width:min(300px,64%);min-height:82px;padding:.75rem 1rem .75rem .8rem;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-left:8px solid var(--or);text-decoration:none;box-shadow:0 22px 40px -24px rgba(0,0,0,.6);transition:transform .3s var(--ez)}
+.prox:hover{transform:translateY(-3px)}
+.prox svg{width:46px;height:46px;color:var(--ac-t)}
+.prox small{display:block;font:700 .68rem/1.2 var(--f2);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.prox b{display:block;font:900 1.4rem/1.02 var(--f1);text-transform:uppercase}
+.prox span span{display:block;font-size:.9rem;font-weight:600;line-height:1.3}
+.hero-eco{position:absolute;left:0;right:0;bottom:-.17em;z-index:1;font:900 clamp(7rem,27vw,25rem)/.8 var(--f1);text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--line);letter-spacing:.02em;pointer-events:none;user-select:none;padding-left:2vw}
+
+/* ===== FAIXA CORRIDA (marquee) ===== */
+.marq{position:relative;z-index:3;overflow:hidden;background:var(--or);color:var(--graf);border-block:2px solid var(--graf)}
+.marq-trilho{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq:hover .marq-trilho{animation-play-state:paused}
+.marq ul{display:flex;align-items:center;gap:1.6rem;list-style:none;margin:0;padding:.95rem 1.6rem .95rem 0}
+.marq li{display:flex;align-items:center;gap:1.6rem;font:900 clamp(1.6rem,3.1vw,2.6rem)/1 var(--f1);text-transform:uppercase;white-space:nowrap}
+.marq li svg{width:.72em;height:.72em}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ===== CLUBE / DIFERENCIAIS ===== */
+.clube-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,6vw,96px);align-items:start}
+.clube h2{max-width:9.5ch}
+.clube .lead{margin-top:1.5rem}
+.dif{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.dif li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.dif .ic{display:grid;place-items:center;width:64px;height:64px;background:var(--or);color:var(--graf);clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%)}
+.dif .ic svg{width:32px;height:32px}
+.dif h3{font-size:1.75rem;margin:.15rem 0 .45rem}
+.dif p{margin:0;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(64px,8vw,110px) 0 0;border-top:3px solid var(--ink)}
+.nums>div{padding:22px 16px 0 0;min-width:0}
+.nums>div+div{padding-left:18px;border-left:1px solid var(--line)}
+.nums b{display:block;font:900 clamp(3.4rem,7.4vw,6.6rem)/.85 var(--f1);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums b small{font-size:.42em;margin-left:.08em;color:var(--ac-t)}
+.nums span{display:block;margin-top:.7rem;font:700 .78rem/1.3 var(--f2);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ilustr{margin:1rem 0 0;font-size:.85rem;color:var(--mute)}
+
+/* ===== MODALIDADES (seção horizontal) ===== */
+.mods{position:relative}
+.mods-vp{position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(76px,9vw,120px) 0 clamp(60px,7vw,96px)}
+.pin-on .mods-vp{height:100vh;padding:calc(var(--topo) + 18px) 0 34px;overflow:hidden}
+.mods-trilho{position:relative;display:flex;align-items:stretch;gap:22px;padding:6px max(24px,calc((100vw - 1240px) / 2)) 26px;scroll-padding-inline:max(24px,calc((100vw - 1240px) / 2));overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--or) transparent}
+.pin-on .mods-trilho{width:max-content;overflow:visible;scroll-snap-type:none}
+.mods-intro{flex:0 0 min(430px,84vw);display:flex;flex-direction:column;justify-content:center;padding-right:18px;scroll-snap-align:start}
+.mods-intro .lead{margin-top:1.4rem}
+.mods-dica{display:inline-flex;align-items:center;gap:.6rem;margin:.8rem 0 0;font:700 .8rem/1 var(--f2);letter-spacing:.14em;text-transform:uppercase;color:var(--ac-t)}
+.mods-dica svg{width:20px;height:20px}
+.d-cel{display:none}
+.mod{--c-bg:var(--or);--c-ink:var(--graf);--c-pg:var(--graf);position:relative;flex:0 0 min(370px,80vw);min-height:min(540px,74vh);display:flex;flex-direction:column;padding:24px 26px 26px;background:var(--c-bg);color:var(--c-ink);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);scroll-snap-align:start;transition:transform .5s var(--ez)}
+.m-pa{--c-bg:var(--i-ink);--c-ink:var(--i-bg);--c-pg:var(--or)}
+.m-gr{--c-bg:#2A2D33;--c-ink:#F3F0E8;--c-pg:#FF7A3D}
+.mod-n{align-self:flex-start;font:700 .72rem/1 var(--f2);letter-spacing:.16em;text-transform:uppercase;padding:.45rem .6rem;border:1.5px solid currentColor}
+.mod-pg{width:58%;aspect-ratio:1;height:auto;margin:10px 0 18px auto;color:var(--c-pg)}
+.mod h3{font-size:clamp(2.3rem,3.2vw,2.9rem);font-weight:900}
+.mod p{margin:.7rem 0 1.1rem;font-size:1rem;line-height:1.5}
+.mod-pe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1.5px solid currentColor}
+.int{display:inline-flex;align-items:flex-end;gap:4px;height:22px}
+.int i{width:7px;background:currentColor;opacity:.25}
+.int i:nth-child(1){height:9px}.int i:nth-child(2){height:15px}.int i:nth-child(3){height:22px}
+.int i.on{opacity:1}
+.mod-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;border:2px solid currentColor;background:transparent;color:inherit;font:700 .76rem/1 var(--f2);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color .25s,color .25s}
+.mod-btn:hover{background:var(--c-ink);color:var(--c-bg)}
+.tilt::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.34),transparent 58%);opacity:0;transition:opacity .35s;mix-blend-mode:soft-light}
+.tilt.tilting::after{opacity:1}
+.tilt.tilting{transition:none}
+.mods-prog{position:absolute;left:max(24px,calc((100vw - 1240px) / 2));right:max(24px,calc((100vw - 1240px) / 2));bottom:22px;height:3px;background:var(--line);display:none}
+.mods-prog i{display:block;height:100%;background:var(--or);transform:scaleX(0);transform-origin:0 50%}
+.pin-on .mods-prog{display:block}
+
+/* ===== GRADE DE AULAS ===== */
+.aulas-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:20px 60px;align-items:end;margin-bottom:42px}
+.aulas-cab .lead{margin:0}
+.dias{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:4px;border:2px solid var(--ink);isolation:isolate}
+.dias button{position:relative;z-index:1;min-width:0;min-height:66px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:color .3s}
+.dias b{font:900 1.5rem/1 var(--f1);text-transform:uppercase}
+.dias small{min-height:.7rem;font:700 .64rem/1 var(--f2);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dias button[aria-selected="true"],.dias button[aria-selected="true"] small{color:var(--graf)}
+.dias-ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;background:var(--or);transition:transform .45s var(--ez)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 1rem 0 .8rem;border:2px solid var(--line-f);border-radius:999px;background:transparent;font:700 .8rem/1 var(--f2);letter-spacing:.08em;text-transform:uppercase;transition:background-color .25s,color .25s,border-color .25s}
+.chip svg{width:22px;height:22px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#painel-aulas{min-height:420px}
+.aulas-cont{margin:18px 0 0;font-weight:600;color:var(--mute)}
+.lista-aulas{list-style:none;margin:12px 0 0;padding:0;border-top:3px solid var(--ink)}
+.aula{position:relative;display:grid;grid-template-columns:104px 54px minmax(0,1fr) 96px auto;gap:18px;align-items:center;padding:16px 10px 16px 14px;border-bottom:1px solid var(--line);animation:linhaEntra .5s var(--ez) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes linhaEntra{from{opacity:0;transform:translateY(14px)}}
+.aula::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--or);transform:scaleY(0);transition:transform .3s var(--ez)}
+.aula:hover::before{transform:scaleY(1)}
+.aula.passou .a-h,.aula.passou h3{color:var(--mute)}
+.aula.passou .a-pg{opacity:.45}
+.a-h{margin:0;font:900 2.4rem/1 var(--f1);font-variant-numeric:tabular-nums}
+.a-h small{display:block;margin-top:4px;font:600 .8rem/1.2 var(--f2);color:var(--mute)}
+.a-pg{width:52px;height:52px;color:var(--ac-t)}
+.a-i{min-width:0}
+.a-mod{margin:0 0 .3rem;font:700 .72rem/1 var(--f2);letter-spacing:.16em;text-transform:uppercase;color:var(--ac-t)}
+.a-i h3{font-size:1.55rem}
+.a-i p:last-child{margin:.35rem 0 0;color:var(--mute);font-size:.95rem}
+.a-st{justify-self:start;font:700 .7rem/1 var(--f2);letter-spacing:.14em;text-transform:uppercase;padding:.45rem .6rem;background:var(--ink);color:var(--bg)}
+.a-st.agora{background:var(--or);color:var(--graf)}
+.a-st.fim{background:transparent;color:var(--mute);border:1.5px solid var(--line-f);padding:.35rem .5rem}
+.a-st.vazio{visibility:hidden}
+.aulas-vazio{margin:24px 0 0;padding:22px;border:2px dashed var(--line-f);font-weight:600}
+
+/* ===== PLANOS ===== */
+.planos{background:var(--bg2)}
+.planos-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:56px}
+.ciclo{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border:2px solid var(--ink);isolation:isolate}
+.ciclo button{position:relative;z-index:1;min-width:150px;min-height:56px;border:0;background:transparent;font:700 .92rem/1.1 var(--f2);letter-spacing:.08em;text-transform:uppercase;transition:color .3s}
+.ciclo small{display:block;margin-top:3px;font-weight:600;font-size:.7rem;letter-spacing:.04em;text-transform:none;opacity:.85}
+.ciclo button[aria-pressed="true"]{color:var(--bg)}
+.ciclo-ind{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--ink);transition:transform .5s cubic-bezier(.5,1.5,.45,1)}
+.ciclo.anual .ciclo-ind{transform:translateX(100%)}
+.planos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.plano{position:relative;display:flex;flex-direction:column;min-width:0;padding:30px 28px 28px;background:var(--card);border:2px solid var(--ink)}
+.plano::before{content:"";position:absolute;right:-2px;top:-2px;width:26px;height:26px;background:var(--bg2);clip-path:polygon(0 0,100% 0,100% 100%)}
+.plano.forte{--card:var(--i-bg);--ink:var(--i-ink);--mute:var(--i-mute);--line:var(--i-line);--foco:var(--i-foco);--ac-t:var(--i-ac);color:var(--ink);background:var(--card);transform:translateY(-18px);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.selo{position:absolute;top:-16px;left:26px;padding:.45rem .7rem;background:var(--or);color:var(--graf);font:700 .72rem/1 var(--f2);letter-spacing:.14em;text-transform:uppercase}
+.plano h3{font-size:2.3rem;font-weight:900}
+.p-desc{margin:.5rem 0 0;color:var(--mute)}
+.preco{display:flex;align-items:flex-start;gap:.3rem;margin:20px 0 6px;line-height:.8}
+.preco .rs{margin-top:.55rem;font:800 1.5rem/1 var(--f1)}
+.preco .num{display:inline-block;min-width:2.1ch;font:900 clamp(4.6rem,7vw,6.3rem)/.8 var(--f1);font-variant-numeric:tabular-nums}
+.preco .mes{align-self:flex-end;margin-bottom:.35rem;font:700 .9rem/1 var(--f2);color:var(--mute)}
+.num.pula{animation:pula .55s var(--ez)}
+@keyframes pula{35%{transform:translateY(-9px)}}
+.p-nota{min-height:3.1em;margin:.5rem 0 1rem;font-size:.92rem;line-height:1.45;color:var(--mute)}
+.p-lista{list-style:none;margin:0 0 26px;padding:16px 0 0;border-top:1.5px solid var(--line);display:grid;gap:.6rem}
+.p-lista li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:.6rem;font-size:.98rem;line-height:1.4}
+.p-lista svg{width:22px;height:22px;color:var(--ac-t)}
+.plano .btn{margin-top:auto}
+.planos-nota{margin:34px 0 0;font-size:.92rem;color:var(--mute);max-width:70ch}
+
+/* ===== IMC E META (assinatura) ===== */
+.imc-cab{max-width:760px}
+.imc-cab .lead{margin-top:1.4rem}
+.imc-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px;margin-top:46px}
+.imc-card{position:relative;min-width:0;padding:clamp(22px,3vw,36px);background:var(--card);border:1px solid var(--line)}
+.imc-card h3{font-size:1.6rem;margin-bottom:20px}
+.campo{margin:0 0 18px;padding:0;border:0;min-width:0}
+.campo label,.campo legend{display:block;margin-bottom:.5rem;padding:0;font:700 .78rem/1.2 var(--f2);letter-spacing:.12em;text-transform:uppercase}
+.opc{font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--mute)}
+.inp{position:relative}
+.inp input{width:100%;min-height:58px;padding:.35rem 3.4rem .35rem .9rem;border:2px solid var(--line-f);border-radius:0;background:transparent;font:800 1.7rem/1 var(--f1);letter-spacing:.02em;transition:border-color .2s}
+.inp input:hover{border-color:var(--ink)}
+.inp input:focus{border-color:var(--or)}
+.inp input::placeholder{color:var(--mute);opacity:.6}
+.inp input[aria-invalid="true"]{border-color:var(--err)}
+.un{position:absolute;right:.95rem;top:50%;transform:translateY(-50%);font:700 .9rem/1 var(--f2);color:var(--mute);pointer-events:none}
+.erro{margin:.45rem 0 0;font-size:.92rem;font-weight:600;line-height:1.4;color:var(--err)}
+.dica{margin:.5rem 0 0;font-size:.88rem;line-height:1.4;color:var(--mute)}
+.ritmos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ritmos label{position:relative;display:block;min-height:70px;margin:0;padding:.65rem .7rem;border:2px solid var(--line-f);font:600 .82rem/1.25 var(--f2);letter-spacing:0;text-transform:none;cursor:pointer;transition:border-color .2s,background-color .2s}
+.ritmos input,.pers input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ritmos b{display:block;margin-bottom:.2rem;font:900 1.45rem/1 var(--f1)}
+.ritmos label:hover{border-color:var(--ink)}
+.ritmos label:has(input:checked){border-color:var(--or);background:rgba(255,91,20,.14)}
+.ritmos label:has(input:focus-visible),.pers label:has(input:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
+.imc-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:8px}
+.imc-res{display:flex;flex-direction:column}
+.gauge{display:block;width:100%;max-width:380px;height:auto;margin:-4px auto 0}
+.g-seg{fill:none;stroke-width:24}
+.g-s1{stroke:#8FA3B5}.g-s2{stroke:#3F9C6D}.g-s3{stroke:#F2A33A}.g-s4{stroke:#FF5B14}.g-s5{stroke:#C2340C}
+.g-rot text{font:700 13px var(--f2);fill:currentColor;opacity:.8}
+.g-agulha{fill:currentColor;transform-box:view-box;transform-origin:170px 170px;transform:rotate(-90deg);transition:transform 1.1s cubic-bezier(.34,1.45,.64,1)}
+.g-hub{fill:currentColor}
+.g-hub2{fill:var(--card)}
+.imc-num{display:flex;align-items:baseline;justify-content:center;gap:.4rem;margin:6px 0 0;font:900 clamp(4.2rem,7vw,6rem)/.85 var(--f1);font-variant-numeric:tabular-nums}
+.imc-num small{font:700 1rem/1 var(--f2);color:var(--mute)}
+.imc-num .vazio{color:var(--mute)}
+.imc-cat{display:flex;align-items:center;justify-content:center;gap:.55rem;margin:14px 0 0;font:800 1.5rem/1.1 var(--f1);text-transform:uppercase;text-align:center}
+.imc-cat::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--line-f);flex:none}
+.imc-cat.s1::before{background:#8FA3B5}.imc-cat.s2::before{background:#3F9C6D}.imc-cat.s3::before{background:#F2A33A}.imc-cat.s4::before{background:#FF5B14}.imc-cat.s5::before{background:#C2340C}
+.imc-txt{margin:.9rem auto 0;max-width:44ch;text-align:center;color:var(--mute)}
+.imc-faixa{margin:.6rem auto 0;max-width:44ch;text-align:center;font-weight:700;min-height:1.6em}
+.graf{margin-top:22px}
+.graf-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
+.graf-cab h3{margin:0}
+.graf-txt{margin:0;max-width:60ch;font-weight:600;min-height:3.2em}
+.graf-svg{display:block;width:100%;height:auto;margin:16px 0 8px;overflow:visible}
+.g-grade{stroke:currentColor;stroke-opacity:.14;stroke-width:1}
+.g-ey,.g-ex{fill:currentColor;fill-opacity:.78;font:600 12.5px var(--f2)}
+.g-ey{text-anchor:end}.g-ex{text-anchor:middle}
+.g-faixa{fill:#3F9C6D;fill-opacity:.2}
+.g-faixa-t{fill:currentColor;fill-opacity:.8;font:700 11px var(--f2);letter-spacing:.1em;text-transform:uppercase}
+.g-linha{fill:none;stroke:var(--or);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.desenha .g-linha{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.05,.25,1)}
+.g-pt{fill:var(--or);opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center}
+.desenha .g-pt{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.34,1.6,.64,1)}
+.g-ini{fill:currentColor}
+.g-fim{opacity:0}
+.desenha .g-fim{opacity:1;transition:opacity .45s 1.45s}
+.g-fim circle{fill:var(--or)}
+.g-fim .g-fim-c{fill:var(--card)}
+.g-rot2{fill:currentColor;font:800 15px var(--f1);letter-spacing:.04em;text-transform:uppercase}
+.g-msg{fill:currentColor;fill-opacity:.72;font:600 15px var(--f2);text-anchor:middle}
+.graf-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;padding-top:18px;border-top:1px solid var(--line)}
+.aviso{display:flex;gap:.7rem;align-items:flex-start;margin:0;max-width:72ch;font-size:.95rem;line-height:1.5;color:var(--mute)}
+.aviso b{color:var(--ink)}
+.aviso svg{width:24px;height:24px;margin-top:1px;color:var(--ac-t)}
+
+/* ===== DEPOIMENTOS ===== */
+.dep-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.aviso-dep{display:inline-flex;align-items:center;gap:.5rem;margin:0;padding:.55rem .85rem;border:2px solid var(--ink);font:700 .8rem/1.3 var(--f2);letter-spacing:.06em;text-transform:uppercase}
+.car{position:relative;overflow:hidden;margin-top:44px;outline-offset:6px}
+.car-trilho{display:flex;align-items:stretch;gap:22px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.car-trilho.arrastando{cursor:grabbing}
+.dep{position:relative;display:flex;flex-direction:column;flex:0 0 min(540px,86%);margin:0;padding:clamp(24px,3vw,38px);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--or)}
+.dep-aspas{position:absolute;right:22px;top:20px;width:52px;height:52px;color:var(--or);opacity:.9}
+.dep-res{align-self:flex-start;margin:0 0 18px;padding:.4rem .65rem;background:var(--ink);color:var(--bg);font:900 1.35rem/1 var(--f1);text-transform:uppercase}
+.dep blockquote{margin:0 0 22px;font-size:clamp(1.1rem,1.6vw,1.32rem);line-height:1.5;font-weight:600}
+.dep blockquote p{margin:0}
+.dep figcaption{display:flex;align-items:center;gap:14px;margin-top:auto}
+.av{display:grid;place-items:center;width:52px;height:52px;flex:none;background:var(--or);color:var(--graf);font:900 1.3rem/1 var(--f1);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.dep figcaption b{display:block;font:800 1.25rem/1 var(--f1);text-transform:uppercase}
+.dep figcaption small{display:block;margin-top:4px;color:var(--mute);font-size:.9rem}
+.car-ctr{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+.car-ctr #carAnt svg{transform:rotate(180deg)}
+.car-ctr .ic-btn:disabled{opacity:.35;cursor:default}
+.car-ctr .ic-btn:disabled:hover{background:transparent;color:var(--ink)}
+#carPos{margin:0;min-width:4.5em;text-align:center;font:800 1.2rem/1 var(--f1);letter-spacing:.06em}
+.car-dica{margin:0 0 0 auto;font-size:.88rem;color:var(--mute)}
+
+/* ===== DÚVIDAS (accordion) ===== */
+.duv-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(34px,6vw,96px);align-items:start}
+.duv-cab .lead{margin:1.4rem 0 1.8rem}
+.faq{border-top:3px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item h3{font-size:inherit;line-height:inherit}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:76px;padding:16px 0;border:0;background:none;text-align:left;font:800 clamp(1.3rem,2vw,1.6rem)/1.1 var(--f1);text-transform:uppercase}
+.faq-q:hover{color:var(--ac-t)}
+.mais{position:relative;flex:none;width:38px;height:38px;border:2px solid currentColor;border-radius:50%}
+.mais::before,.mais::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;margin:-1.25px 0 0 -7px;background:currentColor;transition:transform .35s var(--ez)}
+.mais::after{transform:rotate(90deg)}
+.faq-q[aria-expanded="true"] .mais::after{transform:rotate(0)}
+.faq-r p{max-width:64ch;margin:0 0 24px;color:var(--mute)}
+.faq-r:not([hidden]) p{animation:abre .45s var(--ez)}
+@keyframes abre{from{opacity:0;transform:translateY(-8px)}}
+
+/* ===== CHAMADA FINAL ===== */
+.cta{--foco:#16181B;position:relative;overflow:hidden;background:var(--or);color:var(--graf);padding:clamp(84px,11vw,150px) 0}
+.cta-pgs{display:flex;gap:clamp(8px,2vw,24px);margin-bottom:36px}
+.cta-pgs svg{width:clamp(42px,6vw,74px);height:clamp(42px,6vw,74px);animation:salta 3.6s var(--ez) infinite}
+.cta-pgs svg:nth-child(2){animation-delay:.15s}.cta-pgs svg:nth-child(3){animation-delay:.3s}.cta-pgs svg:nth-child(4){animation-delay:.45s}.cta-pgs svg:nth-child(5){animation-delay:.6s}.cta-pgs svg:nth-child(6){animation-delay:.75s}
+@keyframes salta{0%,20%,100%{transform:none}8%{transform:translateY(-14px) rotate(-6deg)}}
+.cta h2{max-width:12ch;font-size:clamp(3rem,1.6rem + 6.6vw,7.6rem)}
+.cta p{max-width:50ch;margin:1.5rem 0 2.1rem;font-size:clamp(1.1rem,1.5vw,1.3rem);font-weight:600}
+.cta .acoes{margin:0}
+.cta .btn-borda{--b:var(--graf);--c:var(--graf)}
+.cta .btn-borda:hover{background:var(--graf);color:var(--papel)}
+.cta-eco{position:absolute;right:-4%;bottom:-12%;width:min(46vw,560px);height:auto;color:rgba(22,24,27,.12);pointer-events:none}
+
+/* ===== RODAPÉ ===== */
+.rod{--foco:#FF7A3D;background:#0E0F11;color:#E9E5DB;padding:76px 0 30px}
+.rod-grid{display:grid;grid-template-columns:1.25fr .95fr .95fr 1.35fr;gap:40px}
+.rod-grid>*{min-width:0}
+.rod .logo{color:#F3F0E8}
+.rod .logo small{color:#A9ACB3}
+.rod-txt{margin:18px 0 0;color:#BFC2C8;max-width:34ch}
+.rod h2{margin:4px 0 16px;font:800 1.35rem/1 var(--f1);letter-spacing:.04em;color:#fff}
+.rod dl{margin:0;display:grid;grid-template-columns:auto auto;gap:.5rem 1.2rem;justify-content:start}
+.rod dt{color:#BFC2C8}
+.rod dd{margin:0;font-weight:700;color:#F3F0E8}
+.rod-mini{margin:12px 0 0;font-size:.85rem;color:#9EA2A9}
+.rod ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rod ul a{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:#F3F0E8;text-decoration:none;font-weight:600}
+.rod ul a:hover{color:#FF9D6E}
+.rod ul svg{width:20px;height:20px;color:#FF7A3D}
+.redes{display:flex;gap:10px;margin-top:22px}
+.redes a{display:grid;place-items:center;width:48px;height:48px;border:1.5px solid #3A3D44;border-radius:50%;color:#F3F0E8;transition:background-color .25s,color .25s,border-color .25s}
+.redes a:hover{background:var(--or);border-color:var(--or);color:var(--graf)}
+.redes svg{width:21px;height:21px}
+.mapa{margin:0}
+.mapa svg{display:block;width:100%;height:auto;border:1.5px solid #2C2F35}
+.mapa figcaption{margin-top:8px;font-size:.82rem;color:#9EA2A9}
+.pin-pulso{transform-box:fill-box;transform-origin:center;animation:pinP 2.4s infinite}
+@keyframes pinP{from{transform:scale(.6);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.rod-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;margin-top:54px;padding-top:22px;border-top:1px solid #2C2F35;font-size:.86rem;color:#9EA2A9}
+.rod-base p{margin:0}
+
+/* ===== WHATSAPP FLUTUANTE E AVISO ===== */
+.zap{position:fixed;right:20px;bottom:20px;z-index:45;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--graf);color:var(--papel);border:2px solid var(--or);box-shadow:0 16px 34px -12px rgba(0,0,0,.5);transition:transform .3s var(--ez)}
+.zap::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--or);animation:zapP 2.8s infinite;pointer-events:none}
+@keyframes zapP{from{transform:scale(.88);opacity:.9}to{transform:scale(1.3);opacity:0}}
+.zap svg{width:28px;height:28px}
+.zap:hover{transform:translateY(-3px)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:110;width:max-content;max-width:min(92vw,560px);padding:.9rem 1.15rem;background:var(--ink);color:var(--bg);border-left:6px solid var(--or);font-weight:600;font-size:.95rem;line-height:1.45;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .3s,transform .35s var(--ez)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== MODAL DA AULA EXPERIMENTAL ===== */
+.dlg{width:min(580px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 90px -20px rgba(0,0,0,.65);overflow:auto;overscroll-behavior:contain}
+.dlg::backdrop{background:rgba(14,15,17,.74)}
+.dlg[open]{animation:dlgIn .45s var(--ez)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(26px) scale(.98)}}
+.dlg-in{position:relative;padding:clamp(26px,4vw,40px)}
+.dlg-faixa{position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--or) 0 46px,transparent 46px 58px)}
+.dlg-x{position:absolute;right:14px;top:20px}
+.dlg-t{max-width:13ch;margin:6px 0 10px;font-size:clamp(2.2rem,5vw,3.1rem);font-weight:900}
+.dlg-sub{color:var(--mute);margin-bottom:18px}
+.dlg-ctx{display:inline-flex;margin:0 0 18px;padding:.5rem .75rem;background:var(--or);color:var(--graf);font-weight:700;font-size:.92rem}
+.txt{width:100%;min-height:54px;padding:.5rem .85rem;border:2px solid var(--line-f);border-radius:0;background:var(--card);font-size:1.08rem;font-weight:600;transition:border-color .2s}
+.txt:hover{border-color:var(--ink)}
+.txt:focus{border-color:var(--or)}
+.txt[aria-invalid="true"]{border-color:var(--err)}
+.campo.ok .txt{border-color:var(--ok)}
+.campo.ok label::after{content:"";display:inline-block;width:.38em;height:.75em;margin:0 0 .12em .6em;border:solid var(--ok);border-width:0 3px 3px 0;transform:rotate(45deg);vertical-align:middle}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pers{display:flex;gap:8px}
+.pers label{position:relative;flex:1;margin:0;cursor:pointer}
+.pers span{display:grid;place-items:center;min-height:50px;border:2px solid var(--line-f);font:700 .85rem/1 var(--f2);letter-spacing:.06em;text-transform:uppercase;transition:background-color .2s,color .2s,border-color .2s}
+.pers input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dlg-nota{margin:12px 0 0;text-align:center;font-size:.86rem;color:var(--mute)}
+.exp-ok{text-align:left}
+.exp-ok .dlg-t{max-width:none;padding-right:44px}
+.exp-ok.entra .ok-arte svg{animation:okPula .9s cubic-bezier(.34,1.6,.64,1) both}
+.exp-ok.entra .ok-onda{animation:okOnda 1s var(--ez) both}
+.exp-ok.entra .dlg-t,.exp-ok.entra p,.exp-ok.entra .ok-acoes{animation:abre .5s .25s var(--ez) both}
+.ok-arte{position:relative;display:grid;place-items:center;width:110px;height:110px;margin:8px 0 10px;background:var(--or);color:var(--graf);border-radius:50%}
+.ok-arte svg{width:72px;height:72px}
+.ok-onda{position:absolute;inset:0;border-radius:50%;border:3px solid var(--or)}
+@keyframes okPula{from{transform:translateY(30px) scale(.4);opacity:0}}
+@keyframes okOnda{from{transform:scale(.8);opacity:1}to{transform:scale(1.9);opacity:0}}
+.ok-resumo{font:800 1.35rem/1.15 var(--f1);text-transform:uppercase}
+.ok-demo{color:var(--mute);font-size:.95rem}
+.ok-msg{padding:.9rem 1rem;background:var(--card);border-left:5px solid var(--or);font-weight:600;font-size:.98rem}
+.ok-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+
+/* ===== REALCE, REVELAÇÃO E TROCA DE TEMA ===== */
+.realce{position:relative}
+.realce::after{content:"";position:absolute;inset:-10px;border:3px solid var(--or);pointer-events:none;z-index:5;animation:realce 2.4s var(--ez) forwards}
+@keyframes realce{0%{opacity:0;transform:scale(1.03)}15%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0}}
+.anim [data-rv]{transform:translateY(26px);transition:transform .9s var(--ez)}
+.anim [data-rv].in{transform:none}
+[data-split] .word{display:inline-block}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:revela .75s cubic-bezier(.6,.1,.2,1)}
+@keyframes revela{from{clip-path:circle(0 at var(--vx,90%) var(--vy,40px))}to{clip-path:circle(150vmax at var(--vx,90%) var(--vy,40px))}}
+
+/* ===== TEXTURAS: piso de borracha, papel e pó de giz (SVG dentro do CSS, sem arquivo extra) ===== */
+:root{--borracha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .42 0 0 0 0 .14 0 0 0 40 -28.4'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .72 0 0 0 0 .76 0 0 0 -40 13.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23b)' opacity='.55'/%3E%3Crect width='160' height='160' filter='url(%23a)' opacity='.8'/%3E%3C/svg%3E");--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .09 0 0 0 0 .1 0 0 0 .45 -.17'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");--giz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 44 -30.8'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23c)' opacity='.45'/%3E%3C/svg%3E")}
+.planos{background-image:var(--grao)}
+.mods,.imc,.rod{background-image:var(--borracha);background-size:160px}
+.cta{background-image:var(--giz)}
+/* cartões das modalidades: retícula de impressão no canto */
+.mod{background-image:linear-gradient(140deg,var(--c-bg) 46%,transparent 94%),radial-gradient(circle,color-mix(in srgb,var(--c-ink) 24%,transparent) 1.2px,transparent 1.7px);background-size:auto,9px 9px}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width:1100px){#nav ul{gap:1.1rem}#nav a{font-size:.78rem;letter-spacing:.08em}}
+@media (max-width:980px){
+ .menu-btn{display:grid}
+ .top .btn-top{display:none}
+ #nav{position:fixed;left:0;right:0;bottom:0;top:110px;z-index:49;margin:0;padding:22px 24px 40px;background:var(--bg);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .3s,transform .4s var(--ez),visibility 0s .4s}
+ #nav.aberto{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .4s var(--ez)}
+ #nav ul{flex-direction:column;gap:0}
+ #nav li{border-bottom:1px solid var(--line)}
+ #nav a{width:100%;min-height:70px;font:900 2.5rem/1 var(--f1);letter-spacing:.02em}
+ #nav a::after{display:none}
+ #nav.aberto li{animation:navLi .55s var(--ez) both}
+ #nav.aberto li:nth-child(2){animation-delay:.05s}#nav.aberto li:nth-child(3){animation-delay:.1s}#nav.aberto li:nth-child(4){animation-delay:.15s}#nav.aberto li:nth-child(5){animation-delay:.2s}
+ .nav-cta{display:flex;width:100%;margin-top:26px}
+ .hero-grid{grid-template-columns:1fr}
+ .h1 .a,.h1 .b{font-size:clamp(3.6rem,17vw,7.4rem)}
+ .hero-art{justify-self:center;max-width:470px;margin-top:10px}
+ .prox{left:0;bottom:2%}
+ .clube-grid,.aulas-cab,.duv-grid{grid-template-columns:1fr}
+ .imc-grid{grid-template-columns:1fr}
+ .planos-grid{grid-template-columns:1fr;max-width:560px}
+ .plano.forte{transform:none;order:-1;margin-top:14px}
+ .rod-grid{grid-template-columns:1fr 1fr}
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nums>div:nth-child(3){padding-left:0;border-left:0}
+ .nums>div:nth-child(n+3){margin-top:26px;border-top:1px solid var(--line)}
+ .d-pc{display:none}.d-cel{display:inline}
+}
+@keyframes navLi{from{opacity:0;transform:translateY(18px)}}
+@media (max-width:720px){
+ .aula{grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"h i st" "b b b";gap:8px 14px;padding:16px 8px 18px 12px}
+ .a-h{grid-area:h;font-size:2rem}.a-i{grid-area:i}.a-st{grid-area:st;align-self:start}.aula .btn{grid-area:b;width:100%}
+ .a-pg{display:none}
+ .dias b{font-size:1.2rem}
+ .dias small{font-size:.56rem;letter-spacing:.06em}
+ .car-dica{margin-left:0;width:100%}
+}
+@media (max-width:600px){
+ .wrap{width:calc(100% - 32px)}
+ .conceito{font-size:.78rem}
+ .top .wrap{gap:.8rem}
+ .logo b{font-size:1.5rem}.logo small{display:none}.logo svg{width:40px;height:40px}
+ .acoes .btn{width:100%}
+ .rod-grid{grid-template-columns:1fr 1fr;gap:30px 18px}
+ .rod-grid>div:first-child,.rod-grid .mapa{grid-column:1/-1}
+ .duas{grid-template-columns:1fr}
+ .ritmos{gap:6px}
+ .ritmos label{min-height:64px;padding:.55rem .5rem;font-size:.74rem}
+ .ritmos b{font-size:1.2rem}
+ .toast{bottom:96px}
+ .ciclo button{min-width:0}
+ .planos-cab .ciclo{width:100%}
+ .hero-txt{position:relative;z-index:1}
+ .hero-art{position:static;max-width:none;margin:0}
+ .art-box{position:absolute;top:30px;right:-70px;width:clamp(160px,50vw,210px);z-index:0;pointer-events:none}
+ .anel-w,.art-box .ly-atleta{display:none}
+ .prox{position:relative;left:auto;bottom:auto;width:100%;margin-top:22px}
+}
+/* ===== CELULAR MAIS ENXUTO (mesmo conteúdo, menos rolagem) ===== */
+@media (max-width:600px){
+ .sec,.cta{padding:62px 0}
+ .mods-vp{padding:60px 0 46px}
+ .dif li{grid-template-columns:52px minmax(0,1fr);gap:16px;padding:18px 0}
+ .dif .ic{width:52px;height:52px}.dif .ic svg{width:27px;height:27px}
+ .nums{margin-top:44px}
+ .nums b{font-size:clamp(2.5rem,12.5vw,3.4rem)}
+ .aulas-cab{margin-bottom:24px}
+ .chips{margin-top:14px}
+ #painel-aulas{min-height:0}
+ .aula{grid-template-columns:60px minmax(0,1fr) auto;grid-template-areas:"h i b" "h i st";gap:6px 12px;padding:14px 2px 14px 10px;align-items:start}
+ .a-h{font-size:1.7rem}
+ .a-i h3{font-size:1.3rem}
+ .a-i p:last-child{font-size:.88rem}
+ .aula .btn{width:auto;padding:0 .85rem}
+ .a-st{justify-self:end}
+ .a-txt{display:none}
+ .planos-cab{margin-bottom:34px}
+ .planos-grid{gap:18px}
+ .plano{padding:26px 20px 22px}
+ .preco{margin-top:14px}
+ .p-nota{min-height:0}
+ .p-lista{gap:.45rem;margin-bottom:20px;padding-top:12px}
+ .imc-grid{margin-top:28px}
+ .imc-form{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+ .imc-form>*{grid-column:1/-1}
+ .imc-form>div.campo:nth-of-type(1),.imc-form>div.campo:nth-of-type(2){grid-column:auto}
+ .inp input{padding-right:2.6rem;font-size:1.5rem}
+ .un{right:.7rem}
+ .rod{padding:54px 0 26px}
+ .rod-base{margin-top:34px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+ .marq-trilho,.anel,.cta-pgs svg,.zap::before,.status.aberto i::after,.pin-pulso{animation:none!important}
+ .pre{display:none!important}
+}
+</style>
+<!-- No site real, completar com: streetAddress, postalCode, telephone, geo, sameAs, url absoluta e avaliações reais (se houver). -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":["HealthClub","ExerciseGym"],"@id":"#negocio","name":"Arranco","alternateName":"Arranco Clube de Treino","description":"Academia em Goiânia com musculação, funcional, spinning, lutas, mobilidade e ritmos, avaliação física na matrícula e professor no salão das 5h às 23h. Marca fictícia de um projeto conceito de Richards.","image":{"@id":"#logo"},"logo":{"@id":"#logo"},"address":{"@type":"PostalAddress","addressLocality":"Goiânia","addressRegion":"GO","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday"],"opens":"05:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"https://schema.org/Saturday","opens":"07:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"https://schema.org/Sunday","opens":"08:00","closes":"13:00"}],"priceRange":"R$ 89 a R$ 169 por mês (valores ilustrativos)","currenciesAccepted":"BRL","hasOfferCatalog":{"@type":"OfferCatalog","name":"Planos da Arranco (valores ilustrativos)","itemListElement":[
+{"@type":"Offer","name":"Plano Musculação, mensal","price":"109","priceCurrency":"BRL","itemOffered":{"@type":"Service","name":"Plano Musculação","description":"Salão de musculação liberado em todo o horário, avaliação física na matrícula e treino revisado a cada 90 dias."}},
+{"@type":"Offer","name":"Plano Musculação, anual","price":"89","priceCurrency":"BRL","description":"Valor por mês no plano anual.","itemOffered":{"@type":"Service","name":"Plano Musculação"}},
+{"@type":"Offer","name":"Plano Livre, mensal","price":"169","priceCurrency":"BRL","itemOffered":{"@type":"Service","name":"Plano Livre","description":"Musculação e todas as aulas coletivas: funcional, spinning, lutas, mobilidade e ritmos."}},
+{"@type":"Offer","name":"Plano Livre, anual","price":"139","priceCurrency":"BRL","description":"Valor por mês no plano anual.","itemOffered":{"@type":"Service","name":"Plano Livre"}},
+{"@type":"Offer","name":"Plano Lutas, mensal","price":"139","priceCurrency":"BRL","itemOffered":{"@type":"Service","name":"Plano Lutas","description":"Muay thai e boxe em todos os horários, com musculação liberada."}},
+{"@type":"Offer","name":"Plano Lutas, anual","price":"115","priceCurrency":"BRL","description":"Valor por mês no plano anual.","itemOffered":{"@type":"Service","name":"Plano Lutas"}}]}},
+{"@type":"ImageObject","@id":"#logo","contentUrl":"og/arranco.jpg","width":1200,"height":630,"caption":"Arranco, academia em Goiânia (marca fictícia)"},
+{"@type":"WebSite","@id":"#site","name":"Arranco","inLanguage":"pt-BR","publisher":{"@id":"#negocio"}},
+{"@type":"WebPage","@id":"#pagina","name":"Arranco · academia e lutas em Goiânia · conceito Richards","description":"Academia em Goiânia com musculação, funcional, spinning e lutas: grade de aulas, planos e calculadora de IMC. Demonstração de Richards, marca fictícia.","inLanguage":"pt-BR","isPartOf":{"@id":"#site"},"about":{"@id":"#negocio"},"primaryImageOfPage":{"@id":"#logo"},"breadcrumb":{"@id":"#trilha"}},
+{"@type":"BreadcrumbList","@id":"#trilha","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfólio Richards","item":"../index.html"},{"@type":"ListItem","position":2,"name":"Arranco"}]},
+{"@type":"FAQPage","@id":"#faq","mainEntity":[
+{"@type":"Question","name":"Preciso de exame médico para começar?","acceptedAnswer":{"@type":"Answer","text":"Na matrícula, você responde a um questionário de saúde. Se alguma resposta indicar risco, pedimos a liberação do seu médico antes do primeiro treino. Na dúvida, converse com ele antes de começar."}},
+{"@type":"Question","name":"Nunca treinei. Vou ficar perdido?","acceptedAnswer":{"@type":"Answer","text":"Não. A primeira semana é acompanhada de perto: o professor apresenta os aparelhos, ajusta as cargas com você e anota tudo no seu treino. Depois disso, ele continua no salão para tirar dúvidas."}},
+{"@type":"Question","name":"Como funciona a aula experimental?","acceptedAnswer":{"@type":"Answer","text":"Você escolhe a modalidade e o período, chega 15 minutos antes e treina com acompanhamento. A aula não tem custo e não obriga a fechar plano."}},
+{"@type":"Question","name":"Posso pausar o plano?","acceptedAnswer":{"@type":"Answer","text":"Pode. No plano anual, dá para pausar por até 60 dias no ano, em caso de viagem ou de saúde. No mensal, é só não renovar."}},
+{"@type":"Question","name":"Preciso reservar vaga nas aulas coletivas?","acceptedAnswer":{"@type":"Answer","text":"Spinning e lutas têm vagas limitadas pelo número de bikes e de sacos, então a reserva abre 24 horas antes. As outras aulas são de entrada livre."}},
+{"@type":"Question","name":"Tem vestiário com armário?","acceptedAnswer":{"@type":"Answer","text":"Tem vestiário feminino e masculino, com chuveiro e armário de uso diário. É só trazer um cadeado."}}]}
+]}
+</script>
+</head>
+<body>
+<div class="conceito" role="note"><span><b>Projeto conceito de Richards.</b> Arranco é uma marca fictícia: este site não está publicado e nada do que você fizer aqui é enviado.</span><a class="volta" href="../index.html#trabalhos">Voltar ao portfólio</a><a class="volta volta-quero" href="../index.html?demo=arranco#contato">Quero um site assim</a></div>
+<script>if(window.self!==window.top||location.protocol==='blob:')document.querySelectorAll('.volta').forEach(a=>a.remove());</script>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="progresso" aria-hidden="true"><i></i></div>
+<div class="pre" aria-hidden="true"><svg><use href="#logo-m"/></svg><b>ARRANCO</b><i></i></div>
+
+<!-- ===== ÍCONES E PICTOGRAMAS (sprite SVG) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="logo-m" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="#FF5B14"/><path d="M13.5 42 24 12l10.5 30" fill="none" stroke="#16181B" stroke-width="6.5"/><path d="M6 29h36" stroke="#16181B" stroke-width="3.5"/><rect x="3.5" y="22" width="5" height="14" rx="1.5" fill="#16181B"/><rect x="39.5" y="22" width="5" height="14" rx="1.5" fill="#16181B"/></symbol>
+ <symbol id="p-musc" viewBox="0 0 100 100"><g fill="currentColor"><rect x="5" y="8" width="8" height="24" rx="2"/><rect x="87" y="8" width="8" height="24" rx="2"/><rect x="13" y="13" width="4" height="14" rx="1"/><rect x="83" y="13" width="4" height="14" rx="1"/><circle cx="50" cy="31" r="7"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20h66" stroke-width="4"/><path d="M27 20l23 27 23-27M50 46v19M50 65l-15 9 3 18M50 65l15 9-3 18" stroke-width="8"/></g></symbol>
+ <symbol id="p-func" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="37" cy="19" r="7"/><circle cx="72" cy="53" r="10"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M39 30l3 30M40 35l26 5M42 60l-9 32M42 60l12 32" stroke-width="8"/><path d="M64 47c0-10 16-10 16 0" stroke-width="4.5"/></g></symbol>
+ <symbol id="p-spin" viewBox="0 0 100 100"><circle cx="30" cy="21" r="7" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="75" r="11" stroke-width="5"/><path d="M29 75h25M54 75l-3-24M45 51h13M29 75l-6 18M54 75l14 18M14 93h70M33 64l-4-16M26 47h11" stroke-width="5"/><path d="M56 47L38 32M38 33l-5 14M56 47L44 58l6 16M56 47l6 14-7 17" stroke-width="7.5"/></g></symbol>
+ <symbol id="p-luta" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="49" cy="19" r="7"/><circle cx="80" cy="32" r="7.5"/><circle cx="31" cy="29" r="6.5"/></g><path d="M50 30v30M50 36l23-3M49 38l-12 8-4-12M50 60L38 76l-8 16M50 60l12 15 6 17" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="p-mob" viewBox="0 0 100 100"><circle cx="50" cy="19" r="7" fill="currentColor"/><path d="M50 30v28M17 38h66M50 58L26 91M50 58l21 8 2 25" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="p-ritmo" viewBox="0 0 100 100"><circle cx="53" cy="16" r="7" fill="currentColor"/><path d="M51 27l-5 29M50 31l12-8 10-13M50 33l-14 8-11-6M46 56l14 13 16 2M46 56l-5 18 3 18" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="p-corre" viewBox="0 0 100 100"><circle cx="61" cy="15" r="7" fill="currentColor"/><path d="M57 26L47 52M56 30l12 10 10-7M56 30l-13 6-8-7M47 52l15 11-4 20M47 52l-11 14-15-2" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-zap" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c-.4 0-.9.5-.9 1.4 0 2.6 3.1 5.8 6 5.8.9 0 1.4-.6 1.4-1l-.1-.6-1.7-.8-.9.9c-1.2-.5-2.4-1.7-2.9-2.9l.9-.9-.8-1.8z" fill="currentColor"/></symbol>
+ <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+ <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-anilha" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm0 6.3a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z" fill="currentColor"/></symbol>
+ <symbol id="i-pessoas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.3"/><path d="M3 19.5c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3M16 5a3.2 3.2 0 0 1 0 6.2M18 14.4c1.6.7 2.6 2.4 3 5"/></g></symbol>
+ <symbol id="i-ficha" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 14h7M8.5 18h4"/></g></symbol>
+ <symbol id="i-rel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+ <symbol id="i-nivel" viewBox="0 0 24 24"><path d="M5 19v-4M12 19V10M19 19V5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+ <symbol id="i-aspas" viewBox="0 0 24 24"><path d="M3.5 18.5v-5.6c0-4.2 2.3-7 6.2-8.2l.8 1.9c-2.3 1-3.3 2.7-3.4 4.8h2.7v7.1zm9.8 0v-5.6c0-4.2 2.3-7 6.2-8.2l.8 1.9c-2.3 1-3.3 2.7-3.4 4.8h2.7v7.1z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ===== TOPO ===== -->
+<header class="top" id="topo">
+ <div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Arranco, clube de treino: início"><svg aria-hidden="true"><use href="#logo-m"/></svg><span><b>ARRANCO</b><small>clube de treino</small></span></a>
+  <nav id="nav" aria-label="Principal" data-lenis-prevent>
+   <ul>
+    <li><a href="#modalidades">Modalidades</a></li>
+    <li><a href="#aulas">Aulas</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#imc">IMC e meta</a></li>
+    <li><a href="#duvidas">Dúvidas</a></li>
+   </ul>
+   <button type="button" class="btn nav-cta" data-exp>Quero uma aula experimental</button>
+  </nav>
+  <div class="top-acoes">
+   <button type="button" class="ic-btn tema" id="tema" aria-pressed="false" aria-label="Tema escuro"><svg class="lua" aria-hidden="true"><use href="#i-lua"/></svg><svg class="sol" aria-hidden="true"><use href="#i-sol"/></svg></button>
+   <button type="button" class="btn btn-sm btn-top mag" data-exp>Quero uma aula grátis</button>
+   <button type="button" class="ic-btn menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+ </div>
+</header>
+
+<main id="conteudo">
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio" aria-labelledby="t-hero">
+ <svg class="hero-quadra" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="1080" cy="410" r="470"/><path d="M0 700h1440M720 0v820"/><circle cx="1080" cy="410" r="96"/></g></svg>
+ <div class="wrap hero-grid">
+  <div class="hero-txt">
+   <p class="status"><i aria-hidden="true"></i><span>Seg a sex, das 5h às 23h</span></p>
+   <h1 class="h1" id="t-hero" data-txt="Mais força e fôlego, com professor do seu lado."><span class="a">Mais força</span> <span class="b">e fôlego</span><span class="sr">,</span> <span class="c">com professor do seu lado.</span></h1>
+   <p class="lead hero-lead">Você começa com avaliação física, sai com um treino montado para o seu objetivo e nunca treina sozinho: tem professor no salão das 5h às 23h.</p>
+   <div class="acoes">
+    <button type="button" class="btn mag" data-exp>Quero uma aula experimental<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+    <a class="btn btn-borda mag" href="#imc">Quero calcular meu IMC</a>
+   </div>
+   <ul class="fatos">
+    <li><svg aria-hidden="true"><use href="#i-ficha"/></svg>Avaliação física na matrícula</li>
+    <li><svg aria-hidden="true"><use href="#i-pessoas"/></svg>Professor no salão o dia todo</li>
+    <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Plano mensal sem fidelidade</li>
+   </ul>
+  </div>
+  <div class="hero-art">
+   <div class="art-box">
+   <div class="anel-w" aria-hidden="true"><svg class="anel" viewBox="0 0 640 660"><defs><path id="anelP" d="M320,330 m-292,0 a292,292 0 1,1 584,0 a292,292 0 1,1 -584,0"/></defs><text><textPath href="#anelP">ARRANCO · CLUBE DE TREINO · GOIÂNIA · MUSCULAÇÃO · FUNCIONAL · SPINNING · LUTAS · MOBILIDADE · RITMOS · DAS 5H ÀS 23H ·</textPath></text></svg></div>
+   <svg class="arte" viewBox="0 0 640 660" role="img" aria-label="Pictograma de um atleta erguendo uma barra acima da cabeça, sobre uma grande anilha laranja">
+    <defs><radialGradient id="anBrilho" cx=".32" cy=".26" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient></defs><ellipse cx="338" cy="626" rx="236" ry="16" class="d-sombra"/><g class="ly-disco"><circle cx="376" cy="350" r="250" class="d-tras"/><circle cx="320" cy="330" r="262" class="d-or"/><circle cx="320" cy="330" r="262" fill="url(#anBrilho)"/><circle cx="320" cy="330" r="255" class="d-aro"/><circle cx="320" cy="330" r="240" class="d-anel"/><circle cx="320" cy="330" r="150" class="d-anel"/><text x="320" y="562" text-anchor="middle" class="d-txt">20 KG</text></g>
+    <g class="ly-atleta"><g class="ly-m"><use href="#p-musc" x="135" y="140" width="370" height="370" class="d-atleta"/></g></g>
+   </svg>
+   </div>
+   <a class="prox" href="#aulas" id="prox"><svg aria-hidden="true"><use id="proxPg" href="#p-spin"/></svg><span><small>Próxima aula</small><b id="proxQ">Grade da semana</b><span id="proxN">Veja os horários de hoje</span></span></a>
+  </div>
+ </div>
+ <div class="hero-eco" aria-hidden="true">Arranco</div>
+</section>
+
+<!-- ===== FAIXA CORRIDA ===== -->
+<div class="marq" role="region" aria-label="O que tem na Arranco">
+ <div class="marq-trilho">
+  <ul><li>Musculação<svg aria-hidden="true"><use href="#i-anilha"/></svg></li><li>Funcional<svg aria-hidden="true"><use href="#i-anilha"/></svg></li><li>Spinning<svg aria-hidden="true"><use href="#i-anilha"/></svg></li><li>Muay thai<svg aria-hidden="true"><use href="#i-anilha"/></svg></li><li>Boxe<svg aria-hidden="true"><use href="#i-anilha"/></svg></li><li>Mobilidade<svg aria-hidden="true"><use href="#i-anilha"/></svg></li><li>Ritmos<svg aria-hidden="true"><use href="#i-anilha"/></svg></li><li>Professor no salão<svg aria-hidden="true"><use href="#i-anilha"/></svg></li></ul>
+  <ul aria-hidden="true"><li>Musculação<svg><use href="#i-anilha"/></svg></li><li>Funcional<svg><use href="#i-anilha"/></svg></li><li>Spinning<svg><use href="#i-anilha"/></svg></li><li>Muay thai<svg><use href="#i-anilha"/></svg></li><li>Boxe<svg><use href="#i-anilha"/></svg></li><li>Mobilidade<svg><use href="#i-anilha"/></svg></li><li>Ritmos<svg><use href="#i-anilha"/></svg></li><li>Professor no salão<svg><use href="#i-anilha"/></svg></li></ul>
+ </div>
+</div>
+
+<!-- ===== CLUBE / DIFERENCIAIS ===== -->
+<section class="sec clube" id="clube" aria-labelledby="t-clube">
+ <div class="wrap">
+  <div class="clube-grid">
+   <div data-rv>
+    <p class="tag"><svg aria-hidden="true"><use href="#i-seta"/></svg>Por que a Arranco</p>
+    <h2 id="t-clube" data-split>Aqui ninguém treina perdido.</h2>
+    <p class="lead">Você chega, passa pela avaliação e sai com um plano. Depois, tem sempre alguém de olho na sua execução, do aquecimento ao último exercício.</p>
+   </div>
+   <ul class="dif">
+    <li data-rv><span class="ic" aria-hidden="true"><svg><use href="#i-pessoas"/></svg></span><div><h3>Professor no salão o dia todo</h3><p>Das 5h às 23h, tem professor circulando para corrigir a postura, ajustar a carga e tirar dúvida na hora.</p></div></li>
+    <li data-rv><span class="ic" aria-hidden="true"><svg><use href="#i-ficha"/></svg></span><div><h3>Treino montado na avaliação</h3><p>Medidas, histórico e objetivo viram um treino com começo, meio e progressão. A cada 90 dias, você refaz a avaliação.</p></div></li>
+    <li data-rv><span class="ic" aria-hidden="true"><svg><use href="#i-rel"/></svg></span><div><h3>Horário que cabe na rotina</h3><p>Abre às 5h nos dias úteis: dá para treinar antes do trabalho ou depois da faculdade, sem correria.</p></div></li>
+    <li data-rv><span class="ic" aria-hidden="true"><svg><use href="#i-nivel"/></svg></span><div><h3>Todo nível, zero pose</h3><p>Tem gente no primeiro dia e gente batendo recorde. Aqui, quem olha para a sua execução é o professor.</p></div></li>
+   </ul>
+  </div>
+  <div class="nums" data-rv>
+   <div><b data-conta="6">6</b><span>modalidades no mesmo clube</span></div>
+   <div><b data-conta="54">54</b><span>aulas coletivas por semana</span></div>
+   <div><b><span data-conta="18" style="display:inline;margin:0;font:inherit;letter-spacing:0;color:inherit">18</span><small>h</small></b><span>abertos por dia, de segunda a sexta</span></div>
+   <div><b><span data-conta="1400" style="display:inline;margin:0;font:inherit;letter-spacing:0;color:inherit">1.400</span><small>m²</small></b><span>de salão e salas de aula</span></div>
+  </div>
+  <p class="ilustr">Números ilustrativos.</p>
+ </div>
+</section>
+
+<!-- ===== MODALIDADES (seção horizontal fixada) ===== -->
+<section class="mods inv" id="modalidades" aria-labelledby="t-mod">
+ <div class="mods-vp">
+  <div class="mods-trilho">
+   <div class="mods-intro">
+    <p class="tag"><svg aria-hidden="true"><use href="#i-seta"/></svg>Modalidades</p>
+    <h2 id="t-mod" data-split>Escolha por onde começar.</h2>
+    <p class="lead">Seis modalidades no mesmo clube. No plano Livre, você faz todas na mesma semana, sem pagar nada a mais.</p>
+    <p class="mods-dica"><span class="d-pc">Role a página para ver todas</span><span class="d-cel">Deslize para o lado</span><svg aria-hidden="true"><use href="#i-seta"/></svg></p>
+   </div>
+   <article class="mod tilt" aria-labelledby="m-musc"><span class="mod-n">Livre o dia todo</span><svg class="mod-pg" aria-hidden="true"><use href="#p-musc"/></svg><h3 id="m-musc">Musculação</h3><p>Máquinas, pesos livres e área de levantamento. Treino individual, com professor sempre por perto.</p><div class="mod-pe"><span class="int" role="img" aria-label="Intensidade: você escolhe a carga"><i class="on"></i><i class="on"></i><i></i></span><a class="mod-btn" href="#planos">Quero ver os planos</a></div></article>
+   <article class="mod m-pa tilt" aria-labelledby="m-func"><span class="mod-n">45 minutos</span><svg class="mod-pg" aria-hidden="true"><use href="#p-func"/></svg><h3 id="m-func">Funcional</h3><p>Circuitos com kettlebell, corda e o peso do corpo. A força que aparece na escada e na mochila.</p><div class="mod-pe"><span class="int" role="img" aria-label="Intensidade média"><i class="on"></i><i class="on"></i><i></i></span><button type="button" class="mod-btn" data-ver="func">Quero ver os horários</button></div></article>
+   <article class="mod m-gr tilt" aria-labelledby="m-spin"><span class="mod-n">Bike indoor</span><svg class="mod-pg" aria-hidden="true"><use href="#p-spin"/></svg><h3 id="m-spin">Spinning</h3><p>Música alta, luz baixa e muito fôlego. Em 45 minutos, você esquece o dia que teve.</p><div class="mod-pe"><span class="int" role="img" aria-label="Intensidade alta"><i class="on"></i><i class="on"></i><i class="on"></i></span><button type="button" class="mod-btn" data-ver="spin">Quero ver os horários</button></div></article>
+   <article class="mod tilt" aria-labelledby="m-luta"><span class="mod-n">Muay thai e boxe</span><svg class="mod-pg" aria-hidden="true"><use href="#p-luta"/></svg><h3 id="m-luta">Lutas</h3><p>Técnica desde a primeira aula e condicionamento de verdade. Luvas emprestadas para quem está começando.</p><div class="mod-pe"><span class="int" role="img" aria-label="Intensidade alta"><i class="on"></i><i class="on"></i><i class="on"></i></span><button type="button" class="mod-btn" data-ver="luta">Quero ver os horários</button></div></article>
+   <article class="mod m-pa tilt" aria-labelledby="m-mob"><span class="mod-n">Alongamento e yoga</span><svg class="mod-pg" aria-hidden="true"><use href="#p-mob"/></svg><h3 id="m-mob">Mobilidade</h3><p>Alongamento, yoga e respiração para soltar o corpo e treinar melhor o resto da semana.</p><div class="mod-pe"><span class="int" role="img" aria-label="Intensidade leve"><i class="on"></i><i></i><i></i></span><button type="button" class="mod-btn" data-ver="mob">Quero ver os horários</button></div></article>
+   <article class="mod m-gr tilt" aria-labelledby="m-ritmo"><span class="mod-n">Dança</span><svg class="mod-pg" aria-hidden="true"><use href="#p-ritmo"/></svg><h3 id="m-ritmo">Ritmos</h3><p>Coreografias simples e turma animada. Você sua a camisa sem nem perceber.</p><div class="mod-pe"><span class="int" role="img" aria-label="Intensidade média"><i class="on"></i><i class="on"></i><i></i></span><button type="button" class="mod-btn" data-ver="ritmo">Quero ver os horários</button></div></article>
+  </div>
+  <div class="mods-prog" aria-hidden="true"><i></i></div>
+ </div>
+</section>
+
+<!-- ===== GRADE DE AULAS ===== -->
+<section class="sec aulas" id="aulas" aria-labelledby="t-aulas">
+ <div class="wrap">
+  <div class="aulas-cab" data-rv>
+   <div><p class="tag"><svg aria-hidden="true"><use href="#i-seta"/></svg>Grade de aulas</p><h2 id="t-aulas" data-split>Escolha o dia e garanta a aula.</h2></div>
+   <p class="lead">Filtre pelo dia e pela modalidade. A musculação é livre: o salão fica aberto o dia todo, com professor. Horários de exemplo.</p>
+  </div>
+  <div class="dias" role="tablist" aria-label="Dia da semana">
+   <span class="dias-ind" aria-hidden="true"></span>
+   <button type="button" role="tab" id="tab-1" data-d="1" aria-controls="painel-aulas" aria-selected="true" tabindex="0"><b>Seg</b><small></small></button>
+   <button type="button" role="tab" id="tab-2" data-d="2" aria-controls="painel-aulas" aria-selected="false" tabindex="-1"><b>Ter</b><small></small></button>
+   <button type="button" role="tab" id="tab-3" data-d="3" aria-controls="painel-aulas" aria-selected="false" tabindex="-1"><b>Qua</b><small></small></button>
+   <button type="button" role="tab" id="tab-4" data-d="4" aria-controls="painel-aulas" aria-selected="false" tabindex="-1"><b>Qui</b><small></small></button>
+   <button type="button" role="tab" id="tab-5" data-d="5" aria-controls="painel-aulas" aria-selected="false" tabindex="-1"><b>Sex</b><small></small></button>
+   <button type="button" role="tab" id="tab-6" data-d="6" aria-controls="painel-aulas" aria-selected="false" tabindex="-1"><b>Sáb</b><small></small></button>
+   <button type="button" role="tab" id="tab-0" data-d="0" aria-controls="painel-aulas" aria-selected="false" tabindex="-1"><b>Dom</b><small></small></button>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrar por modalidade">
+   <button type="button" class="chip" data-m="todas" aria-pressed="true">Todas</button>
+   <button type="button" class="chip" data-m="func" aria-pressed="false"><svg aria-hidden="true"><use href="#p-func"/></svg>Funcional</button>
+   <button type="button" class="chip" data-m="spin" aria-pressed="false"><svg aria-hidden="true"><use href="#p-spin"/></svg>Spinning</button>
+   <button type="button" class="chip" data-m="luta" aria-pressed="false"><svg aria-hidden="true"><use href="#p-luta"/></svg>Lutas</button>
+   <button type="button" class="chip" data-m="mob" aria-pressed="false"><svg aria-hidden="true"><use href="#p-mob"/></svg>Mobilidade</button>
+   <button type="button" class="chip" data-m="ritmo" aria-pressed="false"><svg aria-hidden="true"><use href="#p-ritmo"/></svg>Ritmos</button>
+  </div>
+  <div id="painel-aulas" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+   <p class="aulas-cont" id="aulasCont" aria-live="polite">Grade de exemplo da semana.</p>
+   <ul class="lista-aulas" id="listaAulas"></ul>
+   <noscript><p class="aulas-vazio">Com o JavaScript ativo, a grade aparece filtrada por dia. Resumo: funcional, spinning, lutas, mobilidade e ritmos de segunda a domingo, das 6h às 20h30.</p></noscript>
+   <p class="aulas-vazio" id="aulasVazio" hidden>Nenhuma aula dessa modalidade neste dia. Tente outro dia ou escolha “Todas”.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== PLANOS ===== -->
+<section class="sec planos" id="planos" aria-labelledby="t-planos">
+ <div class="wrap">
+  <div class="planos-cab" data-rv>
+   <div><p class="tag"><svg aria-hidden="true"><use href="#i-seta"/></svg>Planos</p><h2 id="t-planos" data-split>Planos sem letra miúda.</h2></div>
+   <div class="ciclo" role="group" aria-label="Forma de cobrança"><span class="ciclo-ind" aria-hidden="true"></span><button type="button" data-c="m" aria-pressed="true">Mensal<small>sem fidelidade</small></button><button type="button" data-c="a" aria-pressed="false">Anual<small>mensalidade menor</small></button></div>
+  </div>
+  <p class="sr" id="precosAviso" aria-live="polite"></p>
+  <div class="planos-grid">
+   <article class="plano" data-rv aria-labelledby="pl-musc">
+    <h3 id="pl-musc">Musculação</h3><p class="p-desc">Para quem quer foco total no salão.</p>
+    <p class="preco"><span class="rs" aria-hidden="true">R$</span><span class="num" data-m="109" data-a="89" aria-hidden="true">109</span><span class="mes" aria-hidden="true">/mês</span><span class="sr sr-preco">R$ 109 por mês</span></p>
+    <p class="p-nota">Sem fidelidade: cancele quando quiser.</p>
+    <ul class="p-lista"><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Salão liberado em todo o horário</li><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Avaliação física na matrícula</li><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Treino revisado a cada 90 dias</li><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Professor no salão o dia todo</li></ul>
+    <button type="button" class="btn btn-borda mag" data-exp data-mod="musc" data-ctx="Plano de interesse: Musculação">Quero o plano Musculação</button>
+   </article>
+   <article class="plano forte" data-rv aria-labelledby="pl-livre">
+    <span class="selo">Mais completo</span>
+    <h3 id="pl-livre">Livre</h3><p class="p-desc">Musculação e todas as aulas coletivas.</p>
+    <p class="preco"><span class="rs" aria-hidden="true">R$</span><span class="num" data-m="169" data-a="139" aria-hidden="true">169</span><span class="mes" aria-hidden="true">/mês</span><span class="sr sr-preco">R$ 169 por mês</span></p>
+    <p class="p-nota">Sem fidelidade: cancele quando quiser.</p>
+    <ul class="p-lista"><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Tudo do plano Musculação</li><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Funcional, spinning, lutas, mobilidade e ritmos</li><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Reavaliação a cada 60 dias</li><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Traga um amigo duas vezes por mês</li></ul>
+    <button type="button" class="btn mag" data-exp data-mod="func" data-ctx="Plano de interesse: Livre">Quero o plano Livre<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+   </article>
+   <article class="plano" data-rv aria-labelledby="pl-lutas">
+    <h3 id="pl-lutas">Lutas</h3><p class="p-desc">Para quem quer técnica e condicionamento.</p>
+    <p class="preco"><span class="rs" aria-hidden="true">R$</span><span class="num" data-m="139" data-a="115" aria-hidden="true">139</span><span class="mes" aria-hidden="true">/mês</span><span class="sr sr-preco">R$ 139 por mês</span></p>
+    <p class="p-nota">Sem fidelidade: cancele quando quiser.</p>
+    <ul class="p-lista"><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Muay thai e boxe em todos os horários</li><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Musculação liberada</li><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Bandagem de presente na matrícula</li><li><svg aria-hidden="true"><use href="#i-ok"/></svg>Avaliação física na matrícula</li></ul>
+    <button type="button" class="btn btn-borda mag" data-exp data-mod="luta" data-ctx="Plano de interesse: Lutas">Quero o plano Lutas</button>
+   </article>
+  </div>
+  <p class="planos-nota">Valores ilustrativos. No anual, a mensalidade cai e fica fixa por 12 meses. No mensal, não há fidelidade.</p>
+ </div>
+</section>
+
+<!-- ===== IMC E META (interação assinatura) ===== -->
+<section class="sec imc inv" id="imc" aria-labelledby="t-imc">
+ <div class="wrap">
+  <div class="imc-cab" data-rv>
+   <p class="tag"><svg aria-hidden="true"><use href="#i-seta"/></svg>Calculadora de IMC e meta</p>
+   <h2 id="t-imc" data-split>Seu ponto de partida em números.</h2>
+   <p class="lead">Calcule o IMC, veja a faixa da OMS e descubra em quantas semanas a sua meta chega num ritmo seguro.</p>
+  </div>
+  <div class="imc-grid">
+   <form class="imc-card imc-form" id="fImc" novalidate data-rv>
+    <h3>Seus dados</h3>
+    <div class="campo"><label for="iAlt">Altura</label><div class="inp"><input id="iAlt" name="alt" inputmode="decimal" autocomplete="off" placeholder="ex.: 172" aria-describedby="e-iAlt"><span class="un" aria-hidden="true">cm</span></div><p class="erro" id="e-iAlt" hidden></p></div>
+    <div class="campo"><label for="iPeso">Peso atual</label><div class="inp"><input id="iPeso" name="peso" inputmode="decimal" autocomplete="off" placeholder="ex.: 84" aria-describedby="e-iPeso"><span class="un" aria-hidden="true">kg</span></div><p class="erro" id="e-iPeso" hidden></p></div>
+    <div class="campo"><label for="iMeta">Peso meta <span class="opc">(opcional)</span></label><div class="inp"><input id="iMeta" name="meta" inputmode="decimal" autocomplete="off" placeholder="ex.: 76" aria-describedby="e-iMeta"><span class="un" aria-hidden="true">kg</span></div><p class="erro" id="e-iMeta" hidden></p></div>
+    <fieldset class="campo"><legend>Ritmo para perder peso</legend>
+     <div class="ritmos">
+      <label><input type="radio" name="ritmo" value="0.5" checked><span><b>0,5 kg</b>por semana · leve</span></label>
+      <label><input type="radio" name="ritmo" value="0.75"><span><b>0,75 kg</b>por semana · moderado</span></label>
+      <label><input type="radio" name="ritmo" value="1"><span><b>1 kg</b>por semana · firme</span></label>
+     </div>
+     <p class="dica">Para ganhar peso, a calculadora usa um ritmo menor, de até 0,5 kg por semana.</p>
+    </fieldset>
+    <div class="imc-acoes"><button type="submit" class="btn mag">Quero ver meu resultado<svg aria-hidden="true"><use href="#i-seta"/></svg></button><button type="button" class="lnk" id="imcEx">Usar um exemplo</button></div>
+   </form>
+   <div class="imc-card imc-res" data-rv>
+    <h3>Seu IMC</h3>
+    <svg class="gauge" viewBox="0 0 340 196" aria-hidden="true">
+     <path class="g-seg g-s1" d="M40 170A130 130 0 0 1 52.4 114.6"/>
+     <path class="g-seg g-s2" d="M52.4 114.6A130 130 0 0 1 129.8 46.4"/>
+     <path class="g-seg g-s3" d="M129.8 46.4A130 130 0 0 1 210.2 46.4"/>
+     <path class="g-seg g-s4" d="M210.2 46.4A130 130 0 0 1 275.2 93.6"/>
+     <path class="g-seg g-s5" d="M275.2 93.6A130 130 0 0 1 300 170"/>
+     <g class="g-rot"><text x="32" y="104" text-anchor="end">18,5</text><text x="123" y="25" text-anchor="middle">25</text><text x="217" y="25" text-anchor="middle">30</text><text x="294" y="80">35</text><text x="40" y="192" text-anchor="middle">15</text><text x="300" y="192" text-anchor="middle">40</text></g>
+     <g class="g-agulha" id="agulha"><path d="M170 170l-5.5-3L170 64l5.5 103z"/></g>
+     <circle cx="170" cy="170" r="12" class="g-hub"/><circle cx="170" cy="170" r="4.5" class="g-hub2"/>
+    </svg>
+    <p class="imc-num"><span id="imcVal" class="vazio" aria-hidden="true">00,0</span><small>kg/m²</small></p>
+    <p class="imc-cat" id="imcCat">Preencha altura e peso</p>
+    <p class="imc-txt" id="imcTxt">O resultado aparece aqui assim que os dados estiverem completos, com a faixa de classificação da OMS.</p>
+    <p class="imc-faixa" id="imcFaixa"></p>
+    <p class="sr" id="imcSr" aria-live="polite"></p>
+   </div>
+  </div>
+  <div class="imc-card graf" data-rv>
+   <div class="graf-cab"><h3>Projeção da meta</h3><p class="graf-txt" id="grafTxt" aria-live="polite">Informe um peso meta para ver em quantas semanas ele chega.</p></div>
+   <svg class="graf-svg" id="graf" viewBox="0 0 1000 420" role="img" aria-label="Gráfico da projeção do peso por semana, ainda sem dados."></svg>
+   <div class="graf-pe">
+    <p class="aviso"><svg aria-hidden="true"><use href="#i-alerta"/></svg><span><b>Não substitui avaliação profissional.</b> É uma estimativa educativa, em linha reta, só para ter ideia de prazo. O IMC não diferencia músculo de gordura, e o ritmo ideal depende de cada pessoa.</span></p>
+    <button type="button" class="btn mag" id="imcLevar" data-exp data-mod="musc" data-ctx="Quero levar minha meta para a avaliação física">Quero levar minha meta para a avaliação</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== DEPOIMENTOS (ilustrativos) ===== -->
+<section class="sec" id="depoimentos" aria-labelledby="t-dep">
+ <div class="wrap">
+  <div class="dep-cab" data-rv>
+   <div><p class="tag"><svg aria-hidden="true"><use href="#i-seta"/></svg>Depoimentos</p><h2 id="t-dep" data-split>Quem treina aqui conta.</h2></div>
+   <p class="aviso-dep">Depoimentos ilustrativos: pessoas fictícias.</p>
+  </div>
+  <div class="car" role="region" aria-roledescription="carrossel" aria-label="Depoimentos ilustrativos de alunos" tabindex="0" data-rv>
+   <div class="car-trilho" id="carTrilho">
+    <!-- exemplo -->
+    <figure class="dep"><svg class="dep-aspas" aria-hidden="true"><use href="#i-aspas"/></svg><p class="dep-res">−6 kg em 5 meses</p><blockquote><p>Entrei sem saber nem regular o banco do supino. Na segunda semana, o professor já sabia meu nome e a minha carga.</p></blockquote><figcaption><span class="av" aria-hidden="true">RA</span><span><b>Renata Alves</b><small>Goiânia · musculação</small></span></figcaption></figure>
+    <!-- exemplo -->
+    <figure class="dep"><svg class="dep-aspas" aria-hidden="true"><use href="#i-aspas"/></svg><p class="dep-res">De 15 para 45 min de pedal</p><blockquote><p>O spinning das 6h15 virou meu café da manhã. Chego no trabalho com a cabeça leve e o dia rende mais.</p></blockquote><figcaption><span class="av" aria-hidden="true">CM</span><span><b>Caio Menezes</b><small>Aparecida de Goiânia · spinning</small></span></figcaption></figure>
+    <!-- exemplo -->
+    <figure class="dep"><svg class="dep-aspas" aria-hidden="true"><use href="#i-aspas"/></svg><p class="dep-res">Primeira graduação em 7 meses</p><blockquote><p>Comecei o muay thai pelo condicionamento e fiquei pela turma. A técnica vem desde a primeira aula, sem ninguém me jogar no ringue.</p></blockquote><figcaption><span class="av" aria-hidden="true">JL</span><span><b>Jéssica Lima</b><small>Goiânia · lutas</small></span></figcaption></figure>
+    <!-- exemplo -->
+    <figure class="dep"><svg class="dep-aspas" aria-hidden="true"><use href="#i-aspas"/></svg><p class="dep-res">Amarra o tênis em pé de novo</p><blockquote><p>Aos 61 anos, achei que academia não era para mim. Com a mobilidade, ganhei flexibilidade e confiança para entrar no salão.</p></blockquote><figcaption><span class="av" aria-hidden="true">AS</span><span><b>Ademir Souza</b><small>Trindade · mobilidade</small></span></figcaption></figure>
+    <!-- exemplo -->
+    <figure class="dep"><svg class="dep-aspas" aria-hidden="true"><use href="#i-aspas"/></svg><p class="dep-res">+12 kg no supino em 4 meses</p><blockquote><p>Treino às 22h, depois da faculdade, e o salão ainda tem professor para ajustar a execução. Isso fez toda a diferença.</p></blockquote><figcaption><span class="av" aria-hidden="true">LF</span><span><b>Lucas Ferreira</b><small>Senador Canedo · musculação</small></span></figcaption></figure>
+   </div>
+  </div>
+  <div class="car-ctr">
+   <button type="button" class="ic-btn" id="carAnt" aria-controls="carTrilho" aria-label="Depoimento anterior"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+   <p id="carPos" aria-live="polite">1 de 5</p>
+   <button type="button" class="ic-btn" id="carProx" aria-controls="carTrilho" aria-label="Próximo depoimento"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+   <p class="car-dica">Arraste, use as setas do teclado ou os botões.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== DÚVIDAS ===== -->
+<section class="sec" id="duvidas" aria-labelledby="t-duv">
+ <div class="wrap duv-grid">
+  <div class="duv-cab" data-rv>
+   <p class="tag"><svg aria-hidden="true"><use href="#i-seta"/></svg>Dúvidas</p>
+   <h2 id="t-duv" data-split>Perguntas antes do primeiro treino.</h2>
+   <p class="lead">Não achou a sua? A recepção responde pelo WhatsApp, no horário de funcionamento.</p>
+   <a href="#" class="btn btn-borda mag" data-demo="Demonstração: no site real, abriria o WhatsApp da Arranco com a mensagem: “Olá! Tenho uma dúvida antes de começar a treinar.”">Quero tirar uma dúvida</a>
+  </div>
+  <div class="faq" data-rv>
+   <div class="faq-item"><h3><button type="button" class="faq-q" id="fq1" aria-expanded="false" aria-controls="fr1"><span>Preciso de exame médico para começar?</span><i class="mais" aria-hidden="true"></i></button></h3><div class="faq-r" id="fr1" role="region" aria-labelledby="fq1" hidden><p>Na matrícula, você responde a um questionário de saúde. Se alguma resposta indicar risco, pedimos a liberação do seu médico antes do primeiro treino. Na dúvida, converse com ele antes de começar.</p></div></div>
+   <div class="faq-item"><h3><button type="button" class="faq-q" id="fq2" aria-expanded="false" aria-controls="fr2"><span>Nunca treinei. Vou ficar perdido?</span><i class="mais" aria-hidden="true"></i></button></h3><div class="faq-r" id="fr2" role="region" aria-labelledby="fq2" hidden><p>Não. A primeira semana é acompanhada de perto: o professor apresenta os aparelhos, ajusta as cargas com você e anota tudo no seu treino. Depois disso, ele continua no salão para tirar dúvidas.</p></div></div>
+   <div class="faq-item"><h3><button type="button" class="faq-q" id="fq3" aria-expanded="false" aria-controls="fr3"><span>Como funciona a aula experimental?</span><i class="mais" aria-hidden="true"></i></button></h3><div class="faq-r" id="fr3" role="region" aria-labelledby="fq3" hidden><p>Você escolhe a modalidade e o período, chega 15 minutos antes e treina com acompanhamento. A aula não tem custo e não obriga a fechar plano.</p></div></div>
+   <div class="faq-item"><h3><button type="button" class="faq-q" id="fq4" aria-expanded="false" aria-controls="fr4"><span>Posso pausar o plano?</span><i class="mais" aria-hidden="true"></i></button></h3><div class="faq-r" id="fr4" role="region" aria-labelledby="fq4" hidden><p>Pode. No plano anual, dá para pausar por até 60 dias no ano, em caso de viagem ou de saúde. No mensal, é só não renovar.</p></div></div>
+   <div class="faq-item"><h3><button type="button" class="faq-q" id="fq5" aria-expanded="false" aria-controls="fr5"><span>Preciso reservar vaga nas aulas coletivas?</span><i class="mais" aria-hidden="true"></i></button></h3><div class="faq-r" id="fr5" role="region" aria-labelledby="fq5" hidden><p>Spinning e lutas têm vagas limitadas pelo número de bikes e de sacos, então a reserva abre 24 horas antes. As outras aulas são de entrada livre.</p></div></div>
+   <div class="faq-item"><h3><button type="button" class="faq-q" id="fq6" aria-expanded="false" aria-controls="fr6"><span>Tem vestiário com armário?</span><i class="mais" aria-hidden="true"></i></button></h3><div class="faq-r" id="fr6" role="region" aria-labelledby="fq6" hidden><p>Tem vestiário feminino e masculino, com chuveiro e armário de uso diário. É só trazer um cadeado.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== CHAMADA FINAL ===== -->
+<section class="cta" id="comecar" aria-labelledby="t-cta">
+ <svg class="cta-eco" viewBox="0 0 100 100" aria-hidden="true"><use href="#p-musc"/></svg>
+ <div class="wrap">
+  <div class="cta-pgs" aria-hidden="true"><svg><use href="#p-musc"/></svg><svg><use href="#p-func"/></svg><svg><use href="#p-spin"/></svg><svg><use href="#p-luta"/></svg><svg><use href="#p-mob"/></svg><svg><use href="#p-ritmo"/></svg></div>
+  <h2 id="t-cta" data-split>Seu primeiro treino é por nossa conta.</h2>
+  <p>Agende a aula experimental, venha com roupa confortável e uma garrafinha de água. O resto a gente resolve no salão.</p>
+  <div class="acoes">
+   <button type="button" class="btn btn-escuro mag" data-exp>Quero agendar minha aula experimental<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+   <a href="#" class="btn btn-borda mag" data-demo="Demonstração: no site real, abriria o WhatsApp da Arranco com a mensagem: “Olá! Vim pelo site e quero agendar uma aula experimental.”">Quero falar no WhatsApp</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- ===== RODAPÉ ===== -->
+<footer class="rod">
+ <div class="wrap rod-grid">
+  <div>
+   <a class="logo" href="#inicio" aria-label="Arranco: voltar ao início"><svg aria-hidden="true"><use href="#logo-m"/></svg><span><b>ARRANCO</b><small>clube de treino</small></span></a>
+   <p class="rod-txt">Academia em Goiânia com musculação, funcional, spinning, lutas, mobilidade e ritmos.</p>
+   <div class="redes">
+    <a href="#" aria-label="Instagram (demonstração)" data-demo="Demonstração: no site real, abriria o Instagram da Arranco."><svg aria-hidden="true"><use href="#i-insta"/></svg></a>
+    <a href="#" aria-label="YouTube (demonstração)" data-demo="Demonstração: no site real, abriria o canal da Arranco com aulas e dicas de execução."><svg aria-hidden="true"><use href="#i-yt"/></svg></a>
+    <a href="#" aria-label="WhatsApp (demonstração)" data-demo="Demonstração: no site real, abriria o WhatsApp da Arranco com a mensagem: “Olá! Vim pelo site e quero saber mais sobre os planos.”"><svg aria-hidden="true"><use href="#i-zap"/></svg></a>
+   </div>
+  </div>
+  <div>
+   <h2>Horários</h2>
+   <dl><dt>Seg a sex</dt><dd>5h às 23h</dd><dt>Sábado</dt><dd>7h às 18h</dd><dt>Domingo</dt><dd>8h às 13h</dd></dl>
+   <p class="rod-mini">Horários de exemplo.</p>
+  </div>
+  <div>
+   <h2>Fale com a gente</h2>
+   <ul>
+    <li><a href="#" data-demo="Demonstração: no site real, abriria o WhatsApp da Arranco com a mensagem: “Olá! Vim pelo site e quero agendar uma aula experimental.”"><svg aria-hidden="true"><use href="#i-zap"/></svg>Chamar no WhatsApp</a></li>
+    <li><a href="#" data-demo="Demonstração: no site real, abriria o Instagram da Arranco."><svg aria-hidden="true"><use href="#i-insta"/></svg>Ver o Instagram</a></li>
+    <li><a href="#" data-demo="Demonstração: no site real, abriria a rota até a Arranco no aplicativo de mapas."><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a></li>
+   </ul>
+   <p class="rod-mini">Goiânia, GO</p>
+  </div>
+  <figure class="mapa">
+   <svg viewBox="0 0 360 220" role="img" aria-label="Mapa ilustrativo: a Arranco perto de uma praça e de um parque">
+    <rect width="360" height="220" fill="#16181B"/>
+    <g fill="#1F2227"><rect x="14" y="14" width="96" height="62" rx="4"/><rect x="128" y="14" width="80" height="62" rx="4"/><rect x="14" y="96" width="60" height="110" rx="4"/><rect x="92" y="186" width="116" height="24" rx="4"/><rect x="226" y="112" width="120" height="94" rx="4"/><rect x="128" y="96" width="80" height="70" rx="4"/></g>
+    <rect x="226" y="14" width="120" height="80" rx="6" fill="#1D3328"/>
+    <g fill="none" stroke="#2E5A43" stroke-width="2"><circle cx="262" cy="44" r="9"/><circle cx="296" cy="60" r="12"/><circle cx="322" cy="34" r="8"/></g>
+    <circle cx="92" cy="140" r="14" fill="#2A2D33"/>
+    <path d="M0 86h360M118 0v220M216 0v220M0 176l360-40" stroke="#2B2E35" stroke-width="12"/>
+    <path d="M0 86h360" stroke="#FF5B14" stroke-width="2" stroke-dasharray="10 9" opacity=".55"/>
+    <g font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="11" fill="#BFC2C8" letter-spacing="1"><text x="286" y="88" text-anchor="middle">PARQUE</text><text x="92" y="164" text-anchor="middle">PRAÇA</text></g>
+    <circle cx="167" cy="126" r="14" fill="#FF5B14" class="pin-pulso"/>
+    <path d="M167 140s-12-11-12-20a12 12 0 0 1 24 0c0 9-12 20-12 20z" fill="#FF5B14"/><circle cx="167" cy="120" r="4.5" fill="#16181B"/>
+    <rect x="182" y="102" width="70" height="22" rx="3" fill="#F3F0E8"/><text x="217" y="117" text-anchor="middle" font-family="Big Shoulders Display, Arial Narrow, sans-serif" font-weight="900" font-size="14" fill="#16181B" letter-spacing="1">ARRANCO</text>
+   </svg>
+   <figcaption>Mapa ilustrativo · Goiânia, GO</figcaption>
+  </figure>
+ </div>
+ <div class="wrap rod-base"><p>© 2026 Arranco · marca fictícia criada para demonstração.</p><p>Projeto conceito de Richards</p></div>
+</footer>
+
+<a href="#" class="zap" aria-label="Conversar no WhatsApp (demonstração)" data-demo="Demonstração: no site real, abriria o WhatsApp da Arranco com a mensagem: “Olá! Vim pelo site e quero agendar uma aula experimental.”"><svg aria-hidden="true"><use href="#i-zap"/></svg></a>
+
+<!-- ===== MODAL: AULA EXPERIMENTAL ===== -->
+<dialog class="dlg" id="dlgExp" aria-modal="true" aria-labelledby="dlgT" data-lenis-prevent>
+ <div class="dlg-in">
+  <span class="dlg-faixa" aria-hidden="true"></span>
+  <button type="button" class="ic-btn dlg-x" id="dlgX" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div id="expForm">
+   <h2 class="dlg-t" id="dlgT">Aula experimental sem custo</h2>
+   <p class="dlg-sub">Escolha a modalidade e o melhor período. A recepção confirma o horário com você.</p>
+   <p class="dlg-ctx" id="expCtx" hidden></p>
+   <form id="fExp" novalidate>
+    <div class="campo"><label for="eNome">Seu nome</label><input class="txt" id="eNome" name="nome" autocomplete="name" maxlength="60" aria-describedby="e-eNome"><p class="erro" id="e-eNome" hidden></p></div>
+    <div class="campo"><label for="eZap">WhatsApp com DDD</label><input class="txt" id="eZap" name="zap" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" aria-describedby="h-eZap e-eZap"><p class="dica" id="h-eZap">Digite só os números: o formato aparece sozinho.</p><p class="erro" id="e-eZap" hidden></p></div>
+    <div class="duas">
+     <div class="campo"><label for="eMod">Modalidade</label><select class="txt" id="eMod" name="mod"><option value="musc">Musculação</option><option value="func">Funcional</option><option value="spin">Spinning</option><option value="luta">Lutas</option><option value="mob">Mobilidade</option><option value="ritmo">Ritmos</option></select></div>
+     <div class="campo"><label for="eDia">Dia</label><select class="txt" id="eDia" name="dia"><option>Amanhã</option></select></div>
+    </div>
+    <fieldset class="campo"><legend>Período</legend><div class="pers"><label><input type="radio" name="per" value="manhã"><span>Manhã</span></label><label><input type="radio" name="per" value="tarde"><span>Tarde</span></label><label><input type="radio" name="per" value="noite" checked><span>Noite</span></label></div></fieldset>
+    <button type="submit" class="btn btn-cheio">Quero pré-agendar minha aula<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+    <p class="dlg-nota">Demonstração: nada é enviado.</p>
+   </form>
+  </div>
+  <div class="exp-ok" id="expOk" hidden tabindex="-1">
+   <div class="ok-arte" aria-hidden="true"><span class="ok-onda"></span><svg><use href="#p-corre"/></svg></div>
+   <h2 class="dlg-t" id="okT">Aula pré-agendada!</h2>
+   <p class="ok-resumo" id="okResumo"></p>
+   <p class="ok-demo"><b>Demonstração: nada foi enviado.</b> No site real, a recepção receberia o pedido e confirmaria o horário pelo WhatsApp, com esta mensagem pronta:</p>
+   <p class="ok-msg" id="okMsg"></p>
+   <div class="ok-acoes"><button type="button" class="btn" id="okFechar">Quero voltar ao site</button><button type="button" class="btn btn-borda" id="okOutra">Quero agendar outra</button></div>
+  </div>
+ </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script defer src="../assets/vendor/gsap-3.12.5.min.js"></script>
+<script defer src="../assets/vendor/ScrollTrigger-3.12.5.min.js"></script>
+<script defer src="../assets/vendor/lenis-1.1.13.min.js"></script>
+<script defer src="../assets/vendor/split-type-0.3.4.min.js"></script>
+<script>
+/* Roda depois das bibliotecas (defer): cada recurso isolado em try/catch. */
+document.addEventListener('DOMContentLoaded',function(){
+'use strict';
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>Array.from(c.querySelectorAll(s));
+const H=document.documentElement;
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fino=matchMedia('(hover: hover) and (pointer: fine)').matches;
+const temG=typeof window.gsap!=='undefined',temST=temG&&typeof window.ScrollTrigger!=='undefined',temL=typeof window.Lenis!=='undefined',temS=typeof window.SplitType!=='undefined';
+const ERROS=[];
+function rodar(n,f){try{f()}catch(e){ERROS.push(n+': '+(e&&e.message?e.message:e));H.setAttribute('data-erros',ERROS.join(' | '))}}
+const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2});
+const dec1=v=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const dec2=v=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const kg=v=>Math.abs(v-Math.round(v))<.05?String(Math.round(v)):dec1(v);
+if(window.self!==window.top||location.protocol==='blob:')document.querySelectorAll('.volta').forEach(a=>a.remove());
+if(temST)gsap.registerPlugin(ScrollTrigger);
+let lenis=null;
+const topo=$('.top');
+const hTopo=()=>topo?topo.getBoundingClientRect().height:0;
+function irPara(el){if(!el)return;if(lenis)lenis.scrollTo(el,{offset:-hTopo(),duration:1.1});else el.scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'})}
+function realcar(el){if(!el)return;el.classList.remove('realce');void el.offsetWidth;el.classList.add('realce');setTimeout(()=>el.classList.remove('realce'),2500)}
+
+/* ===== AVISOS (toast) E LINKS DE DEMONSTRAÇÃO ===== */
+const toast=$('#toast');let tt=0;
+function avisar(m){if(!toast)return;toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),6000)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-demo]');if(!a)return;e.preventDefault();avisar(a.dataset.demo)});
+
+/* ===== ROLAGEM SUAVE (Lenis) E ÂNCORAS ===== */
+rodar('lenis',()=>{if(!temL||reduz)return;lenis=new Lenis({lerp:.1,smoothWheel:true});
+ if(temST){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ else{const loop=t=>{lenis.raf(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-demo'))return;const id=a.getAttribute('href').slice(1);if(!id)return;const alvo=document.getElementById(id);if(!alvo)return;e.preventDefault();irPara(alvo);if(!alvo.hasAttribute('tabindex'))alvo.setAttribute('tabindex','-1');alvo.focus({preventScroll:true})});
+
+/* ===== BARRA DE PROGRESSO DE LEITURA ===== */
+rodar('progresso',()=>{const b=$('.progresso i');if(!b)return;let pend=false;
+ const pinta=()=>{pend=false;const max=document.documentElement.scrollHeight-innerHeight;b.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,scrollY/max)):0).toFixed(4)+')'};
+ const ag=()=>{if(!pend){pend=true;requestAnimationFrame(pinta)}};addEventListener('scroll',ag,{passive:true});addEventListener('resize',ag);pinta()});
+
+/* ===== TEMA CLARO/ESCURO ===== */
+rodar('tema',()=>{const bt=$('#tema');const metas=$$('meta[name="theme-color"]');
+ const pinta=t=>{H.setAttribute('data-theme',t);if(bt)bt.setAttribute('aria-pressed',String(t==='dark'));metas.forEach(m=>m.setAttribute('content',t==='dark'?'#131417':'#F3F0E8'))};
+ pinta(H.getAttribute('data-theme')==='dark'?'dark':'light');
+ if(bt)bt.addEventListener('click',()=>{const novo=H.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem('arranco-tema',novo)}catch(e){}
+  if(document.startViewTransition&&!reduz){const r=bt.getBoundingClientRect();H.style.setProperty('--vx',Math.round(r.left+r.width/2)+'px');H.style.setProperty('--vy',Math.round(r.top+r.height/2)+'px');document.startViewTransition(()=>pinta(novo))}else pinta(novo)});
+ const mq=matchMedia('(prefers-color-scheme: dark)');const muda=e=>{let s=null;try{s=localStorage.getItem('arranco-tema')}catch(x){}if(!s)pinta(e.matches?'dark':'light')};
+ if(mq.addEventListener)mq.addEventListener('change',muda);else if(mq.addListener)mq.addListener(muda)});
+
+/* ===== MENU DO CELULAR ===== */
+rodar('menu',()=>{const mb=$('.menu-btn'),nav=$('#nav');if(!mb||!nav)return;
+ const mqM=matchMedia('(max-width:980px)');const trava=()=>{nav.inert=mqM.matches&&!nav.classList.contains('aberto')};
+ const fechar=foco=>{nav.classList.remove('aberto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu');H.classList.remove('menu-aberto');trava();if(lenis)lenis.start();if(foco)mb.focus()};
+ mb.addEventListener('click',()=>{if(nav.classList.contains('aberto'))return fechar();nav.style.top=Math.max(0,topo.getBoundingClientRect().bottom)+'px';nav.classList.add('aberto');trava();mb.setAttribute('aria-expanded','true');mb.setAttribute('aria-label','Fechar menu');H.classList.add('menu-aberto');if(lenis)lenis.stop()});
+ nav.addEventListener('click',e=>{if(e.target.closest('a,button'))fechar()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('aberto'))fechar(true)});
+ addEventListener('resize',()=>{if(innerWidth>980&&nav.classList.contains('aberto'))fechar()});
+ if(mqM.addEventListener)mqM.addEventListener('change',trava);trava()});
+
+/* ===== ABERTO OU FECHADO (horário de exemplo) ===== */
+const HORAS={0:[8,13],1:[5,23],2:[5,23],3:[5,23],4:[5,23],5:[5,23],6:[7,18]};
+const DS=['dom','seg','ter','qua','qui','sex','sáb'],DL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function situacao(){const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,ab=HORAS[d];
+ if(h>=ab[0]&&h<ab[1])return{ab:true,t:'Aberto agora · fecha às '+ab[1]+'h'};
+ for(let i=0;i<8;i++){const dd=(d+i)%7,a2=HORAS[dd][0];if(i===0&&a2<=h)continue;return{ab:false,t:'Fechado agora · abre '+(i===0?'hoje':i===1?'amanhã':DL[dd])+' às '+a2+'h'}}
+ return{ab:false,t:'Fechado agora'}}
+rodar('status',()=>{const pinta=()=>{const s=situacao();$$('.status').forEach(el=>{el.classList.toggle('aberto',s.ab);const sp=el.querySelector('span');if(sp)sp.textContent=s.t})};pinta();setInterval(pinta,60000)});
+
+/* ===== GRADE DE AULAS ===== */
+const MODS={musc:'Musculação',func:'Funcional',spin:'Spinning',luta:'Lutas',mob:'Mobilidade',ritmo:'Ritmos'};
+const PROF={lia:'Lia Matos',davi:'Davi Rocha',jo:'Josué Aragão',ka:'Kátia Nunes',teo:'Téo Brandão',ana:'Ana Clara Reis',bru:'Bruna Faria'};
+/* [hora, modalidade, nome, professor, minutos, nível, dias (0=dom)] */
+const GRADE=[
+ ['06:00','func','Funcional cedo','lia',45,'Todos os níveis','12345'],
+ ['06:15','spin','Pedal da manhã','davi',45,'Todos os níveis','135'],
+ ['07:00','mob','Mobilidade e respiração','ana',40,'Iniciante','24'],
+ ['07:00','luta','Boxe técnico','ka',60,'Todos os níveis','135'],
+ ['12:15','func','Funcional express','bru',30,'Todos os níveis','12345'],
+ ['12:15','spin','Pedal 30','davi',30,'Todos os níveis','24'],
+ ['17:30','luta','Muay thai','jo',60,'Iniciante','1234'],
+ ['18:00','ritmo','Ritmos','teo',50,'Todos os níveis','135'],
+ ['18:30','spin','Pedal 45','davi',45,'Intermediário','12345'],
+ ['18:30','func','Funcional em dupla','lia',45,'Todos os níveis','24'],
+ ['19:00','luta','Boxe','ka',60,'Todos os níveis','24'],
+ ['19:30','luta','Muay thai','jo',60,'Intermediário','135'],
+ ['19:30','func','Funcional intenso','bru',45,'Avançado','1234'],
+ ['20:30','mob','Yoga para quem treina','ana',50,'Todos os níveis','135'],
+ ['20:30','ritmo','Ritmos','teo',50,'Todos os níveis','24'],
+ ['08:00','func','Aulão funcional','lia',60,'Todos os níveis','6'],
+ ['09:00','spin','Pedal longo','davi',60,'Intermediário','6'],
+ ['10:00','luta','Muay thai técnica','jo',75,'Todos os níveis','6'],
+ ['10:30','ritmo','Ritmos de sábado','teo',60,'Todos os níveis','6'],
+ ['09:00','mob','Yoga de domingo','ana',60,'Todos os níveis','0'],
+ ['10:15','func','Funcional leve','bru',45,'Iniciante','0']];
+const PG={musc:'p-musc',func:'p-func',spin:'p-spin',luta:'p-luta',mob:'p-mob',ritmo:'p-ritmo'};
+const minutos=h=>{const p=h.split(':');return(+p[0])*60+(+p[1])};
+const aulasDo=d=>GRADE.filter(a=>a[6].indexOf(String(d))>-1).sort((x,y)=>minutos(x[0])-minutos(y[0]));
+const hojeD=new Date().getDay();
+let diaSel=hojeD,modSel='todas';
+function pintarAulas(){const lista=$('#listaAulas');if(!lista)return;
+ const ag=new Date(),mAg=ag.getHours()*60+ag.getMinutes();let prox=false;
+ const todas=aulasDo(diaSel),l=todas.filter(a=>modSel==='todas'||a[1]===modSel);
+ lista.innerHTML=l.map((a,i)=>{let est='',cls='';
+  if(diaSel===hojeD){const ini=minutos(a[0]),fim=ini+a[4];if(mAg>=ini&&mAg<fim)est='Agora';else if(fim<=mAg){cls=' passou';est='Encerrada'}else if(!prox&&ini>mAg){est='Próxima';prox=true}}
+  const ctx=`Aula escolhida: ${a[2]} · ${DL[diaSel]}, ${a[0]}`;
+  return `<li class="aula${cls}" style="--i:${i}"><p class="a-h">${a[0]}<small>${a[4]} min</small></p><svg class="a-pg" aria-hidden="true"><use href="#${PG[a[1]]}"/></svg><div class="a-i"><p class="a-mod">${MODS[a[1]]}</p><h3>${a[2]}</h3><p>com ${PROF[a[3]]} · ${a[5]}</p></div>${est?`<span class="a-st${est==='Agora'?' agora':est==='Encerrada'?' fim':''}">${est}</span>`:'<span class="a-st vazio" aria-hidden="true">-</span>'}<button type="button" class="btn btn-sm btn-borda" data-exp data-mod="${a[1]}" data-ctx="${ctx}" aria-label="Quero esta aula: ${a[2]}, ${DL[diaSel]} às ${a[0]}">Quero<span class="a-txt"> esta aula</span></button></li>`}).join('');
+ $('#aulasVazio').hidden=l.length>0;
+ const nome=diaSel===hojeD?'hoje ('+DL[diaSel]+')':(diaSel===0||diaSel===6?'no ':'na ')+DL[diaSel];
+ $('#aulasCont').textContent=l.length?`${l.length} ${l.length>1?'aulas':'aula'} ${modSel==='todas'?'':'de '+MODS[modSel].toLowerCase()+' '}${nome}.`:'Nenhuma aula com esse filtro '+nome+'.';
+ if(temST)clearTimeout(pintarAulas.t),pintarAulas.t=setTimeout(()=>ScrollTrigger.refresh(),120)}
+function moverInd(){const t=$('.dias [aria-selected="true"]'),ind=$('.dias-ind');if(!t||!ind)return;ind.style.width=t.offsetWidth+'px';ind.style.transform='translateX('+t.offsetLeft+'px)'}
+function selDia(d,foco){diaSel=d;$$('.dias [role="tab"]').forEach(t=>{const on=+t.dataset.d===d;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on&&foco)t.focus()});const p=$('#painel-aulas');if(p)p.setAttribute('aria-labelledby','tab-'+d);moverInd();pintarAulas()}
+function selMod(m){modSel=m;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.m===m)));pintarAulas()}
+rodar('grade',()=>{const tabs=$$('.dias [role="tab"]');
+ tabs.forEach(t=>{const d=+t.dataset.d;const sm=t.querySelector('small');if(sm)sm.textContent=d===hojeD?'hoje':'';t.addEventListener('click',()=>selDia(d))});
+ $('.dias').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n=null;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;
+  if(n===null)return;e.preventDefault();selDia(+tabs[n].dataset.d,true)});
+ $$('.chip').forEach(c=>c.addEventListener('click',()=>selMod(c.dataset.m)));
+ $$('[data-ver]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.ver;let d=diaSel;for(let i=0;i<7;i++){const dd=(diaSel+i)%7;if(aulasDo(dd).some(a=>a[1]===m)){d=dd;break}}selMod(m);selDia(d);irPara($('#aulas'));setTimeout(()=>realcar($('#painel-aulas')),900)}));
+ selDia(hojeD);addEventListener('resize',moverInd);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moverInd)});
+
+/* próxima aula no hero */
+rodar('proxima',()=>{const ag=new Date(),d0=ag.getDay(),m0=ag.getHours()*60+ag.getMinutes();
+ for(let i=0;i<8;i++){const d=(d0+i)%7;const l=aulasDo(d).filter(a=>i>0||minutos(a[0])>m0);if(l.length){const a=l[0];
+  $('#proxQ').textContent=(i===0?'Hoje':i===1?'Amanhã':cap(DL[d]))+' · '+a[0];
+  $('#proxN').textContent=MODS[a[1]]+' com '+PROF[a[3]].split(' ')[0];
+  $('#proxPg').setAttribute('href','#'+PG[a[1]]);
+  $('#prox').addEventListener('click',()=>{selMod('todas');selDia(d)});return}}});
+
+/* ===== PLANOS: MENSAL OU ANUAL ===== */
+let anual=false;
+function animarNum(el,de,para){if(reduz||de===para){el.textContent=para;return}const t0=performance.now(),d=720;
+ const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(de+(para-de)*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function pintarPlanos(){
+ $$('.plano').forEach(p=>{const n=$('.num',p);const m=+n.dataset.m,a=+n.dataset.a,de=parseInt(n.textContent,10)||m,para=anual?a:m;
+  animarNum(n,de,para);if(!reduz){n.classList.remove('pula');void n.offsetWidth;n.classList.add('pula')}
+  $('.p-nota',p).textContent=anual?`12 × ${brl(a)} = ${brl(a*12)} no ano. Economia de ${brl((m-a)*12)} em relação ao mensal.`:'Sem fidelidade: cancele quando quiser.';
+  $('.sr-preco',p).textContent=`${brl(para)} por mês${anual?', no plano anual':''}`});
+ const c=$('.ciclo');c.classList.toggle('anual',anual);$$('.ciclo button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.c==='a')===anual)));
+ const nomes=$$('.plano').map(p=>$('h3',p).textContent+' '+brl(anual?+$('.num',p).dataset.a:+$('.num',p).dataset.m));
+ $('#precosAviso').textContent=(anual?'Plano anual: ':'Plano mensal: ')+nomes.join(', ')+' por mês. Valores ilustrativos.'}
+rodar('planos',()=>{$$('.ciclo button').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.c==='a';if(q===anual)return;anual=q;pintarPlanos()}))});
+
+/* ===== IMC E META (assinatura) ===== */
+const FAIXAS=[[18.5,'Baixo peso','s1','Abaixo da faixa considerada adequada pela OMS. Converse com um médico ou nutricionista antes de definir uma meta de peso.'],
+ [25,'Peso adequado','s2','Dentro da faixa considerada adequada pela OMS. Um ótimo momento para focar em força e condicionamento.'],
+ [30,'Sobrepeso','s3','Um pouco acima da faixa adequada. Treino regular e alimentação ajustada costumam fazer diferença.'],
+ [35,'Obesidade grau I','s4','Acima da faixa adequada. O melhor começo é com acompanhamento: avaliação física, ritmo seguro e progressão.'],
+ [40,'Obesidade grau II','s5','Acima da faixa adequada. Comece com avaliação médica e acompanhamento profissional, num ritmo seguro.'],
+ [Infinity,'Obesidade grau III','s5','Acima da faixa adequada. Comece com avaliação médica e acompanhamento profissional, num ritmo seguro.']];
+let imcAnt=0,exemploIMC=null;
+rodar('imc',()=>{
+ const f=$('#fImc'),iA=$('#iAlt'),iP=$('#iPeso'),iM=$('#iMeta'),svg=$('#graf');
+ const lerN=s=>{s=String(s).trim().replace(/\s+/g,'').replace(/(cm|kg|m)$/i,'').replace(',','.');return /^\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN};
+ const R={iAlt:s=>{if(!s.trim())return{e:'Informe sua altura em centímetros.'};let v=lerN(s);if(isNaN(v))return{e:'Use só números, como 172.'};if(v>=1&&v<=2.5)v=Math.round(v*100);if(v<120||v>220)return{e:'Confira a altura: aceitamos de 120 a 220 cm.'};return{v}},
+  iPeso:s=>{if(!s.trim())return{e:'Informe seu peso atual.'};const v=lerN(s);if(isNaN(v))return{e:'Use só números, como 84 ou 84,5.'};if(v<35||v>250)return{e:'Confira o peso: aceitamos de 35 a 250 kg.'};return{v}},
+  iMeta:s=>{if(!s.trim())return{v:null};const v=lerN(s);if(isNaN(v))return{e:'Use só números, como 76.'};if(v<35||v>250)return{e:'Confira a meta: aceitamos de 35 a 250 kg.'};return{v}}};
+ const toc={};
+ function mostra(inp,r,forca){const e=$('#e-'+inp.id);if(r.e&&(forca||toc[inp.id])){e.textContent=r.e;e.hidden=false;inp.setAttribute('aria-invalid','true')}else{e.hidden=true;inp.removeAttribute('aria-invalid')}}
+ function pintarIMC(imc,hM){const fx=FAIXAS.find(x=>imc<x[0]);const el=$('#imcVal');el.classList.remove('vazio');const para=Math.round(imc*10)/10,de=imcAnt||para*.6;imcAnt=para;
+  if(reduz)el.textContent=dec1(para);else{const t0=performance.now();const g=t=>{const p=Math.min(1,(t-t0)/950),e=1-Math.pow(1-p,3);el.textContent=dec1(de+(para-de)*e);if(p<1)requestAnimationFrame(g)};requestAnimationFrame(g)}
+  const ang=(Math.max(15,Math.min(40,imc))-27.5)/25*180;$('#agulha').style.transform='rotate('+ang.toFixed(1)+'deg)';
+  const cat=$('#imcCat');cat.textContent=fx[1];cat.className='imc-cat '+fx[2];
+  $('#imcTxt').textContent=fx[3];
+  $('#imcFaixa').textContent=`Para ${dec2(hM)} m, a faixa adequada vai de ${dec1(18.5*hM*hM)} a ${dec1(24.9*hM*hM)} kg.`;
+  $('#imcSr').textContent=`Seu IMC é ${dec1(para)}: ${fx[1].toLowerCase()}, pela classificação da OMS.`}
+ /* o viewBox acompanha a largura real: textos sempre no tamanho certo, do celular ao desktop */
+ let ultimo=null,ultW=0;
+ const dims=()=>{const W=Math.max(280,Math.round(svg.getBoundingClientRect().width||680));ultW=W;svg.setAttribute('viewBox','0 0 '+W+' '+Math.round(Math.min(400,Math.max(230,W*.42))));return{W,Hh:Math.round(Math.min(400,Math.max(230,W*.42)))}};
+ function grafVazio(msg){ultimo=['v',msg];svg.classList.remove('desenha');const {W,Hh}=dims(),T=26,ph=Hh-26-42;let s='';for(let i=0;i<=4;i++){if(i===2)continue;const y=(T+i*ph/4).toFixed(1);s+=`<line class="g-grade" x1="50" x2="${W-22}" y1="${y}" y2="${y}"/>`}
+  s+=`<text class="g-msg" x="${Math.round(W/2+14)}" y="${Math.round(T+ph/2+5)}">Sua projeção aparece aqui.</text>`;svg.innerHTML=s;svg.setAttribute('aria-label','Gráfico da projeção do peso por semana, ainda sem dados.');$('#grafTxt').textContent=msg}
+ function projetar(p0,p1,hM){ultimo=['p',p0,p1,hM];
+  const r=+((f.querySelector('input[name="ritmo"]:checked')||{value:'0.5'}).value);const ganho=p1>p0;
+  const rit=ganho?({0.5:.25,0.75:.35,1:.5})[r]||.25:r;
+  const N=Math.max(1,Math.ceil(Math.abs(p1-p0)/rit-1e-9));
+  const {W,Hh}=dims(),L=50,Rr=22,T=26,B=42,pw=W-L-Rr,ph=Hh-T-B;
+  const fMin=18.5*hM*hM,fMax=24.9*hM*hM;
+  let lo=Math.min(p0,p1),hi=Math.max(p0,p1);const pad=Math.max(2,(hi-lo)*.3);lo=Math.max(0,Math.floor(lo-pad));hi=Math.ceil(hi+pad);
+  const X=i=>L+i/N*pw,Y=v=>T+(hi-v)/(hi-lo)*ph;let s='';
+  const fa=Math.max(lo,fMin),fb=Math.min(hi,fMax);
+  if(fb>fa){s+=`<rect class="g-faixa" x="${L}" y="${Y(fb).toFixed(1)}" width="${pw}" height="${(Y(fa)-Y(fb)).toFixed(1)}"/>`;if(Y(fa)-Y(fb)>24)s+=`<text class="g-faixa-t" x="${W-Rr-8}" y="${(Y(fb)+16).toFixed(1)}" text-anchor="end">faixa adequada (OMS)</text>`}
+  const py=[1,2,5,10,20,25,50].find(p=>(hi-lo)/p<=5)||50;
+  for(let v=Math.ceil(lo/py)*py;v<=hi;v+=py){const y=Y(v);s+=`<line class="g-grade" x1="${L}" x2="${W-Rr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text class="g-ey" x="${L-10}" y="${(y+4).toFixed(1)}">${v}</text>`}
+  const px=[1,2,4,5,8,10,12,13,16,20,26,52].find(p=>N/p<=7)||Math.ceil(N/7);
+  let ult=0;for(let i=0;i<=N;i+=px){if(i>0&&N-i<px*.75&&i!==N)continue;s+=`<text class="g-ex" x="${X(i).toFixed(1)}" y="${Hh-12}">${i===0?'hoje':'sem. '+i}</text>`;ult=i}
+  if(ult!==N)s+=`<text class="g-ex" x="${X(N).toFixed(1)}" y="${Hh-12}">sem. ${N}</text>`;
+  s+=`<path class="g-linha" pathLength="1" d="M${X(0).toFixed(1)} ${Y(p0).toFixed(1)}L${X(N).toFixed(1)} ${Y(p1).toFixed(1)}"/>`;
+  const pm=Math.max(1,Math.ceil(N/26));for(let i=pm;i<N;i+=pm){const v=p0+(p1-p0)*i/N;s+=`<circle class="g-pt" cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.6" style="transition-delay:${(.12+1.35*i/N).toFixed(2)}s"/>`}
+  s+=`<circle class="g-ini" cx="${X(0).toFixed(1)}" cy="${Y(p0).toFixed(1)}" r="7"/>`;
+  s+=`<text class="g-rot2" x="${(X(0)+14).toFixed(1)}" y="${(Y(p0)+(ganho?24:-14)).toFixed(1)}">${kg(p0)} kg hoje</text>`;
+  s+=`<g class="g-fim"><circle cx="${X(N).toFixed(1)}" cy="${Y(p1).toFixed(1)}" r="10"/><circle class="g-fim-c" cx="${X(N).toFixed(1)}" cy="${Y(p1).toFixed(1)}" r="4"/><text class="g-rot2" x="${(X(N)-16).toFixed(1)}" y="${(Y(p1)+(ganho?-16:28)).toFixed(1)}" text-anchor="end">${kg(p1)} kg · semana ${N}</text></g>`;
+  svg.innerHTML=s;svg.classList.remove('desenha');void svg.getBoundingClientRect();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.add('desenha')));
+  const meses=Math.round(N/4.345);
+  let txt=(ganho?`Para ganhar peso com qualidade, o ritmo seguro é menor: usamos ${dec2(rit).replace(/0$/,'')} kg por semana. A meta`:`No ritmo de ${r===1?'1':dec2(r).replace(/0$/,'')} kg por semana, a meta`)+` de ${kg(p1)} kg chega em cerca de ${N} ${N>1?'semanas':'semana'}${meses>=2?` (uns ${meses} meses)`:''}.`;
+  const imcM=p1/(hM*hM);if(ganho&&imcM>=25)txt+=' Essa meta deixaria seu IMC acima de 25: combine o objetivo com o professor e com um nutricionista.';
+  if(N>52)txt+=' Metas longas funcionam melhor em etapas: comemore cada 4 kg.';
+  $('#grafTxt').textContent=txt;svg.setAttribute('aria-label',`Gráfico: o peso vai de ${kg(p0)} kg hoje a ${kg(p1)} kg na semana ${N}, em linha reta.`);
+  const lv=$('#imcLevar');if(lv)lv.dataset.ctx=`Meta: de ${kg(p0)} kg para ${kg(p1)} kg, em cerca de ${N} semanas`}
+ function calc(forca){const rA=R.iAlt(iA.value),rP=R.iPeso(iP.value),rM=R.iMeta(iM.value);mostra(iA,rA,forca);mostra(iP,rP,forca);mostra(iM,rM,forca);
+  if(rA.e||rP.e){if(forca){const pri=[[iA,rA],[iP,rP],[iM,rM]].find(x=>x[1].e);if(pri)pri[0].focus()}return}
+  const hM=rA.v/100,imc=rP.v/(hM*hM);pintarIMC(imc,hM);
+  if(rM.e){grafVazio('Confira o peso meta para ver a projeção.');if(forca)iM.focus();return}
+  if(rM.v===null){grafVazio('Informe um peso meta para ver em quantas semanas ele chega.');return}
+  const imcM=rM.v/(hM*hM);
+  if(imcM<18.5){const e=$('#e-iMeta');e.textContent=`Essa meta deixaria seu IMC abaixo de 18,5. Para ${dec2(hM)} m, a faixa adequada começa em ${dec1(Math.ceil(18.5*hM*hM*10)/10)} kg.`;e.hidden=false;iM.setAttribute('aria-invalid','true');grafVazio('Escolha uma meta dentro da faixa adequada para ver a projeção.');if(forca)iM.focus();return}
+  if(Math.abs(rM.v-rP.v)<.5){grafVazio('Você já está no peso meta. Que tal uma meta de força?');return}
+  projetar(rP.v,rM.v,hM)}
+ let tm=0;[iA,iP,iM].forEach(i=>{i.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>calc(false),380)});i.addEventListener('blur',()=>{if(i.value.trim())toc[i.id]=true;calc(false)})});
+ f.addEventListener('change',e=>{if(e.target.name==='ritmo')calc(false)});
+ f.addEventListener('submit',e=>{e.preventDefault();toc.iAlt=toc.iPeso=true;if(iM.value.trim())toc.iMeta=true;calc(true)});
+ exemploIMC=()=>{iA.value='172';iP.value='84';iM.value='76';const r=f.querySelector('input[name="ritmo"][value="0.75"]');if(r)r.checked=true;toc.iAlt=toc.iPeso=toc.iMeta=true;calc(true)};
+ $('#imcEx').addEventListener('click',exemploIMC);
+ let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!ultimo||Math.round(svg.getBoundingClientRect().width)===ultW)return;if(ultimo[0]==='v')grafVazio(ultimo[1]);else projetar(ultimo[1],ultimo[2],ultimo[3])},220)});
+ grafVazio('Informe um peso meta para ver em quantas semanas ele chega.')});
+
+/* ===== CARROSSEL DE DEPOIMENTOS ===== */
+rodar('carrossel',()=>{const vp=$('.car'),tr=$('#carTrilho'),sl=$$('.dep',tr),pos=$('#carPos'),bA=$('#carAnt'),bP=$('#carProx');if(!vp||!sl.length)return;let i=0;
+ const passo=()=>sl.length>1?sl[1].offsetLeft-sl[0].offsetLeft:vp.clientWidth;
+ const maxI=()=>{const vis=Math.max(1,Math.floor((vp.clientWidth+22)/passo()));return Math.max(0,sl.length-vis)};
+ const ir=(n,anim)=>{i=Math.max(0,Math.min(maxI(),n));tr.style.transition=anim===false||reduz?'none':'transform .65s cubic-bezier(.2,.8,.2,1)';tr.style.transform='translateX('+(-i*passo())+'px)';pos.textContent=(i+1)+' de '+(maxI()+1);bA.disabled=i===0;bP.disabled=i===maxI()};
+ bA.addEventListener('click',()=>ir(i-1));bP.addEventListener('click',()=>ir(i+1));
+ vp.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ir(i+1)}else if(e.key==='ArrowLeft'){e.preventDefault();ir(i-1)}});
+ let x0=0,dx=0,arr=false;
+ tr.addEventListener('pointerdown',e=>{if(e.button!==0)return;arr=true;x0=e.clientX;dx=0;try{tr.setPointerCapture(e.pointerId)}catch(x){}tr.style.transition='none';tr.classList.add('arrastando')});
+ tr.addEventListener('pointermove',e=>{if(!arr)return;dx=e.clientX-x0;const lim=(i===0&&dx>0)||(i===maxI()&&dx<0)?.35:1;tr.style.transform='translateX('+(-i*passo()+dx*lim)+'px)'});
+ const solta=()=>{if(!arr)return;arr=false;tr.classList.remove('arrastando');const lim=Math.min(110,passo()*.18);if(dx<-lim)ir(i+1);else if(dx>lim)ir(i-1);else ir(i)};
+ tr.addEventListener('pointerup',solta);tr.addEventListener('pointercancel',solta);tr.addEventListener('lostpointercapture',solta);
+ addEventListener('resize',()=>ir(i,false));ir(0,false)});
+
+/* ===== DÚVIDAS (accordion) ===== */
+rodar('faq',()=>{$$('.faq-q').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById(b.getAttribute('aria-controls'));const ab=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!ab));if(r)r.hidden=ab;if(temST)setTimeout(()=>ScrollTrigger.refresh(),60)}))});
+
+/* ===== MODAL DA AULA EXPERIMENTAL E FORMULÁRIO ===== */
+const dlg=$('#dlgExp');let origem=null;
+function abrirExp(o,btn){if(!dlg)return;origem=btn||document.activeElement;
+ $('#expForm').hidden=false;$('#expOk').hidden=true;
+ const sel=$('#eMod');if(o&&o.mod&&sel.querySelector('option[value="'+o.mod+'"]'))sel.value=o.mod;
+ const ctx=$('#expCtx');if(o&&o.ctx){ctx.textContent=o.ctx;ctx.hidden=false}else{ctx.textContent='';ctx.hidden=true}
+ if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');
+ if(lenis)lenis.stop();setTimeout(()=>{const n=$('#eNome');if(n)n.focus()},60)}
+function fecharExp(){if(dlg&&dlg.open){if(typeof dlg.close==='function')dlg.close();else{dlg.removeAttribute('open');dlg.dispatchEvent(new Event('close'))}}}
+rodar('modal',()=>{if(!dlg)return;
+ dlg.addEventListener('close',()=>{if(lenis)lenis.start();if(origem&&document.contains(origem))origem.focus({preventScroll:true})});
+ dlg.addEventListener('click',e=>{if(e.target===dlg)fecharExp()});
+ dlg.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const fs=$$('a[href],button:not([disabled]),input:not([disabled]),select,textarea',dlg).filter(el=>el.getClientRects().length&&!el.closest('[hidden]'));if(!fs.length)return;const p=fs[0],u=fs[fs.length-1];
+  if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus()}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus()}});
+ $('#dlgX').addEventListener('click',fecharExp);
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;e.preventDefault();abrirExp({mod:b.dataset.mod,ctx:b.dataset.ctx},b)});
+ /* dias disponíveis */
+ const dia=$('#eDia');const op=[];const ag=new Date();
+ for(let i=0;op.length<7&&i<10;i++){const d=new Date(ag.getFullYear(),ag.getMonth(),ag.getDate()+i);const fim=HORAS[d.getDay()][1];if(i===0&&ag.getHours()>=fim-1)continue;
+  const dd=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');op.push(`<option value="${i}">${i===0?'Hoje':i===1?'Amanhã':cap(DL[d.getDay()])}, ${dd}</option>`)}
+ dia.innerHTML=op.join('');if(op.length>1)dia.selectedIndex=op[0].indexOf('Hoje')>-1?1:0});
+rodar('form',()=>{const fE=$('#fExp'),eNome=$('#eNome'),eZap=$('#eZap');if(!fE)return;
+ eZap.addEventListener('input',()=>{const d=eZap.value.replace(/\D/g,'').slice(0,11);let v=d;if(d.length>2)v='('+d.slice(0,2)+') '+d.slice(2);if(d.length>6)v='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);eZap.value=v});
+ const regras={eNome:v=>{v=v.trim();if(!v)return'Escreva seu nome para a recepção saber quem vem.';if(v.replace(/[^a-zà-ÿ]/gi,'').length<2)return'Confira o nome: use pelo menos 2 letras.';return''},
+  eZap:v=>{const d=v.replace(/\D/g,'');if(!d)return'Informe seu WhatsApp com DDD para receber a confirmação.';if(d.length<10)return'Faltam números: digite o DDD e o celular.';if(+d.slice(0,2)<11)return'Confira o DDD.';if(d.length===11&&d[2]!=='9')return'Celular com 11 dígitos começa com 9 depois do DDD.';return''}};
+ function validar(inp,mostrar){const msg=regras[inp.id](inp.value);const box=inp.closest('.campo'),e=$('#e-'+inp.id);
+  if(msg&&mostrar){e.textContent=msg;e.hidden=false;inp.setAttribute('aria-invalid','true');box.classList.remove('ok')}
+  else if(!msg){e.hidden=true;inp.removeAttribute('aria-invalid');box.classList.toggle('ok',!!inp.value.trim())}
+  else box.classList.remove('ok');return!msg}
+ [eNome,eZap].forEach(i=>{i.addEventListener('input',()=>validar(i,i.dataset.tocado==='1'));i.addEventListener('blur',()=>{if(i.value.trim()){i.dataset.tocado='1';validar(i,true)}})});
+ fE.addEventListener('submit',e=>{e.preventDefault();let pri=null;[eNome,eZap].forEach(i=>{i.dataset.tocado='1';if(!validar(i,true)&&!pri)pri=i});if(pri){pri.focus();return}
+  const nome=eNome.value.trim(),pn=nome.split(/\s+/)[0];const sm=$('#eMod'),modN=sm.options[sm.selectedIndex].text;const sd=$('#eDia'),diaT=sd.options.length?sd.options[sd.selectedIndex].text:'o próximo dia';
+  const per=(fE.querySelector('input[name="per"]:checked')||{value:'noite'}).value;const ctx=$('#expCtx').hidden?'':' ('+$('#expCtx').textContent+')';
+  $('#okT').textContent='Aula pré-agendada, '+pn+'!';
+  $('#okResumo').textContent=modN+' · '+diaT+' · '+per;
+  $('#okMsg').textContent='“Olá! Sou '+nome+' e quero agendar uma aula experimental de '+modN.toLowerCase()+' para '+diaT.toLowerCase()+', no período da '+per+ctx+'.”';
+  $('#expForm').hidden=true;const ok=$('#expOk');ok.hidden=false;ok.classList.remove('entra');void ok.offsetWidth;ok.classList.add('entra');ok.focus()});
+ $('#okFechar').addEventListener('click',fecharExp);
+ $('#okOutra').addEventListener('click',()=>{fE.reset();[eNome,eZap].forEach(i=>{i.removeAttribute('aria-invalid');i.dataset.tocado='';i.closest('.campo').classList.remove('ok')});$$('.erro',fE).forEach(x=>x.hidden=true);$('#expOk').hidden=true;$('#expForm').hidden=false;eNome.focus()})});
+
+/* ===== BOTÕES MAGNÉTICOS E CARDS COM INCLINAÇÃO (só ponteiro fino) ===== */
+rodar('magnetico',()=>{if(!fino||reduz)return;$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.2).toFixed(1)+'px '+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px'});b.addEventListener('pointerleave',()=>{b.style.translate=''})})});
+rodar('tilt',()=>{if(!fino||reduz)return;$$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tilting');c.style.transform='perspective(900px) rotateX('+((.5-y)*9).toFixed(2)+'deg) rotateY('+((x-.5)*11).toFixed(2)+'deg)';c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%')});c.addEventListener('pointerleave',()=>{c.classList.remove('tilting');c.style.transform=''})})});
+
+/* ===== CONTADORES ===== */
+rodar('contadores',()=>{if(reduz||!('IntersectionObserver' in window))return;const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);const el=x.target,fim=+el.dataset.conta,t0=performance.now(),d=1500;
+  const p=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=fmt(fim*e);if(k<1)requestAnimationFrame(p)};el.textContent='0';requestAnimationFrame(p)}),{threshold:.5});
+ $$('[data-conta]').forEach(el=>io.observe(el))});
+
+/* ===== REVELAÇÕES AO ROLAR (ScrollTrigger; IntersectionObserver de reserva) ===== */
+rodar('revelar',()=>{const els=$$('[data-rv]');if(reduz||!('IntersectionObserver' in window)){els.forEach(el=>el.classList.add('in'));return}
+ H.classList.add('anim');
+ if(temST)ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:b=>b.forEach((el,k)=>{el.style.transitionDelay=(k*.08)+'s';el.classList.add('in')})});
+ /* rede de segurança: mesmo se o ScrollTrigger falhar, nada fica invisível */
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:temST?'0px 0px -22% 0px':'0px 0px -8% 0px'});els.forEach(el=>io.observe(el));
+ setTimeout(()=>els.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),3500)});
+
+/* ===== TÍTULOS PALAVRA A PALAVRA (SplitType) ===== */
+/* o texto inteiro fica num .sr para leitores de tela; a cópia dividida fica aria-hidden */
+function dividir(el){const t=el.textContent.replace(/\s+/g,' ').trim();const vis=document.createElement('span');vis.setAttribute('aria-hidden','true');while(el.firstChild)vis.appendChild(el.firstChild);const sr=document.createElement('span');sr.className='sr';sr.textContent=t;el.append(sr,vis);return vis}
+rodar('titulos',()=>{if(!temG||!temST||!temS||reduz)return;$$('[data-split]').forEach(h=>{const s=new SplitType(dividir(h),{types:'words',tagName:'span'});
+ gsap.set(s.words,{opacity:0});gsap.from(s.words,{yPercent:70,rotate:4,duration:.85,ease:'power3.out',stagger:.06,scrollTrigger:{trigger:h,start:'top 88%',once:true,onEnter:()=>gsap.set(s.words,{opacity:1})}})})
+ /* rede de segurança: título que já entrou na tela nunca fica invisível (gatilho perto do fim da página, recálculo atrasado) */
+ const mostra=()=>$$('[data-split] .word').forEach(w=>{if(w.getBoundingClientRect().top<innerHeight&&getComputedStyle(w).opacity==='0')gsap.set(w,{opacity:1,yPercent:0,rotate:0})});
+ let tm=0;addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(mostra,260)},{passive:true});setTimeout(mostra,3500)});
+
+/* ===== H1: "TRANCO" LETRA A LETRA (só transform, sempre visível) ===== */
+rodar('h1',()=>{if(!temG||!temS||reduz)return;const h1=$('.h1');if(!h1)return;
+ const vis=document.createElement('span');vis.className='h1-vis';vis.setAttribute('aria-hidden','true');while(h1.firstChild)vis.appendChild(h1.firstChild);
+ const sr=document.createElement('span');sr.className='sr';sr.textContent=h1.dataset.txt||vis.textContent.replace(/\s+/g,' ').trim();h1.append(sr,vis);
+ const chars=[];$$('.a,.b',vis).forEach(p=>{const s=new SplitType(p,{types:'chars',tagName:'span'});if(s.chars)chars.push(...s.chars)});
+ const atraso=H.classList.contains('pre-on')?Math.max(0,1100-performance.now())/1000:.15;
+ gsap.to(chars,{y:'-0.12em',duration:.2,ease:'power2.out',delay:atraso,stagger:{each:.025,yoyo:true,repeat:1}});
+ gsap.from('.hero-art .arte',{scale:.95,rotate:-5,transformOrigin:'50% 50%',duration:1.3,ease:'power3.out',delay:atraso})});
+
+/* ===== PARALLAX EM CAMADAS NO HERO ===== */
+rodar('parallax',()=>{if(!temST||reduz)return;const st=()=>({trigger:'.hero',start:'top top',end:'bottom top',scrub:true});
+ gsap.to('.hero-art .ly-atleta',{y:-56,ease:'none',scrollTrigger:st()});
+ gsap.to('.hero-art .ly-disco',{y:26,ease:'none',scrollTrigger:st()});
+ gsap.to('.hero-eco',{xPercent:-16,ease:'none',scrollTrigger:st()});
+ if(innerWidth>600)gsap.to('.prox',{y:-46,ease:'none',scrollTrigger:st()});
+ if(fino){const hero=$('.hero');const mx=gsap.quickTo('.hero-art .ly-m','x',{duration:.9,ease:'power3'}),my=gsap.quickTo('.hero-art .ly-m','y',{duration:.9,ease:'power3'}),ax=gsap.quickTo('.anel-w','x',{duration:1.2,ease:'power3'}),ay=gsap.quickTo('.anel-w','y',{duration:1.2,ease:'power3'});
+  hero.addEventListener('pointermove',e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;mx(dx*-26);my(dy*-18);ax(dx*16);ay(dy*12)});
+  hero.addEventListener('pointerleave',()=>{mx(0);my(0);ax(0);ay(0)})}});
+
+/* ===== MODALIDADES: SEÇÃO HORIZONTAL FIXADA (só desktop) ===== */
+rodar('pin',()=>{if(!temST)return;const mm=gsap.matchMedia();
+ mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)',()=>{const sec=$('#modalidades'),tr=$('.mods-trilho'),vp=$('.mods-vp');sec.classList.add('pin-on');
+  const dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
+  const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:vp,start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}});
+  gsap.to('.mods-prog i',{scaleX:1,ease:'none',scrollTrigger:{trigger:vp,start:'top top',end:()=>'+='+dist(),scrub:true}});
+  const foco=e=>{const card=e.target.closest('.mod,.mods-intro');if(!card)return;const s=tw.scrollTrigger;const p=Math.min(1,Math.max(0,(card.offsetLeft-60)/Math.max(1,dist())));const y=s.start+(s.end-s.start)*p;if(lenis)lenis.scrollTo(y,{immediate:true});else window.scrollTo(0,y)};
+  tr.addEventListener('focusin',foco);
+  return()=>{sec.classList.remove('pin-on');tr.removeEventListener('focusin',foco)}});
+ addEventListener('load',()=>ScrollTrigger.refresh());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh())});
+
+/* ===== TOUR GUIADO (chamado pelo visualizador do portfólio) ===== */
+function prepTour(){fecharExp();const nv=$('#nav');if(nv&&nv.classList.contains('aberto'))$('.menu-btn').click()}
+const TOUR={
+ imc(){prepTour();irPara($('#imc'));setTimeout(()=>{if(!$('#iAlt').value&&!$('#iPeso').value&&exemploIMC)exemploIMC();realcar($('.imc-grid'));avisar('Exemplo preenchido: 1,72 m e 84 kg, com meta de 76 kg. Troque os números para ver o seu resultado.')},900)},
+ aulas(){prepTour();irPara($('#aulas'));setTimeout(()=>{let d=diaSel;for(let i=1;i<8;i++){const dd=(diaSel+i)%7;if(aulasDo(dd).length){d=dd;break}}selMod('todas');selDia(d);realcar($('#painel-aulas'));avisar('Grade de exemplo: toque num dia ou numa modalidade para filtrar as aulas.')},900)},
+ planos(){prepTour();irPara($('#planos'));setTimeout(()=>{anual=!anual;pintarPlanos();realcar($('.planos-grid'));avisar(anual?'Plano anual: a mensalidade cai e fica fixa por 12 meses. Valores ilustrativos.':'Plano mensal: sem fidelidade, cancele quando quiser. Valores ilustrativos.')},900)},
+ experimental(){prepTour();abrirExp({mod:'func',ctx:'Aula experimental de funcional'},null)}
+};
+addEventListener('message',e=>{const d=e.data;if(d&&d.tipo==='tour'&&TOUR[d.id])TOUR[d.id]()});
+const h=location.hash.match(/^#tour=([\w-]+)/);if(h&&TOUR[h[1]])setTimeout(()=>TOUR[h[1]](),400);
+
+H.setAttribute('data-pronto','1');
+});
+</script>
+</body>
+</html>
