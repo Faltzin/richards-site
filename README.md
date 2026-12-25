@@ -25,6 +25,13 @@ O Richards é um estúdio de criação de sites para pequenos negócios. Somos *
 
 Este repositório tem o código do nosso site: a vitrine do estúdio, com o portfólio, os pacotes, as perguntas frequentes e um briefing que monta o pedido de orçamento e envia direto para o nosso WhatsApp.
 
+## Como está hoje
+
+<p>
+  <img src="docs/computador.webp" alt="Página inicial do Richards no computador" width="72%">
+  <img src="docs/celular.webp" alt="Página inicial do Richards no celular" width="21%">
+</p>
+
 ## Destaques
 
 - **18 sites de demonstração**, um para cada ramo, que abrem dentro da página para o visitante testar.
@@ -81,6 +88,8 @@ richards-site/
 ├── _headers            cache e segurança no Cloudflare
 ├── robots.txt
 ├── sitemap.xml
+├── CHANGELOG.md       mudanças por data
+├── docs/               prints usados neste README
 ├── assets/
 │   ├── dados.js        todo o conteúdo editável (contato, projetos, pacotes, FAQ)
 │   ├── app.js          comportamento da página principal
@@ -173,6 +182,7 @@ Antes de cada publicação, conferimos:
 
 | Data | O que mudou |
 |---|---|
+| 25/12/2026 | README com prints do computador e do celular, e CHANGELOG.md. O site não mudou |
 | 24/12/2026 | Site passa a falar como equipe ("nós"); Curitiba no site e no Google; prazos claros no título e nas demos; limites no "incluso" das demos; 2 perguntas novas no FAQ; botão do WhatsApp só com ícone no celular; Voltar do celular fecha a demo; ajustes de cache, bateria e acessibilidade; domínio siterichards.com.br |
 | 24/12/2026 | Capas dos projetos refeitas em alta resolução |
 
